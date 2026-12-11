@@ -18,7 +18,11 @@
   <meta name="twitter:image" content="/android-chrome-512x512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="dns-prefetch" href="https://www.paypal.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -184,14 +188,13 @@ html{scrollbar-gutter:stable}body{overflow-x:hidden}
 #checkout-discount-input{min-width:0}
 @media(max-width:720px){#checkout-overlay{padding:10px}#checkout-overlay .modal{height:94dvh;max-height:94dvh}#checkout-overlay .modal-head{padding:12px 14px}#checkout-overlay .modal-title{font-size:22px}#checkout-body{padding:14px}.field input,.field select,.field textarea,#checkout-discount-input,#product-modal-body input,#product-modal-body select{font-size:16px}}
 @supports not (height:1dvh){#checkout-overlay .modal{height:92vh;max-height:92vh}}
-</style><style>
+</style>
+<style id="collection-and-brand-styles">
 .collection-countdown{grid-column:1/-1;text-align:center;padding:52px 16px 60px;border:1px solid var(--line);background:#fff}
 .countdown-kicker{color:var(--red);font-size:11px;font-weight:900;letter-spacing:4px}
 .collection-countdown h3{font:900 clamp(30px,6vw,52px)/1.1 Barlow Condensed,Arial,sans-serif;color:var(--navy);margin:16px 0 8px}
 .countdown-number{min-height:130px;font:900 120px/1.1 Barlow Condensed,Arial,sans-serif;color:var(--red)}
 .collection-countdown p{font-size:13px;color:var(--muted);margin:12px 0 0}
-</style>
-<style>
 .heritage-byline{font-size:10px;font-weight:800;letter-spacing:1.3px;color:var(--navy);margin:14px 0 10px}
 .brand-history{max-width:1376px;margin:0 auto 52px;padding:28px clamp(18px,4vw,42px);display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;align-items:center;border-top:3px solid var(--red);background:#fff}
 .history-years{text-align:center;color:var(--red)}
@@ -201,14 +204,10 @@ html{scrollbar-gutter:stable}body{overflow-x:hidden}
 .history-copy p{font-size:14px;line-height:1.75;margin:0;max-width:850px;color:#555}
 .history-copy .history-signoff{font-weight:800;color:var(--navy);margin-top:12px}
 @media(max-width:600px){.brand-history{grid-template-columns:1fr;gap:18px;margin:0 12px 32px;padding:24px 18px}.history-years{display:flex;align-items:center;justify-content:center;gap:14px}.history-years strong{font-size:54px}.history-years span{margin:0}.history-copy p{font-size:13px}}
-</style>
-<style id="city-strip-colors">
 body[data-shop-city="boston"] .announcement{background:var(--red)}
 body[data-shop-city="detroit"] .announcement{background:var(--navy)}
 body[data-shop-city="boston"] .city-bar{border-bottom-color:var(--red)}
 body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
-</style>
-<style>
 .sold-badge{display:inline-block;margin:8px 0 4px;padding:6px 10px;border-radius:999px;background:#edf3ed;color:#285932;font-size:12px;font-weight:800}
 </style>
 </head>
@@ -290,7 +289,8 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       WHOLESALE_TIERS.slice().sort((a,b)=>a.qty-b.qty).forEach(t=>{if(qty>=t.qty)applicable=t});
       return applicable;
     }
-    /* Paste your Google Apps Script Web App URL here once deployed (see top10-tees-sheets-webhook.gs) */
+    /* Public Apps Script Web App endpoint. Keep secrets such as the manager PIN
+       in Apps Script Properties — never in this public file. */
     const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx71B49y21pMJU6n_33IqahGuGxL_WjKAtRgLfA2k2oL7PXTPYa4_Khv5P2mDPXVWeC3A/exec";
 
     /* ================================================================
@@ -517,7 +517,7 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       try{seen=seen||sessionStorage.getItem(COLLECTION_INTRO_KEY)==="1";sessionStorage.setItem(COLLECTION_INTRO_KEY,"1");}catch(e){}
       return !seen;
     }
-    let collectionCountdownValue=5;
+    let collectionCountdownValue=2;
     let collectionCountdownTimer=null;
     let finishCollectionCountdown=null;
     function renderCollectionCountdown(){
@@ -529,7 +529,7 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       if(finishCollectionCountdown){const finish=finishCollectionCountdown;finishCollectionCountdown=null;finish();}
     }
     function startCollectionCountdown(){
-      stopCollectionCountdown();collectionCountdownValue=5;
+      stopCollectionCountdown();collectionCountdownValue=2;
       return new Promise(resolve=>{
         finishCollectionCountdown=resolve;
         function tick(){
@@ -1008,7 +1008,6 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       document.getElementById(id).classList.remove("open");document.body.style.overflow=document.querySelector(".overlay.open")?"hidden":"";
       if(id==="product-overlay"){adminSetMode=false;outfitDraft=null;setQueue=[];try{const url=new URL(window.location.href);url.searchParams.delete("product");history.replaceState(null,"",url);}catch(e){}}
     }
-    const ADMIN_PIN="239367";
     let manageUnlocked=false;
     let manageView="designs";
     let gallery=[];
@@ -1090,7 +1089,7 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
     function renderManageBody(){
       const body=document.getElementById("manage-body");
       if(!manageUnlocked){
-        body.innerHTML=`<div style="max-width:260px;margin:0 auto;text-align:center"><div class="choice-title" style="margin-top:0">ENTER MANAGER PIN</div><input id="manage-pin" type="password" inputmode="numeric" style="width:100%;border:1px solid var(--line);padding:12px;text-align:center;font-size:18px;letter-spacing:4px" autofocus><button class="add-bag" onclick="checkPin()">UNLOCK</button><div id="pin-error" style="color:var(--red);font-size:12px;margin-top:10px"></div></div>`;
+        body.innerHTML=`<div style="max-width:300px;margin:0 auto;text-align:center"><div class="choice-title" style="margin-top:0">ENTER MANAGER PIN</div><input id="manage-pin" type="password" inputmode="numeric" autocomplete="current-password" style="width:100%;border:1px solid var(--line);padding:12px;text-align:center;font-size:18px;letter-spacing:4px" autofocus><button id="manage-unlock-button" class="add-bag" onclick="checkPin()">UNLOCK SECURELY</button><div id="pin-error" role="status" style="color:var(--red);font-size:12px;line-height:1.5;margin-top:10px">The PIN is verified by your private Apps Script property.</div></div>`;
         const pinInput=document.getElementById("manage-pin");
         pinInput.addEventListener("keydown",e=>{if(e.key==="Enter")checkPin()});
         return;
@@ -1618,7 +1617,8 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
               const ctx=canvas.getContext("2d");
               ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
               ctx.drawImage(img,0,0,cw,ch);
-              const dataUrl=canvas.toDataURL("image/jpeg",q);
+              let dataUrl=canvas.toDataURL("image/webp",q);
+              if(!dataUrl.startsWith("data:image/webp"))dataUrl=canvas.toDataURL("image/jpeg",q);
               tries++;
               if(dataUrl.length<=maxCharsTarget||tries>=7){resolve(dataUrl)}
               else{q=Math.max(0.3,q-0.12);dim=Math.max(280,dim-120);attempt()}
@@ -1732,10 +1732,31 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       const key=color?`${productId}::${color}`:productId;
       await savePhoto(key,item.dataUrl);
     }
-    function checkPin(){
-      const val=document.getElementById("manage-pin")?.value.trim();
-      if(val===ADMIN_PIN){manageUnlocked=true;renderManageBody()}
-      else{const err=document.getElementById("pin-error");if(err)err.textContent="Incorrect PIN. Try again."}
+    async function checkPin(){
+      const input=document.getElementById("manage-pin");
+      const button=document.getElementById("manage-unlock-button");
+      const err=document.getElementById("pin-error");
+      const pin=input?.value.trim()||"";
+      if(!pin){if(err)err.textContent="Enter your manager PIN.";return;}
+      if(button){button.disabled=true;button.textContent="CHECKING…";}
+      if(err)err.textContent="Checking securely…";
+      try{
+        const response=await fetch(GOOGLE_SHEETS_WEBHOOK_URL,{
+          method:"POST",
+          headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify({type:"adminAuth",pin})
+        });
+        if(!response.ok)throw new Error("Manager verification unavailable");
+        const result=await response.json();
+        input.value="";
+        if(result&&result.ok===true){manageUnlocked=true;renderManageBody();return;}
+        if(err)err.textContent="Incorrect PIN. Try again.";
+      }catch(e){
+        console.error("Manager verification failed",e);
+        if(err)err.textContent="Manager unlock is not connected yet. Add the PIN to Apps Script Properties and publish the adminAuth check.";
+      }finally{
+        if(button&&document.body.contains(button)){button.disabled=false;button.textContent="UNLOCK SECURELY";}
+      }
     }
     function uploadPhoto(productId,input,color){
       const file=input.files&&input.files[0];if(!file)return;
@@ -1906,6 +1927,7 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
     const CACHE_KEY="t10t_store_v1";
+    const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
         localStorage.setItem(CACHE_KEY,JSON.stringify({
@@ -1924,7 +1946,7 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       try{
         const raw=localStorage.getItem(CACHE_KEY);if(!raw)return false;
         const c=JSON.parse(raw);
-        if(!c||!Array.isArray(c.products)||!c.products.length)return false;
+        if(!c||!Array.isArray(c.products)||!c.products.length||!c.t||Date.now()-c.t>CACHE_MAX_AGE_MS)return false;
         if(typeof c.bundlePercent==="number"&&c.bundlePercent>=0&&c.bundlePercent<=30)BUNDLE_PERCENT=c.bundlePercent;
         printAddonRules=c.printAddonRules&&typeof c.printAddonRules==="object"&&!Array.isArray(c.printAddonRules)?c.printAddonRules:{};
         const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
@@ -1954,9 +1976,17 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
     let storefrontRefreshPromise=null;
     function refreshStorefront(){
       if(storefrontRefreshPromise)return storefrontRefreshPromise;
-      collectionIntroActive=shouldShowCollectionIntro();
+      const cacheAvailable=readCache();
+      if(cacheAvailable){
+        storefrontReady=true;
+        restoreBag();
+        renderProducts();
+        updateCartCount();
+      }
+      collectionIntroActive=!cacheAvailable&&shouldShowCollectionIntro();
       const countdown=collectionIntroActive?startCollectionCountdown():Promise.resolve();
-      storefrontLoadError=false;renderProducts();
+      storefrontLoadError=false;
+      if(!cacheAvailable)renderProducts();
       storefrontRefreshPromise=(async()=>{
         try{
           // Fetch in parallel, but apply photos only after settings are ready.
@@ -1972,12 +2002,12 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
         }catch(e){
           stopCollectionCountdown();collectionIntroActive=false;
           console.error("Store refresh failed",e);
-          storefrontLoadError=true;renderProducts();
+          if(!cacheAvailable){storefrontLoadError=true;renderProducts();}
         }finally{storefrontRefreshPromise=null;}
       })();
       return storefrontRefreshPromise;
     }
-    // Never display saved or built-in photos before confirming current online data.
+    // Paint a recent local snapshot immediately, then replace it with verified live data.
     refreshStorefront();
   </script>
 </body>
