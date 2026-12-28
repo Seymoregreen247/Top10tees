@@ -32,3 +32,5 @@ check("SG Exclusive Drops branding and Telegram link",()=>{assert.match(html,/<t
 check("Black and gold theme and supplied logo",()=>{assert.match(html,/id="sg-exclusive-club-theme"/);assert.match(html,/src="\/sg-exclusive-logo.webp"/);assert.match(html,/class="club-telegram"/);assert.match(html,/--club-gold:linear-gradient/)});
 
 check("PWA and favicon use SG gold artwork",()=>{assert.match(html,/sg-exclusive-180\.png/);assert.match(html,/sg-favicon-32\.png/);const m=JSON.parse(fs.readFileSync(__dirname+"/site.webmanifest","utf8"));assert.equal(m.theme_color,"#090909");assert.ok(m.icons.some(i=>i.purpose==="maskable"&&i.src==="/sg-exclusive-maskable-512.png"));});
+
+check("SG contact information is Telegram and email only",()=>{const policies=fs.readFileSync(__dirname+"/policies.html","utf8");for(const page of [html,policies]){assert.match(page,/https:\/\/t\.me\/SGExclusiveDrops/);assert.match(page,/mailto:totalaccess@gmail\.com/);assert.doesNotMatch(page,/1-844-4-SEYMOR|1-844-473-9667|tel:\+18444739667/);}});
