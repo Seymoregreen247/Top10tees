@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071d49">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="SG Exclusive Drops — exclusive apparel drops built for the culture.">
   <title>SG Exclusive Drops</title>
   <!-- Social share preview (Facebook/Messenger/X/TikTok link cards read these) -->
@@ -11,11 +11,11 @@
   <meta property="og:site_name" content="SG Exclusive Drops">
   <meta property="og:title" content="SG Exclusive Drops — Boston & Detroit Streetwear">
   <meta property="og:description" content="Exclusive apparel drops built for the culture. Choose your city, design, color, and size — made in Boston.">
-  <meta property="og:image" content="/android-chrome-512x512.png">
+  <meta property="og:image" content="/sg-exclusive-512.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SG Exclusive Drops — Boston & Detroit Streetwear">
   <meta name="twitter:description" content="Exclusive apparel drops built for the culture. Choose your city, design, color, and size — made in Boston.">
-  <meta name="twitter:image" content="/android-chrome-512x512.png">
+  <meta name="twitter:image" content="/sg-exclusive-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
@@ -23,15 +23,10 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/sg-exclusive-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/sg-exclusive-192.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#002868">
+  <meta name="theme-color" content="#090909">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SG Exclusive Drops">
   <meta name="mobile-web-app-capable" content="yes">
@@ -210,19 +205,88 @@ body[data-shop-city="boston"] .city-bar{border-bottom-color:var(--red)}
 body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
 .sold-badge{display:inline-block;margin:8px 0 4px;padding:6px 10px;border-radius:999px;background:#edf3ed;color:#285932;font-size:12px;font-weight:800}
 </style>
+<style id="sg-exclusive-club-theme">
+:root{--navy:#f3d27b;--blue:#f3d27b;--red:#dcb252;--cream:#18150e;--ink:#f7f2e7;--muted:#b8ad97;--line:#44371d;--gold:#e4b94e;--shadow:0 16px 44px #0008;--club-gold:linear-gradient(120deg,#9c6712 0%,#f0c95d 30%,#fff0a1 48%,#d5a13a 75%,#a46c16 100%)}
+html{background:#090909;color-scheme:dark}
+body{background:#090909!important;color:var(--ink)!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f4d681;outline-offset:3px}
+body[data-shop-city] .announcement,.announcement{background:var(--club-gold)!important;color:#130f08!important;font-weight:900}
+body[data-shop-city] .city-bar,.city-bar{background:#0b0b0b!important;border-bottom:1px solid #4c3b19!important;position:static;padding:11px 16px!important}
+.city-toggle{background:#14120e!important;border:1px solid #765a2b!important;gap:4px!important;box-shadow:0 4px 14px #0008}
+.city-toggle button.city-boston,.city-toggle button.city-detroit{background:transparent!important;color:#e5c77e!important;border:0!important}
+.city-toggle button.city-boston.on,.city-toggle button.city-detroit.on{background:var(--club-gold)!important;color:#161009!important}
+.site-header{background:#0d0d0df8!important;border-bottom:1px solid #6a5022!important;gap:10px;padding:12px clamp(12px,4vw,56px)!important;backdrop-filter:blur(12px)}
+body[data-shop-city] .brand-mark,.brand-mark{background:#000!important;border:0!important;outline:0!important;border-radius:50%!important;width:52px;height:52px;overflow:hidden}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+.brand-name{color:#f2d284!important;letter-spacing:.5px!important;line-height:1!important}
+.brand-sub{color:#bba477!important}
+body[data-shop-city] .cart-button,.cart-button{background:var(--club-gold)!important;color:#150f07!important;box-shadow:0 3px 16px #d8aa3530}
+.cart-count{background:#15100a!important;color:#f7d982!important}
+.hero{background:radial-gradient(ellipse at 50% 0,#33250e 0,#10100e 45%,#080808 80%)!important;border-bottom:1px solid #664e21!important;padding:36px 18px 34px!important;min-height:0!important}
+.hero:after{content:none!important}
+.hero-copy{display:flex;flex-direction:column;align-items:center;max-width:760px!important;margin:auto!important}
+.club-logo{display:block;width:clamp(142px,22vw,206px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:0 0 35px #e0ad2930;margin:0 auto 16px}
+.hero h1{color:#f6d785!important;font-size:clamp(34px,5.5vw,65px)!important;font-weight:900!important;letter-spacing:1.5px!important;line-height:1!important}
+.hero p{color:#d5c8ae!important;margin:10px auto 0!important;max-width:510px}
+.heritage-byline{color:#b9a075!important;margin:12px 0!important;font-size:10px}
+.hero .eyebrow{color:#e9c96f!important;letter-spacing:2px!important;border:1px solid #5f4920;padding:6px 10px;border-radius:3px}
+.hero .eyebrow:before{display:none}
+.club-telegram{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:13px 19px;border:1px solid #e3b752;border-radius:4px;color:#171008;background:var(--club-gold);font-weight:900;font-size:12px;letter-spacing:.5px;text-decoration:none;box-shadow:0 4px 22px #b98d2030}
+.club-telegram:hover{filter:brightness(1.1)}
+#unlock-bar{background:#17130c!important;border-color:#755622!important}
+#unlock-bar .choice{color:#130f08;background:var(--club-gold)}
+#unlock-bar input{background:#fff;color:#17120a;color-scheme:light}
+main#collection{padding-top:32px!important}
+.section-head{border-bottom:1px solid #44351a!important;padding-bottom:20px!important}
+.section-kicker,.countdown-kicker{color:#dcb252!important;letter-spacing:2.1px!important}
+.section-head h2{color:#f4e6c2!important}
+.section-note{color:var(--muted)!important}
+.section-note a{color:var(--red)!important}
+.product-card{background:#151410!important;border:1px solid #594521!important;border-radius:9px!important;box-shadow:0 8px 28px #0006!important}
+.product-card:hover{border-color:#c29b48!important;box-shadow:0 10px 32px #b1842224!important}
+.art-wrap{background:#f5f2ea!important}
+.product-info{border-top:1px solid #735a2a!important;background:linear-gradient(145deg,#201a10,#100f0c)!important}
+.product-name,.price{color:#f6dfaa!important}
+.product-tag{color:#c1ad86!important}
+.rank{background:#0c0b09!important;color:#f2cf70!important;border:1px solid #bc913f}
+.choose,.add-bag,.primary{background:var(--club-gold)!important;color:#161009!important;border:1px solid #b58935!important}
+.share-btn{background:#17120de8!important;color:#f4d57b!important}
+.collection-countdown{background:#15120c!important;border-color:#5b451e!important}
+.collection-countdown h3,.countdown-number{color:#eec96c!important}
+.brand-history{background:#15120d!important;border:1px solid #624a21!important;border-top:3px solid #d9ad50!important}
+.history-years,.history-years span,.history-copy h2,.history-copy .history-signoff{color:#f3d27b!important}
+.history-copy p{color:#ded0b0!important}
+footer{background:#070707!important;border-top:1px solid #735622!important;color:#f1d284!important}
+.footer-brand{color:#f1d284!important}
+.footer-copy,.footer-contact{color:#c9b78f!important}
+.footer-contact a{color:#f2dca7!important}
+.stripes i{background:#c49a43!important}
+.modal,.share-menu{--navy:#2b2112;--blue:#855b13;--red:#8b5a10;--ink:#211b13;--cream:#f4efe3;--muted:#655c4c;--line:#d7c9ad;background:#fffdfa!important;color:var(--ink)!important;color-scheme:light}
+.modal-head{background:#15110b!important;border-bottom:2px solid #bd923b;color:#f5d77f!important}
+.modal-head .close{color:#f5d77f!important}
+.modal .choice,.modal .qty button{color:#2b2112}
+.modal .choice.on{background:#2b2112!important;color:#f5d77f!important;border-color:#987334!important}
+.modal .add-bag,.modal .primary{color:#161009!important}
+.modal input,.modal textarea,.modal select{color:#211b13;background:#fff;color-scheme:light}
+.modal .outfit-footer{background:#fffdfa!important}
+.modal #pin-error{color:#8b3c1a!important}
+.zoom-close{background:#16110a!important;color:#f4d681!important;border:1px solid #8e6927}
+@media(max-width:760px){.brand-mark{width:44px!important;height:44px!important}.brand-name{font-size:18px!important;line-height:1.05!important}.hero{padding:26px 16px 27px!important}.hero h1{letter-spacing:.7px!important}.club-logo{width:148px;margin-bottom:13px}.cart-button{padding:9px 11px!important}.site-header{gap:8px!important}main#collection{padding-top:24px!important}.section-head{padding-bottom:17px!important}}
+@media(prefers-reduced-motion:reduce){.product-card,.product-card img{transition:none!important}}
+</style>
 </head>
 <body>
   <div class="announcement">EXCLUSIVE DROPS • BOSTON + DETROIT</div>
   <div class="city-bar"><div class="city-toggle" id="city-toggle"></div></div>
   <div id="unlock-bar"></div>
   <header class="site-header">
-    <div class="brand"><div class="brand-mark" id="city-brand-mark" aria-hidden="true">B</div><div><div class="brand-name">SG EXCLUSIVE DROPS</div><div id="city-brand-caption" class="brand-sub">3 FOR THE STRIPES · BOSTON</div></div></div>
+    <div class="brand"><div class="brand-mark" id="city-brand-mark"><img src="/sg-exclusive-192.png" width="52" height="52" alt="SG"></div><div><div class="brand-name">SG EXCLUSIVE DROPS</div><div id="city-brand-caption" class="brand-sub">3 FOR THE STRIPES · BOSTON</div></div></div>
     <div style="display:flex;gap:10px;align-items:center">
     <button class="cart-button" type="button" onclick="openCart()">BAG <span class="cart-count" id="cart-count">0</span></button>
     </div>
   </header>
 
-  <section class="hero" style="padding:16px 20px;min-height:0;background:linear-gradient(110deg,#002868 0%,#103d8c 72%,#cf1834 100%)"><div class="hero-copy" style="max-width:100%;text-align:center"><h1 style="font-size:clamp(24px,4vw,40px);margin:0">SG EXCLUSIVE DROPS</h1><p id="hero-sub" style="margin:6px 0">Pick your city. Pick your T-shirt.</p><div class="heritage-byline">BY SEYMORE GREEN · OVER 21 YEARS IN BUSINESS</div><div id="hero-badge" class="eyebrow" style="margin:0">BOSTON EDITION</div><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid rgba(255,255,255,.8);border-radius:5px;color:#fff;font-size:12px;font-weight:800;text-decoration:none">JOIN SG EXCLUSIVE DROPS ON TELEGRAM →</a></div></section>
+  <section class="hero" style="padding:16px 20px;min-height:0;background:linear-gradient(110deg,#002868 0%,#103d8c 72%,#cf1834 100%)"><div class="hero-copy" style="max-width:100%;text-align:center"><img class="club-logo" src="/sg-exclusive-logo.webp" width="206" height="206" alt="SG Exclusive Drops gold emblem" fetchpriority="high"><h1>SG EXCLUSIVE DROPS</h1><p id="hero-sub" style="margin:6px 0">Pick your city. Pick your T-shirt.</p><div class="heritage-byline">BY SEYMORE GREEN · OVER 21 YEARS IN BUSINESS</div><div id="hero-badge" class="eyebrow" style="margin:0">BOSTON EDITION</div><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer" class="club-telegram">JOIN SG EXCLUSIVE DROPS ON TELEGRAM →</a></div></section>
 
   <div class="trust-strip">
     <div class="trust"><b>FREE SHIPPING $99+</b><span>OR PICK UP IN ROSLINDALE</span></div>
@@ -583,7 +647,7 @@ body[data-shop-city="detroit"] .city-bar{border-bottom-color:var(--navy)}
       const badge=document.getElementById("hero-badge");if(badge)badge.textContent=meta.badge;
       const sub=document.getElementById("hero-sub");if(sub)sub.textContent=meta.sub;
       document.body.dataset.shopCity=currentCity;
-      const mark=document.getElementById("city-brand-mark");if(mark)mark.textContent=currentCity==="boston"?"B":"D";
+      const mark=document.getElementById("city-brand-mark");if(mark)mark.setAttribute?.("title",CITY_META[currentCity].label+" edition");
       const caption=document.getElementById("city-brand-caption");if(caption)caption.textContent=currentCity==="boston"?"3 FOR THE STRIPES · BOSTON":"WHAT UP DOE · DETROIT";
 
     }

@@ -28,3 +28,5 @@ check('store cache has a freshness limit',()=>{assert.equal(run(`CACHE_MAX_AGE_M
 console.log(`${count} regression checks passed`);
 
 check("SG Exclusive Drops branding and Telegram link",()=>{assert.match(html,/<title>SG Exclusive Drops<\/title>/);assert.match(html,/https:\/\/t\.me\/SGExclusiveDrops/);assert.doesNotMatch(html,/>TOP 10 TEES</i)});
+
+check("Black and gold theme and supplied logo",()=>{assert.match(html,/id="sg-exclusive-club-theme"/);assert.match(html,/src="\/sg-exclusive-logo.webp"/);assert.match(html,/class="club-telegram"/);assert.match(html,/--club-gold:linear-gradient/)});
