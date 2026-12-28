@@ -30,3 +30,5 @@ console.log(`${count} regression checks passed`);
 check("SG Exclusive Drops branding and Telegram link",()=>{assert.match(html,/<title>SG Exclusive Drops<\/title>/);assert.match(html,/https:\/\/t\.me\/SGExclusiveDrops/);assert.doesNotMatch(html,/>TOP 10 TEES</i)});
 
 check("Black and gold theme and supplied logo",()=>{assert.match(html,/id="sg-exclusive-club-theme"/);assert.match(html,/src="\/sg-exclusive-logo.webp"/);assert.match(html,/class="club-telegram"/);assert.match(html,/--club-gold:linear-gradient/)});
+
+check("PWA and favicon use SG gold artwork",()=>{assert.match(html,/sg-exclusive-180\.png/);assert.match(html,/sg-favicon-32\.png/);const m=JSON.parse(fs.readFileSync(__dirname+"/site.webmanifest","utf8"));assert.equal(m.theme_color,"#090909");assert.ok(m.icons.some(i=>i.purpose==="maskable"&&i.src==="/sg-exclusive-maskable-512.png"));});
