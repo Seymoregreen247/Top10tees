@@ -26,3 +26,5 @@ check('settings merge supports clearing inventory',()=>{assert.equal(run(`Object
 check('manager PIN is not exposed in public code',()=>{assert.equal(/const\s+ADMIN_PIN|239367/.test(html),false);assert.equal(html.includes('type:"adminAuth"'),true)});
 check('store cache has a freshness limit',()=>{assert.equal(run(`CACHE_MAX_AGE_MS`),21600000)});
 console.log(`${count} regression checks passed`);
+
+check("SG Exclusive Drops branding and Telegram link",()=>{assert.match(html,/<title>SG Exclusive Drops<\/title>/);assert.match(html,/https:\/\/t\.me\/SGExclusiveDrops/);assert.doesNotMatch(html,/>TOP 10 TEES</i)});
