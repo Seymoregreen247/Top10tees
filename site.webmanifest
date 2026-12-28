@@ -5,16 +5,27 @@
     {
       "src": "/sg-exclusive-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/sg-exclusive-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sg-exclusive-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "theme_color": "#090909",
   "background_color": "#090909",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/",
+  "description": "Exclusive apparel drops by Seymore Green — Boston and Detroit.",
+  "scope": "/",
+  "id": "/"
 }
