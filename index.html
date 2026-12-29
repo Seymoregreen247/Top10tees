@@ -293,7 +293,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
   <section class="hero" style="padding:16px 20px;min-height:0;background:linear-gradient(110deg,#002868 0%,#103d8c 72%,#cf1834 100%)"><div class="hero-copy" style="max-width:100%;text-align:center"><img class="club-logo" src="/sg-exclusive-logo.webp" width="206" height="206" alt="SG Exclusive Drops gold emblem" fetchpriority="high"><h1>SG EXCLUSIVE DROPS</h1><p id="hero-sub" style="margin:6px 0">Pick your city. Pick your T-shirt.</p><div class="heritage-byline">BY SEYMORE GREEN · OVER 21 YEARS IN BUSINESS</div><div id="hero-badge" class="eyebrow" style="margin:0">BOSTON EDITION</div><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer" class="club-telegram">JOIN SG EXCLUSIVE DROPS ON TELEGRAM →</a></div></section>
 
   <div class="trust-strip">
-    <div class="trust"><b>FREE SHIPPING $99+</b><span>OR PICK UP IN ROSLINDALE</span></div>
+    <div class="trust"><b>FREE SHIPPING $99+</b><span>WE SHIP ACROSS THE U.S.</span></div>
     <div class="trust"><b>MADE IN BOSTON</b><span>OVER 21 YEARS IN BUSINESS</span></div>
     <div class="trust"><b>SECURE CHECKOUT</b><span>PAYMENTS VIA PAYPAL</span></div>
     <div class="trust"><b>REAL SUPPORT</b><span>TELEGRAM OR EMAIL US DIRECT</span></div>
@@ -488,7 +488,6 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     let activeOutfitStyle="Tee";
     let outfitBundleMode=false;
     let cart=[];
-    let deliveryMethod="shipping";
     let current=null;
     let selection={garment:"Tee",color:"Black",size:"L",qty:1,prints:[]};
 
@@ -923,7 +922,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       lines.innerHTML='<div class="section-note" style="margin-bottom:14px">Your bag is saved on this device. Come back when you’re ready — prices and availability are checked again when you return.</div>'+cart.map((i,n)=>`<div class="cart-line"><img src="${i.image}" alt=""><div><div class="cart-line-name">${escapeXml(i.name)}</div><div class="cart-line-detail">${i.garment} • ${i.color}${i.garment==="Beanie"?"":` • Size ${i.size}`} • Qty ${i.qty}${i.prints&&i.prints.length?` • ${i.prints.join(", ")}`:""}</div><button class="remove" onclick="removeItem(${n})">REMOVE</button><button class="choice" style="display:block;margin-top:9px;font-size:10px" onclick="backToDesign('${i.productId}')">BACK TO THIS DESIGN</button></div><strong>${money(i.total)}</strong></div>`).join("");
       footer.innerHTML=`<div class="cart-summary"><div class="summary-row"><span>Merchandise</span><b>${money(subtotal())}</b></div>${discountAmount()>0?`<div class="summary-row"><span>${discountLabel(cart)}</span><b style="color:var(--red)">-${money(discountAmount())}</b></div>`:""}<div class="summary-row"><span>Shipping</span><span>${subtotal()>=FREE_SHIPPING_THRESHOLD?"FREE":"Calculated next"}</span></div><div class="summary-row total"><span>SUBTOTAL</span><span>${money(subtotal()-discountAmount())}</span></div></div>${subtotal()<FREE_SHIPPING_THRESHOLD?`<div class="section-note" style="margin:8px 0;color:var(--navy);font-weight:700">Add ${money(FREE_SHIPPING_THRESHOLD-subtotal())} more for FREE shipping!</div>`:`<div class="section-note" style="margin:8px 0;color:var(--navy);font-weight:700">You've unlocked FREE shipping 🎉</div>`}<div style="display:flex;gap:8px;margin:12px 0 4px"><input id="cart-discount-input" placeholder="DISCOUNT CODE" style="flex:1;border:1px solid var(--line);padding:8px;text-transform:uppercase" value="${appliedDiscount?appliedDiscount.code:''}"><button class="choice" onclick="applyDiscountCode('cart-discount-input','cart-discount-msg')">${appliedDiscount?"REMOVE":"APPLY"}</button></div><div id="cart-discount-msg" style="font-size:11px;color:var(--muted);margin-bottom:10px"></div><button class="secondary" style="width:100%;border:1px solid var(--line);margin-top:10px" onclick="backToDesign()">BACK TO SECTION · ADD ANOTHER GARMENT</button><button class="checkout" onclick="startCheckout()">CONTINUE TO PAYPAL</button>`;
     }
-    function shippingFee(){if(deliveryMethod!=="shipping")return 0;return subtotal()>=FREE_SHIPPING_THRESHOLD?0:SHIPPING_PRICE}
+    function shippingFee(){return subtotal()>=FREE_SHIPPING_THRESHOLD?0:SHIPPING_PRICE}
     function bundleSavings(items){
       const groups={};items.forEach(item=>{if(!item.bundleId)return;const key=item.productId+"::"+item.bundleId;(groups[key]||(groups[key]=[])).push(item);});
       let savings=0;Object.values(groups).forEach(group=>{
@@ -958,21 +957,21 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       if(msg)msg.textContent=`"${match.code}" applied — ${match.type==="percent"?match.value+"% off":money(match.value)+" off"}.`;
       renderCart();refreshCheckoutTotals();
     }
-    function startCheckout(){if(!cart.length)return;cleanCartAddons();updateCartCount();deliveryMethod="shipping";closeOverlay("cart-overlay");renderCheckout();openOverlay("checkout-overlay");loadPayPal()}
+    function startCheckout(){if(!cart.length)return;cleanCartAddons();updateCartCount();closeOverlay("cart-overlay");renderCheckout();openOverlay("checkout-overlay");loadPayPal()}
     function returnToOutfit(){closeOverlay("checkout-overlay");if(current){renderProductModal();openOverlay("product-overlay");}else backToDesign();}
     function renderCheckout(){
-      document.getElementById("checkout-body").innerHTML=`<button class="choice" style="margin-bottom:14px" onclick="returnToOutfit()">← BACK TO MY OUTFIT</button><div class="checkout-layout"><div><div class="field"><label>FULL NAME</label><input id="buyer-name" autocomplete="name"></div><div class="field"><label>EMAIL</label><input id="buyer-email" type="email" autocomplete="email"></div><div class="field"><label>PHONE</label><input id="buyer-phone" autocomplete="tel"></div><div class="field"><label>DELIVERY</label><select id="delivery" onchange="setDelivery(this.value)"><option value="shipping">Ship my order (${subtotal()>=FREE_SHIPPING_THRESHOLD?"FREE":"+"+money(SHIPPING_PRICE)})</option><option value="pickup">Pickup in Roslindale</option></select></div><div class="field" id="address-field"><label>SHIPPING ADDRESS</label><textarea id="buyer-address" rows="3" placeholder="Street, city, state and ZIP"></textarea></div></div><div><div class="paypal-panel"><div class="paypal-logo">PayPal</div><div class="paypal-message">Complete your order below.</div><div class="paypal-loading-area"><div id="paypal-button-container"></div><div class="paypal-placeholder" id="paypal-placeholder">Loading secure payment options…</div></div></div><div class="cart-summary"><div class="summary-row"><span>Merchandise</span><b>${money(subtotal())}</b></div><div class="summary-row" id="checkout-discount-row" style="${discountAmount()>0?"":"display:none"}"><span>${discountLabel(cart)}</span><b id="checkout-discount" style="color:var(--red)">-${money(discountAmount())}</b></div><div class="summary-row"><span>Shipping</span><b id="checkout-shipping">${shippingFee()===0&&deliveryMethod==="shipping"?"FREE":money(shippingFee())}</b></div><div class="summary-row total"><span>TOTAL</span><span id="checkout-total">${money(grandTotal())}</span></div></div><div style="display:flex;gap:8px;margin:12px 0 4px"><input id="checkout-discount-input" placeholder="DISCOUNT CODE" style="flex:1;border:1px solid var(--line);padding:8px;text-transform:uppercase" value="${appliedDiscount?appliedDiscount.code:''}"><button class="choice" onclick="applyDiscountCode('checkout-discount-input','checkout-discount-msg')">${appliedDiscount?"REMOVE":"APPLY"}</button></div><div id="checkout-discount-msg" style="font-size:11px;color:var(--muted)"></div></div></div>`;
+      document.getElementById("checkout-body").innerHTML=`<button class="choice" style="margin-bottom:14px" onclick="returnToOutfit()">← BACK TO MY OUTFIT</button><div class="checkout-layout"><div><div class="field"><label>FULL NAME</label><input id="buyer-name" autocomplete="name"></div><div class="field"><label>EMAIL</label><input id="buyer-email" type="email" autocomplete="email"></div><div class="field"><label>PHONE</label><input id="buyer-phone" autocomplete="tel"></div><div class="field" id="address-field"><label>SHIPPING ADDRESS</label><textarea id="buyer-address" rows="3" placeholder="Street, city, state and ZIP"></textarea></div></div><div><div class="paypal-panel"><div class="paypal-logo">PayPal</div><div class="paypal-message">Complete your order below.</div><div class="paypal-loading-area"><div id="paypal-button-container"></div><div class="paypal-placeholder" id="paypal-placeholder">Loading secure payment options…</div></div></div><div class="cart-summary"><div class="summary-row"><span>Merchandise</span><b>${money(subtotal())}</b></div><div class="summary-row" id="checkout-discount-row" style="${discountAmount()>0?"":"display:none"}"><span>${discountLabel(cart)}</span><b id="checkout-discount" style="color:var(--red)">-${money(discountAmount())}</b></div><div class="summary-row"><span>Shipping</span><b id="checkout-shipping">${shippingFee()===0?"FREE":money(shippingFee())}</b></div><div class="summary-row total"><span>TOTAL</span><span id="checkout-total">${money(grandTotal())}</span></div></div><div style="display:flex;gap:8px;margin:12px 0 4px"><input id="checkout-discount-input" placeholder="DISCOUNT CODE" style="flex:1;border:1px solid var(--line);padding:8px;text-transform:uppercase" value="${appliedDiscount?appliedDiscount.code:''}"><button class="choice" onclick="applyDiscountCode('checkout-discount-input','checkout-discount-msg')">${appliedDiscount?"REMOVE":"APPLY"}</button></div><div id="checkout-discount-msg" style="font-size:11px;color:var(--muted)"></div></div></div>`;
     }
     function refreshCheckoutTotals(){
       const row=document.getElementById("checkout-discount-row");if(row){row.style.display=discountAmount()>0?"":"none";const label=row.querySelector("span");if(label)label.textContent=discountLabel(cart);}
       const discount=document.getElementById("checkout-discount");if(discount)discount.textContent="-"+money(discountAmount());
       const input=document.getElementById("checkout-discount-input");if(input){input.value=appliedDiscount?appliedDiscount.code:"";const button=input.nextElementSibling;if(button)button.textContent=appliedDiscount?"REMOVE":"APPLY";}
-      setDelivery(deliveryMethod);
+      refreshShippingTotals();
     }
-    function setDelivery(value){deliveryMethod=value;const address=document.getElementById("address-field");if(address)address.classList.toggle("hidden",value==="pickup");const ship=document.getElementById("checkout-shipping"),total=document.getElementById("checkout-total");if(ship)ship.textContent=shippingFee()===0&&deliveryMethod==="shipping"?"FREE":money(shippingFee());if(total)total.textContent=money(grandTotal())}
+    function refreshShippingTotals(){const ship=document.getElementById("checkout-shipping"),total=document.getElementById("checkout-total");if(ship)ship.textContent=shippingFee()===0?"FREE":money(shippingFee());if(total)total.textContent=money(grandTotal())}
     function validBuyer(){
       const name=document.getElementById("buyer-name"),email=document.getElementById("buyer-email"),phone=document.getElementById("buyer-phone"),address=document.getElementById("buyer-address");
-      const fields=[name,email,phone];if(deliveryMethod==="shipping")fields.push(address);let ok=true;fields.forEach(f=>{if(!f||!f.value.trim()){if(f)f.style.borderColor="var(--red)";ok=false}else f.style.borderColor=""});
+      const fields=[name,email,phone,address];let ok=true;fields.forEach(f=>{if(!f||!f.value.trim()){if(f)f.style.borderColor="var(--red)";ok=false}else f.style.borderColor=""});
       if(email&&email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){email.style.borderColor="var(--red)";ok=false}return ok;
     }
     function loadPayPal(){
@@ -1051,8 +1050,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         buyerName:document.getElementById("buyer-name")?.value||"",
         buyerEmail:document.getElementById("buyer-email")?.value||"",
         buyerPhone:document.getElementById("buyer-phone")?.value||"",
-        deliveryMethod,
-        address:deliveryMethod==="shipping"?(document.getElementById("buyer-address")?.value||""):"Pickup in Roslindale",
+        deliveryMethod:"shipping",
+        address:document.getElementById("buyer-address")?.value||"",
         items:cart.map(i=>({name:i.name,color:i.color,size:i.size,qty:i.qty,garment:i.garment,productId:i.productId,prints:i.prints||[],total:i.total})),
         subtotal:subtotal(),
         discountCode:appliedDiscount?appliedDiscount.code:"",
@@ -1475,7 +1474,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       msg.textContent=ok?"Verified online. Customer add-on visibility and prices updated.":"Save could not be verified online. Keep this page open and retry.";
     }
     function renderShippingTab(){
-      return `<div class="section-note" style="margin-bottom:18px">Set the shipping cost charged at checkout, plus a free-shipping threshold. Pickup in Roslindale always stays free. This updates for every visitor as soon as you save.</div>
+      return `<div class="section-note" style="margin-bottom:18px">Set the shipping cost charged at checkout, plus a free-shipping threshold. This updates for every visitor as soon as you save.</div>
       <div style="max-width:320px">
         <div class="choice-title" style="margin-top:0">SHIPPING COST</div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
