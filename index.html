@@ -277,6 +277,38 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
 .zoom-close{background:#16110a!important;color:#f4d681!important;border:1px solid #8e6927}
 @media(max-width:760px){.brand-mark{width:44px!important;height:44px!important}.brand-name{font-size:18px!important;line-height:1.05!important}.hero{padding:26px 16px 27px!important}.hero h1{letter-spacing:.7px!important}.club-logo{width:148px;margin-bottom:13px}.cart-button{padding:9px 11px!important}.site-header{gap:8px!important}main#collection{padding-top:24px!important}.section-head{padding-bottom:17px!important}}
 @media(prefers-reduced-motion:reduce){.product-card,.product-card img{transition:none!important}}
+/* Uniform artwork-first collection and illustrative on-demand previews. */
+.art-wrap{aspect-ratio:1!important;display:grid;place-items:center;padding:32px 20px 18px!important}
+.art-wrap img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain!important}
+.product-card:hover .art-wrap img{transform:none!important}
+.art-wrap:after{display:none!important}
+.art-watermark span{color:rgba(70,61,42,.28)!important;text-shadow:0 1px 1px rgba(255,255,255,.8)}
+.logo-awaiting{display:grid;place-content:center;text-align:center;gap:8px;color:#382c17;width:100%;height:100%;padding:16px}
+.logo-awaiting strong{font-size:clamp(13px,2vw,22px);letter-spacing:.06em;overflow-wrap:anywhere}
+.logo-awaiting small{font-size:10px;color:#756b58}
+.product-bottom{display:flex!important;flex-wrap:wrap;gap:8px}
+.product-bottom .choose{white-space:normal!important}
+.design-focus{width:min(100%,310px);margin:0 auto 16px;display:grid;place-items:center;padding:22px;box-sizing:border-box}
+.design-focus img{object-fit:contain;width:100%;height:100%}
+.logo-style-choices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+.logo-style-choices>.choice{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;text-align:center;white-space:normal}
+.logo-style-choices strong{font-size:15px}
+.uploaded-garment{max-width:300px;margin:auto}
+.garment-stage{position:relative;margin:0 auto;width:min(100%,300px);height:254px;border-radius:12px;background:#f2ede4;overflow:hidden;display:grid;place-items:center}
+.garment-body{position:absolute;inset:8px 18px;background:var(--garment-color);filter:drop-shadow(0 4px 5px #0004);clip-path:polygon(28% 7%,39% 1%,43% 6%,50% 8%,57% 6%,61% 1%,72% 7%,98% 30%,83% 47%,73% 35%,73% 97%,27% 97%,27% 35%,17% 47%,2% 30%)}
+.garment-stage.hoodie .garment-body{clip-path:polygon(30% 18%,36% 13%,37% 4%,44% 0,56% 0,63% 4%,64% 13%,70% 18%,84% 23%,97% 83%,81% 88%,72% 47%,72% 97%,28% 97%,28% 47%,19% 88%,3% 83%,16% 23%)}
+.garment-stage.hoodie:before{content:"";position:absolute;z-index:1;top:21px;left:44%;width:12%;height:28px;border:1px solid #8887;border-radius:45%}
+.garment-stage.hat .garment-body{inset:54px 34px 50px;clip-path:none;border-radius:52% 52% 17% 17%;background:var(--garment-color);box-shadow:inset -13px -9px 20px #0003;border:1px solid #8885}
+.garment-stage.hat .garment-body:after{content:"";position:absolute;bottom:-18px;left:2%;width:96%;height:37px;background:var(--garment-color);border:1px solid #8888;border-radius:50%;box-shadow:0 3px 8px #0002}
+.garment-stage .applied-logo{z-index:2;position:absolute;top:32%;left:34%;width:32%;height:33%;object-fit:contain}
+.garment-stage.hoodie .applied-logo{top:32%;height:29%}
+.garment-stage.hat .applied-logo{top:34%;left:38%;width:24%;height:24%}
+.preview-caption{font-size:11px;color:#655c4c;text-align:center;margin:8px 0 14px}
+.preview-empty{padding:22px;background:#f2ede4;text-align:center;border-radius:10px;color:#655c4c;font-size:13px}
+.admin-garment-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:8px}
+.admin-garment-row small{display:block;margin-top:5px;color:var(--muted)}
+@media(max-width:430px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.art-wrap{padding:28px 10px 12px!important}.product-info{padding:11px!important}.product-name{font-size:15px!important}.product-bottom .price{font-size:14px!important}.product-bottom .choose{font-size:10px!important;padding:7px!important}.rank{padding:5px 6px!important;font-size:10px!important}.share-btn{width:26px!important;height:26px!important}}
+
 </style>
 </head>
 <body>
@@ -290,7 +322,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     </div>
   </header>
 
-  <section class="hero" style="padding:16px 20px;min-height:0;background:linear-gradient(110deg,#002868 0%,#103d8c 72%,#cf1834 100%)"><div class="hero-copy" style="max-width:100%;text-align:center"><img class="club-logo" src="/sg-exclusive-logo.webp" width="206" height="206" alt="SG Exclusive Drops gold emblem" fetchpriority="high"><h1>SG EXCLUSIVE DROPS</h1><p id="hero-sub" style="margin:6px 0">Pick your city. Pick your T-shirt.</p><div class="heritage-byline">BY SEYMORE GREEN · OVER 21 YEARS IN BUSINESS</div><div id="hero-badge" class="eyebrow" style="margin:0">BOSTON EDITION</div><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer" class="club-telegram">JOIN SG EXCLUSIVE DROPS ON TELEGRAM →</a></div></section>
+  <section class="hero" style="padding:16px 20px;min-height:0;background:linear-gradient(110deg,#002868 0%,#103d8c 72%,#cf1834 100%)"><div class="hero-copy" style="max-width:100%;text-align:center"><img class="club-logo" src="/sg-exclusive-logo.webp" width="206" height="206" alt="SG Exclusive Drops gold emblem" fetchpriority="high"><h1>SG EXCLUSIVE DROPS</h1><p id="hero-sub" style="margin:6px 0">Pick your design. Make it yours.</p><div class="heritage-byline">BY SEYMORE GREEN · OVER 21 YEARS IN BUSINESS</div><div id="hero-badge" class="eyebrow" style="margin:0">BOSTON EDITION</div><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer" class="club-telegram">JOIN SG EXCLUSIVE DROPS ON TELEGRAM →</a></div></section>
 
   <div class="trust-strip">
     <div class="trust"><b>FREE SHIPPING $99+</b><span>WE SHIP ACROSS THE U.S.</span></div>
@@ -302,7 +334,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
   <main id="collection">
     <div class="section-head">
       <div><div class="section-kicker">THE EXCLUSIVE COLLECTION</div><h2>Pick your design</h2></div>
-      <div class="section-note">The logo comes first. Tap any watermarked design, then choose your T-shirt color and size. <a href="policies.html#sizing" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">See size chart →</a><br><span style="font-size:10px;font-weight:800;letter-spacing:.8px">PREVIEW ART IS WATERMARKED.</span></div>
+      <div class="section-note">Choose your artwork, then make it yours. T-shirt $30 · Hoodie $50 · Flexfit fitted hat $25. Pick your color and size. <a href="policies.html#sizing" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">See size chart →</a><br><span style="font-size:10px;font-weight:800;letter-spacing:.8px">PREVIEW ART IS WATERMARKED.</span></div>
     </div>
     <div class="product-grid" id="product-grid"></div>
   </main>
@@ -446,11 +478,11 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const values=Object.keys(SIZE_UPCHARGE).map(size=>getStock(product,color,size));
       return values.includes(Infinity)?Infinity:values.reduce((sum,v)=>sum+v,0);
     }
-    const GARMENTS={Tee:0,Hoodie:0,"Crew Neck":0,Beanie:0};
+    const GARMENTS={Tee:0,Hoodie:0,Hat:0};
     const COLORS=["Black","White","Red","Gray","Blue"];
     const COLOR_HEX={Black:"#101418",White:"#ffffff",Red:"#d71936",Gray:"#b6b6b6",Blue:"#2563eb"};
     const PRINTS={"Left Sleeve":5,"Right Sleeve":5,"Back Print":10};
-    const ADDON_STYLES=["Tee","Long Sleeve","Crew Neck","Hoodie"];
+    const ADDON_STYLES=["Tee","Hoodie"];
     let printAddonRules={};
     function addonRule(style){
       const rule=printAddonRules[style]||{};
@@ -468,16 +500,20 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       cart.forEach(item=>{
         const p=PRODUCTS.find(p=>p.id===item.productId);if(!p)return;
         item.prints=validPrints(item.garment,item.prints);
-        item.total=(stylePrice(p,item.garment)+(item.garment==="Beanie"?0:(SIZE_UPCHARGE[item.size]||0))+addonTotal(item.garment,item.prints))*item.qty;
+        item.total=(stylePrice(p,item.garment)+sizeCharge(item.garment,item.size)+addonTotal(item.garment,item.prints))*item.qty;
       });
     }
     /* ---- Garment pricing: design first, garment second ---- */
-    const HOODIE_PRICE=49.99;
-    const CREWNECK_PRICE=37.99;
-    const BEANIE_PRICE=24.99;
-    const LONG_SLEEVE_PRICE=34.99;
-    const PRODUCT_STYLES=["Tee","Long Sleeve","Crew Neck","Hoodie","Beanie"];
-    // Each design starts with tees; admin can enable additional garments later.
+    const HOODIE_PRICE=50;
+    const HAT_PRICE=25;
+    const PRODUCT_STYLES=["Tee","Hoodie","Hat"];
+    const FIXED_STYLE_PRICES={Tee:30,Hoodie:50,Hat:25};
+    const HAT_SIZES=["S/M","L/XL"];
+    function garmentSizes(style){return style==="Hat"?HAT_SIZES:Object.keys(SIZE_UPCHARGE);}
+    function sizeCharge(style,size){return style==="Hat"?0:(SIZE_UPCHARGE[size]||0);}
+    function garmentLabel(style){return style==="Tee"?"T-shirt":style==="Hat"?"Flexfit fitted hat":style;}
+    function designArtwork(product){return product.logoImage||"";}
+    function logoTile(product){return designArtwork(product)?`<img src="${escapeXml(designArtwork(product))}" alt="${escapeXml(product.name)} artwork" draggable="false">`:`<div class="logo-awaiting"><strong>${escapeXml(product.name)}</strong><small>Artwork preview coming soon</small></div>`;}
     let adminSetMode=false;
     function customerStyles(product){return availableStyles(product);}
     const ALL_HOODIE_COLORS=["Black","White","Gray","Navy","Red","Maroon","Olive","Charcoal"];
@@ -568,7 +604,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     function printsCost(){return addonTotal(selection.garment,selection.prints)}
     function productTotal(){
       const base=stylePrice(current,selection.garment||"Tee");
-      const sizeUp=selection.garment==="Beanie"?0:(SIZE_UPCHARGE[selection.size]||0);
+      const sizeUp=sizeCharge(selection.garment,selection.size);
       const printUp=printsCost();
       return (base+sizeUp+printUp)*selection.qty;
     }
@@ -588,8 +624,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     let collectionCountdownTimer=null;
     let finishCollectionCountdown=null;
     function renderCollectionCountdown(){
-      if(!collectionIntroActive)return '<div role="status" aria-live="polite" style="grid-column:1/-1;padding:32px;text-align:center">Loading your T-shirts…</div>';
-      return `<div class="collection-countdown" role="status" aria-live="polite"><div class="countdown-kicker">SG EXCLUSIVE DROPS</div><h3>Are you ready for the latest?</h3><div id="collection-countdown-number" class="countdown-number">${collectionCountdownValue||""}</div><p id="collection-countdown-copy">${collectionCountdownValue?"Your next favorite tee is coming…":"Almost here — loading the latest tees…"}</p></div>`;
+      if(!collectionIntroActive)return '<div role="status" aria-live="polite" style="grid-column:1/-1;padding:32px;text-align:center">Loading your designs…</div>';
+      return `<div class="collection-countdown" role="status" aria-live="polite"><div class="countdown-kicker">SG EXCLUSIVE DROPS</div><h3>Are you ready for the latest?</h3><div id="collection-countdown-number" class="countdown-number">${collectionCountdownValue||""}</div><p id="collection-countdown-copy">${collectionCountdownValue?"Your next favorite design is coming…":"Almost here — loading the latest designs…"}</p></div>`;
     }
     function stopCollectionCountdown(){
       clearTimeout(collectionCountdownTimer);collectionCountdownTimer=null;
@@ -606,7 +642,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
           if(collectionCountdownValue>0){collectionCountdownTimer=setTimeout(tick,1000);}
           else{
             const copy=document.getElementById("collection-countdown-copy");
-            if(copy)copy.textContent="Almost here — loading the latest tees…";
+            if(copy)copy.textContent="Almost here — loading the latest designs…";
             stopCollectionCountdown();
           }
         }
@@ -626,7 +662,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         const i=PRODUCTS.indexOf(p);
         const locked=isProductLocked(p);
         const cardOnClick=locked?`focusUnlockInput()`:`chooseProduct(${i})`;
-        return `<article class="product-card ${locked?'is-locked':''}" role="button" tabindex="0" aria-label="${locked?'Locked design':'Choose '+escapeXml(p.name)}" onclick="${cardOnClick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cardOnClick}}"><div class="rank">NO. ${String(displayI+1).padStart(2,"0")}</div>${locked?'':`<button class="share-btn" onclick="shareProduct(${i},event)" aria-label="Share ${escapeXml(p.name)}" title="Share">${shareIcon()}</button>`}<div class="art-wrap" oncontextmenu="return false"><img src="${productArt(p,i)}" alt="${escapeXml(p.name)}" loading="${displayI<2?'eager':'lazy'}" decoding="async" fetchpriority="${displayI<2?'high':'low'}" style="${locked?'filter:blur(14px) grayscale(60%);transform:scale(1.08)':''}">${locked?'':watermark()}${locked?'<div class=\"lock-overlay\"><div class=\"lock-icon\">&#128274;</div><div class=\"lock-label\">LOCKED DESIGN</div><div class=\"lock-sub\">Enter your code to unlock</div></div>':''}</div><div class="product-info"><div class="product-name">${locked?'???':escapeXml(p.name)}</div>${locked?'':soldBadge(p)}<div class="product-tag">${locked?'Exclusive Access Only':'WATERMARKED LOGO • '+escapeXml(p.tag)}</div><div class="product-bottom"><div class="price">${locked?'&nbsp;':`T-SHIRTS ${money(p.price)}`}</div><button class="choose" onclick="event.stopPropagation();${cardOnClick}">${locked?'Unlock':'View Styles'}</button></div></div></article>`;
+        return `<article class="product-card ${locked?'is-locked':''}" role="button" tabindex="0" aria-label="${locked?'Locked design':'Choose '+escapeXml(p.name)}" onclick="${cardOnClick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cardOnClick}}"><div class="rank">NO. ${String(displayI+1).padStart(2,"0")}</div>${locked?'':`<button class="share-btn" onclick="shareProduct(${i},event)" aria-label="Share ${escapeXml(p.name)}" title="Share">${shareIcon()}</button>`}<div class="art-wrap" oncontextmenu="return false">${locked?'<div class="logo-awaiting" aria-hidden="true"></div>':logoTile(p)}${locked?'':watermark()}${locked?'<div class=\"lock-overlay\"><div class=\"lock-icon\">&#128274;</div><div class=\"lock-label\">LOCKED DESIGN</div><div class=\"lock-sub\">Enter your code to unlock</div></div>':''}</div><div class="product-info"><div class="product-name">${locked?'???':escapeXml(p.name)}</div>${locked?'':soldBadge(p)}<div class="product-tag">${locked?'Exclusive Access Only':(p.logoImage?'WATERMARKED ARTWORK':'ARTWORK COMING SOON')}</div><div class="product-bottom"><div class="price">${locked?'&nbsp;':`$25–$50`}</div><button class="choose" onclick="event.stopPropagation();${cardOnClick}">${locked?'Unlock':'Choose garment'}</button></div></div></article>`;
       }).join("");
       renderCityToggle();renderCityChrome();renderUnlockBar();
     }
@@ -673,12 +709,12 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         const avail=Object.keys(SIZE_UPCHARGE).find(sz=>getStock(current,firstColor,sz)>0);
         if(avail)size=avail;
       }
-      selection={garment:customerStyles(current)[0]||"Tee",color:firstColor,size,qty:1,prints:[]};if(selection.garment==="Beanie")selection.size="One Size";renderProductModal();openOverlay("product-overlay");
+      selection={garment:customerStyles(current)[0]||"Tee",color:firstColor,size,qty:1,prints:[]};if(selection.garment==="Hat")selection.size=HAT_SIZES[0];renderProductModal();openOverlay("product-overlay");
       try{const url=new URL(window.location.href);url.searchParams.set("product",current.id);url.searchParams.set("city",current.city||currentCity);history.replaceState(null,"",url);}catch(e){}
     }
     function renderChoices(values,key){return values.map(v=>`<button class="choice ${selection[key]===v?'on':''}" onclick="setChoice('${key}','${v}')">${v}${key==='garment'&&GARMENTS[v]?` +${money(GARMENTS[v])}`:''}</button>`).join("")}
     function renderSizeChoices(){
-      if(selection.garment==="Beanie")return '<span class="choice on">ONE SIZE FITS ALL</span>';
+      if(selection.garment==="Hat")return HAT_SIZES.map(v=>`<button class="choice ${selection.size===v?'on':''}" onclick="setChoice('size','${v}')">${v}</button>`).join("");
       return Object.keys(SIZE_UPCHARGE).map(v=>{
         const stock=getStock(current,selection.color,v);
         const soldOut=stock<=0;
@@ -696,20 +732,20 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     function renderPrintChoices(){if(!addonRule(selection.garment).enabled)return "";return Object.keys(PRINTS).map(v=>`<button class="choice ${selection.prints.includes(v)?'on':''}" onclick="togglePrint('${v}')">${v} +${money(addonRule(selection.garment).prices[v])}</button>`).join("")}
     function togglePrint(value){if(!addonRule(selection.garment).enabled||!Object.hasOwn(PRINTS,value))return;const i=selection.prints.indexOf(value);if(i>-1)selection.prints.splice(i,1);else selection.prints.push(value);renderProductModal()}
     function availableStyles(product){
-      const enabled=Array.isArray(product.enabledStyles)?product.enabledStyles:PRODUCT_STYLES;
-      return PRODUCT_STYLES.filter(style=>enabled.includes(style));
+      return [...PRODUCT_STYLES];
+
     }
     function toggleStyleOffer(productId,style,checkbox){
-      const p=PRODUCTS.find(p=>p.id===productId);if(!p)return;
-      const enabled=availableStyles(p);
-      if(!checkbox.checked&&enabled.length===1&&enabled.includes(style)){checkbox.checked=true;alert("Keep at least one garment available.");return;}
-      p.enabledStyles=checkbox.checked?PRODUCT_STYLES.filter(g=>enabled.includes(g)||g===style):enabled.filter(g=>g!==style);
-      const msg=document.getElementById("quick-save-msg");if(msg)msg.textContent="Garment availability changed — tap SAVE DESIGN.";
+      // The three garment formats are offered on every design.
+      if(checkbox)checkbox.checked=true;
+
+
+
     }
     function stylePrice(product,style){
-      if(style==="Tee")return product.price;
-      const defaults={Hoodie:HOODIE_PRICE,"Crew Neck":CREWNECK_PRICE,Beanie:BEANIE_PRICE,"Long Sleeve":LONG_SLEEVE_PRICE};
-      return (product.stylePrices&&typeof product.stylePrices[style]==="number")?product.stylePrices[style]:defaults[style];
+      return FIXED_STYLE_PRICES[style]??0;
+
+
     }
     function renderStyleChoices(){
       return (setQueue.length?[setQueue[0]]:customerStyles(current)).map(g=>{
@@ -721,7 +757,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     function setStyle(style){
       if(!customerStyles(current).includes(style))return;
       selection.garment=style;
-      if(style==="Beanie"){selection.size="One Size";selection.prints=[];}else if(selection.size==="One Size")selection.size="L";
+      if(style==="Hat"){selection.size=HAT_SIZES[0];selection.prints=[];}else if(!garmentSizes(style).includes(selection.size))selection.size="L";
       selection.prints=[];
       const allowed=current.colors&&current.colors.length?current.colors:COLORS;
       if(!allowed.includes(selection.color))selection.color=allowed[0];
@@ -730,25 +766,34 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     function garmentPreview(product,style,color,index){
       const image=product.garmentImages&&product.garmentImages[style];
       if(image)return image;
-      if(style==="Tee"&&!product.logoImage){const legacy=enabledProductImage(product,color);if(legacy)return legacy;}
+      if(style==="Tee"){const legacy=enabledProductImage(product,color);if(legacy)return legacy;}
       return productArt(product,index);
     }
     function hasGarmentPreview(product,style){
-      return !!(product.garmentImages&&product.garmentImages[style]);
+      return !!((product.garmentImages&&product.garmentImages[style])||(style==="Tee"&&enabledProductImage(product)));
     }
     function currentDisplayImage(product,i){
       return garmentPreview(product,selection.garment,selection.color,i);
     }
     function zoomOutfitMain(){if(current)openImageZoom(productArt(current,PRODUCTS.indexOf(current)),current.name);}
+    function garmentStage(product,style,color){
+      const specific=product.garmentImages&&product.garmentImages[style];
+      const legacy=style==="Tee"&&enabledProductImage(product,color);
+      if(specific||legacy)return `<div class="uploaded-garment modal-art" onclick="zoomActiveOutfit()"><img src="${escapeXml(specific||legacy)}" alt="${escapeXml(garmentLabel(style))} representative photo">${watermark()}<div class="zoom-hint">TAP TO ZOOM</div></div><p class="preview-caption">Representative photo${specific?" · selected color may differ":""}.</p>`;
+      if(!product.logoImage)return `<div class="preview-empty">A garment preview will be available when the artwork is uploaded.</div>`;
+      const kind=style==="Hat"?"hat":style==="Hoodie"?"hoodie":"tee";
+      const hex=COLOR_HEX[color]||HOODIE_COLOR_HEX[color]||"#101418";
+      return `<div class="garment-stage ${kind}" style="--garment-color:${hex}"><div class="garment-body"></div><img class="applied-logo" src="${escapeXml(product.logoImage)}" alt="${escapeXml(product.name)} on ${escapeXml(garmentLabel(style))}">${watermark()}</div><p class="preview-caption">Illustrative preview · ${escapeXml(color)} ${escapeXml(garmentLabel(style))} · actual placement and fit may vary.</p>`;
+    }
     function initOutfit(){
       outfitBundleMode=false;activeOutfitStyle=customerStyles(current)[0]||"Tee";
-      outfitDraft={productId:current.id,rows:Object.fromEntries(customerStyles(current).map((g,i)=>[g,{selected:i===0,garment:g,color:(current.colors||COLORS)[0],size:g==="Beanie"?"One Size":"L",qty:1,prints:[]}]))};
+      outfitDraft={productId:current.id,rows:Object.fromEntries(customerStyles(current).map((g,i)=>[g,{selected:i===0,garment:g,color:(current.colors||COLORS)[0],size:g==="Hat"?HAT_SIZES[0]:"L",qty:1,prints:[]}]))};
     }
     function outfitItems(){
       if(!current||!outfitDraft)return [];
       return Object.values(outfitDraft.rows).filter(row=>row.selected&&customerStyles(current).includes(row.garment)).map(row=>{
         const prints=validPrints(row.garment,row.prints);
-        const total=(stylePrice(current,row.garment)+(row.garment==="Beanie"?0:(SIZE_UPCHARGE[row.size]||0))+addonTotal(row.garment,prints))*row.qty;
+        const total=(stylePrice(current,row.garment)+sizeCharge(row.garment,row.size)+addonTotal(row.garment,prints))*row.qty;
         return {productId:current.id,name:current.name,image:garmentPreview(current,row.garment,row.color,PRODUCTS.indexOf(current)),...row,prints,total,bundleId:outfitBundleMode?"draft-bundle":null};
       });
     }
@@ -777,7 +822,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       if(!outfitBundleMode&&key!=="selected")row.selected=true;
       if(key==="qty")row.qty=Math.max(1,Math.min(retailQtyCap(),Math.floor(Number(value)||1)));
       if(key==="color"&&(current.colors||COLORS).includes(value))row.color=value;
-      if(key==="size"&&style!=="Beanie"&&Object.hasOwn(SIZE_UPCHARGE,value))row.size=value;
+      if(key==="size"&&garmentSizes(style).includes(value))row.size=value;
       if(key==="print"&&addonRule(style).enabled){const i=row.prints.indexOf(value);if(i>=0)row.prints.splice(i,1);else row.prints.push(value);}
       renderProductModal();
     }
@@ -791,11 +836,12 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const mainImage=productArt(current,PRODUCTS.indexOf(current));
       const style=activeOutfitStyle,row=outfitDraft.rows[style];
       document.getElementById("product-modal-body").innerHTML=`<h3 style="margin:0 0 12px;color:var(--navy)">${escapeXml(current.name)}</h3>${soldBadge(current)}
-      <div class="focused-garment-preview modal-art" onclick="zoomActiveOutfit()"><img src="${garmentPreview(current,style,row.color,PRODUCTS.indexOf(current))}" alt="${escapeXml(current.name)} — ${style}">${watermark()}<div class="zoom-hint">TAP TO ZOOM</div></div>
+       <div class="design-focus modal-art" ${current.logoImage?'onclick="zoomOutfitMain()"':""}>${logoTile(current)}${watermark()}${current.logoImage?'<div class="zoom-hint">TAP TO ZOOM</div>':""}</div>
       ${adminSetMode&&manageUnlocked?`<div class="outfit-mode-switch"><button class="choice ${!outfitBundleMode?'on':''}" onclick="setOutfitMode(false)">ONE GARMENT</button><button class="choice ${outfitBundleMode?'on':''}" onclick="setOutfitMode(true)">BUILD A SET</button></div>`:''}
-      <div class="choice-title">CHOOSE YOUR GARMENT</div><div class="focused-style-choices">${customerStyles(current).map(g=>`<button class="choice ${g===style?'on':''}" onclick="selectOutfitStyle('${g}')"><img src="${garmentPreview(current,g,outfitDraft.rows[g].color,PRODUCTS.indexOf(current))}" alt="" style="width:64px;height:58px;object-fit:contain;display:block;margin:0 auto 4px"><span>${g==='Tee'?'T-shirt':g}</span><small style="display:block">${money(stylePrice(current,g))}</small></button>`).join('')}</div>
+       <div class="choice-title">CHOOSE YOUR GARMENT</div><div class="focused-style-choices logo-style-choices">${customerStyles(current).map(g=>`<button class="choice ${g===style?'on':''}" onclick="selectOutfitStyle('${g}')"><span>${garmentLabel(g)}</span><strong>${money(stylePrice(current,g))}</strong></button>`).join('')}</div>
+       <div class="choice-title">YOUR GARMENT PREVIEW</div>${garmentStage(current,style,row.color)}
       ${outfitBundleMode?`<p class="section-note" style="margin:10px 0">Choose 2+ pieces to build a set. Choose each size below. 3+ pieces of this design save ${BUNDLE_PERCENT}%.</p><div class="choices">${Object.values(outfitDraft.rows).filter(r=>r.selected).map(r=>`<span class="choice" style="display:flex;gap:6px;align-items:center"><button style="border:0;background:none;color:inherit;font-size:11px" onclick="selectOutfitStyle('${r.garment}')">${r.garment==='Tee'?'T-shirt':r.garment} · ${r.size} · ${r.qty}</button><button aria-label="Remove ${r.garment} from set" style="border:0;background:none;color:var(--red)" onclick="editOutfit('${r.garment}','selected',false)">×</button></span>`).join('')}</div>`:''}
-      <button class="outfit-size-cue" onclick="scrollToOutfitOptions()">Choose size &amp; color below ↓</button><div id="outfit-options" class="choice-title">${style==='Tee'?'T-SHIRT':style.toUpperCase()} OPTIONS</div><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="font-size:12px">Color<select style="display:block;padding:9px" onchange="editOutfit('${style}','color',this.value)">${colors.map(c=>`<option ${c===row.color?'selected':''}>${c}</option>`).join('')}</select></label>${style==='Beanie'?'<span style="padding:12px;font-size:12px;font-weight:700">ONE SIZE FITS ALL</span>':`<label style="font-size:12px">Size<select style="display:block;padding:9px" onchange="editOutfit('${style}','size',this.value)">${Object.keys(SIZE_UPCHARGE).map(size=>`<option value="${size}" ${size===row.size?'selected':''}>${size}${SIZE_UPCHARGE[size]?' +'+money(SIZE_UPCHARGE[size]):''}</option>`).join('')}</select></label>`}<label style="font-size:12px">Quantity<input type="number" style="display:block;width:65px;padding:9px" min="1" max="${retailQtyCap()}" value="${row.qty}" onchange="editOutfit('${style}','qty',this.value)"></label></div>${addonRule(style).enabled?`<div style="margin-top:10px">${Object.keys(PRINTS).map(p=>`<label style="display:block;font-size:12px"><input type="checkbox" ${row.prints.includes(p)?'checked':''} onchange="editOutfit('${style}','print','${p}')">${p} +${money(addonRule(style).prices[p])}</label>`).join('')}</div>`:''}
+      <button class="outfit-size-cue" onclick="scrollToOutfitOptions()">Choose size &amp; color below ↓</button><div id="outfit-options" class="choice-title">${style==='Tee'?'T-SHIRT':style.toUpperCase()} OPTIONS</div><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="font-size:12px">Color<select style="display:block;padding:9px" onchange="editOutfit('${style}','color',this.value)">${colors.map(c=>`<option ${c===row.color?'selected':''}>${c}</option>`).join('')}</select></label>${`<label style="font-size:12px">Size<select style="display:block;padding:9px" onchange="editOutfit('${style}','size',this.value)">${garmentSizes(style).map(size=>`<option value="${size}" ${size===row.size?'selected':''}>${size}${sizeCharge(style,size)?' +'+money(sizeCharge(style,size)):''}</option>`).join('')}</select></label>`}<label style="font-size:12px">Quantity<input type="number" style="display:block;width:65px;padding:9px" min="1" max="${retailQtyCap()}" value="${row.qty}" onchange="editOutfit('${style}','qty',this.value)"></label></div>${addonRule(style).enabled?`<div style="margin-top:10px">${Object.keys(PRINTS).map(p=>`<label style="display:block;font-size:12px"><input type="checkbox" ${row.prints.includes(p)?'checked':''} onchange="editOutfit('${style}','print','${p}')">${p} +${money(addonRule(style).prices[p])}</label>`).join('')}</div>`:''}
       <div class="outfit-footer" id="outfit-footer"><details class="outfit-total-details"><summary><span>${outfitBundleMode?'Set total':'Garment price'} <strong>${money(total-discount)}</strong><small>${pieces} selected${cart.length?' · '+cart.reduce((n,i)=>n+i.qty,0)+' in bag':''}</small></span><span class="outfit-details-label">Details ▾</span></summary><div class="outfit-breakdown"><div class="summary-row"><span>Selected garments</span><b>${money(items.reduce((n,item)=>n+item.total,0))}</b></div>${discount>0?`<div class="summary-row"><span>Bundle savings (${BUNDLE_PERCENT}%)</span><b>-${money(discount)}</b></div>`:''}<small>Shipping is shown at checkout. Bundle savings exclude size and extra-print charges.</small>${cart.length?'<button class="choice" style="margin-top:8px" onclick="openCart()">VIEW BAG</button>':''}</div></details><div class="outfit-footer-actions"><button class="add-bag" onclick="addOutfit(false)" ${!items.length||(outfitBundleMode&&pieces<2)?'disabled':''}>${outfitBundleMode?'ADD SET TO BAG':'ADD TO BAG'}</button><button class="checkout" onclick="addOutfit(true)" ${(!items.length&&!cart.length)||(outfitBundleMode&&items.length&&pieces<2)?'disabled':''}>CHECKOUT</button></div><div id="outfit-status" role="status"></div></div>`;
       // Reserve space for the footer; it never covers the scrolling garments.
       const footer=document.getElementById("outfit-footer");
@@ -824,7 +870,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     }
     function setChoice(key,value){
       selection[key]=value;
-      if(selection.garment!=="Beanie"&&key==='color'&&getStock(current,selection.color,selection.size)<=0){
+      if(selection.garment!=="Hat"&&key==='color'&&getStock(current,selection.color,selection.size)<=0){
         const avail=Object.keys(SIZE_UPCHARGE).find(sz=>getStock(current,selection.color,sz)>0);
         if(avail)selection.size=avail;
       }
@@ -889,11 +935,11 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         const restored=[];
         saved.forEach(item=>{
           const p=PRODUCTS.find(x=>x.id===item.productId);if(!p||isProductLocked(p)||!availableStyles(p).includes(item.garment))return;
-          if(!(p.colors||COLORS).includes(item.color)||!(item.garment==="Beanie"?item.size==="One Size":Object.hasOwn(SIZE_UPCHARGE,item.size)))return;
+          if(!(p.colors||COLORS).includes(item.color)||!garmentSizes(item.garment).includes(item.size))return;
           const already=restored.filter(i=>i.productId===p.id&&i.color===item.color&&i.size===item.size).reduce((n,i)=>n+i.qty,0);
           const qty=Math.min(retailQtyCap(),Math.floor(Number(item.qty)),getStock(p,item.color,item.size)-already);if(!Number.isFinite(qty)||qty<1)return;
           const prints=validPrints(item.garment,item.prints);
-          const sizeUp=item.garment==="Beanie"?0:SIZE_UPCHARGE[item.size];
+           const sizeUp=sizeCharge(item.garment,item.size);
           const total=(stylePrice(p,item.garment)+sizeUp+addonTotal(item.garment,prints))*qty;
           const image=garmentPreview(p,item.garment,item.color,PRODUCTS.indexOf(p));
           restored.push({...item,qty,prints,name:p.name,image,total});
@@ -919,7 +965,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     function renderCart(){
       const lines=document.getElementById("cart-lines"),footer=document.getElementById("cart-footer");
       if(!cart.length){lines.innerHTML='<div class="cart-empty">Your bag is empty.<br>Explore the latest drops.</div>';footer.innerHTML="";return}
-      lines.innerHTML='<div class="section-note" style="margin-bottom:14px">Your bag is saved on this device. Come back when you’re ready — prices and availability are checked again when you return.</div>'+cart.map((i,n)=>`<div class="cart-line"><img src="${i.image}" alt=""><div><div class="cart-line-name">${escapeXml(i.name)}</div><div class="cart-line-detail">${i.garment} • ${i.color}${i.garment==="Beanie"?"":` • Size ${i.size}`} • Qty ${i.qty}${i.prints&&i.prints.length?` • ${i.prints.join(", ")}`:""}</div><button class="remove" onclick="removeItem(${n})">REMOVE</button><button class="choice" style="display:block;margin-top:9px;font-size:10px" onclick="backToDesign('${i.productId}')">BACK TO THIS DESIGN</button></div><strong>${money(i.total)}</strong></div>`).join("");
+      lines.innerHTML='<div class="section-note" style="margin-bottom:14px">Your bag is saved on this device. Come back when you’re ready — prices and availability are checked again when you return.</div>'+cart.map((i,n)=>`<div class="cart-line"><img src="${i.image}" alt=""><div><div class="cart-line-name">${escapeXml(i.name)}</div><div class="cart-line-detail">${garmentLabel(i.garment)} • ${i.color} • Size ${i.size} • Qty ${i.qty}${i.prints&&i.prints.length?` • ${i.prints.join(", ")}`:""}</div><button class="remove" onclick="removeItem(${n})">REMOVE</button><button class="choice" style="display:block;margin-top:9px;font-size:10px" onclick="backToDesign('${i.productId}')">BACK TO THIS DESIGN</button></div><strong>${money(i.total)}</strong></div>`).join("");
       footer.innerHTML=`<div class="cart-summary"><div class="summary-row"><span>Merchandise</span><b>${money(subtotal())}</b></div>${discountAmount()>0?`<div class="summary-row"><span>${discountLabel(cart)}</span><b style="color:var(--red)">-${money(discountAmount())}</b></div>`:""}<div class="summary-row"><span>Shipping</span><span>${subtotal()>=FREE_SHIPPING_THRESHOLD?"FREE":"Calculated next"}</span></div><div class="summary-row total"><span>SUBTOTAL</span><span>${money(subtotal()-discountAmount())}</span></div></div>${subtotal()<FREE_SHIPPING_THRESHOLD?`<div class="section-note" style="margin:8px 0;color:var(--navy);font-weight:700">Add ${money(FREE_SHIPPING_THRESHOLD-subtotal())} more for FREE shipping!</div>`:`<div class="section-note" style="margin:8px 0;color:var(--navy);font-weight:700">You've unlocked FREE shipping 🎉</div>`}<div style="display:flex;gap:8px;margin:12px 0 4px"><input id="cart-discount-input" placeholder="DISCOUNT CODE" style="flex:1;border:1px solid var(--line);padding:8px;text-transform:uppercase" value="${appliedDiscount?appliedDiscount.code:''}"><button class="choice" onclick="applyDiscountCode('cart-discount-input','cart-discount-msg')">${appliedDiscount?"REMOVE":"APPLY"}</button></div><div id="cart-discount-msg" style="font-size:11px;color:var(--muted);margin-bottom:10px"></div><button class="secondary" style="width:100%;border:1px solid var(--line);margin-top:10px" onclick="backToDesign()">BACK TO SECTION · ADD ANOTHER GARMENT</button><button class="checkout" onclick="startCheckout()">CONTINUE TO PAYPAL</button>`;
     }
     function shippingFee(){return subtotal()>=FREE_SHIPPING_THRESHOLD?0:SHIPPING_PRICE}
@@ -1131,7 +1177,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         productId:product?product.id:designId,
         productName:product?product.name:designId,
         qty,
-        estimatedUnitPrice:tier?tier.price:(product?product.price:null),
+        estimatedUnitPrice:tier?tier.price:(product?stylePrice(product,"Tee"):null),
         estimatedTotal:tier?tier.price*qty:null,
         submittedAt:new Date().toLocaleString()
       };
@@ -1163,9 +1209,9 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       }
       const tabs=`<div style="margin-bottom:20px">
         <div style="font:900 28px/1 Barlow Condensed,sans-serif;color:var(--navy);margin-bottom:5px">SG EXCLUSIVE DROPS CONTROL ROOM</div>
-        <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px">Quick changes first. Pick a city, pick a spot, update the tee, save it.</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px">Quick changes first. Pick a city, pick a spot, upload the artwork, save it.</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <button class="choice ${manageView==='designs'?'on':''}" onclick="switchManageView('designs')" style="padding:13px 10px">👕 TEES</button>
+          <button class="choice ${manageView==='designs'?'on':''}" onclick="switchManageView('designs')" style="padding:13px 10px">ARTWORK</button>
           <button class="choice ${manageView==='inventory'?'on':''}" onclick="switchManageView('inventory')" style="padding:13px 10px">📦 STOCK</button>
         </div>
         <details style="margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px">
@@ -1220,19 +1266,19 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       document.getElementById("quick-tee-editor").innerHTML=`
         <div style="font:900 13px Inter,sans-serif;color:var(--muted);margin-bottom:10px">${CITY_META[p.city].label.toUpperCase()} • #${pos}</div>
         <img id="quick-main-preview" src="${img}" alt="" style="width:100%;height:230px;object-fit:contain;background:#f1f1ee;border-radius:10px;margin-bottom:12px">
-        <label class="add-bag" style="display:block;text-align:center;cursor:pointer;margin:0 0 14px">UPLOAD / REPLACE MAIN PHOTO<input type="file" accept="image/*" style="display:none" onchange="quickUpload('${p.id}',this)"></label>
-        <button class="choice" style="width:100%;padding:12px;margin-bottom:14px" onclick="openQuickGallery('${p.id}')">UPLOAD FROM GALLERY</button>
+        <label class="add-bag" style="display:block;text-align:center;cursor:pointer;margin:0 0 14px">UPLOAD / REPLACE LOGO<input type="file" accept="image/*" style="display:none" onchange="quickUpload('${p.id}',this)"></label>
+        <button class="choice" style="width:100%;padding:12px;margin-bottom:14px" onclick="openQuickGallery('${p.id}')">CHOOSE LOGO FROM GALLERY</button>
         <div id="quick-gallery-picker"></div>
         <div style="border-top:1px solid var(--line);padding-top:14px;margin-top:4px">
-          <div style="font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin-bottom:8px">GARMENT PHOTOS & AVAILABILITY</div>
-          <div style="font-size:11px;color:var(--muted);line-height:1.45;margin-bottom:10px">The logo/design stays the main storefront image. Add garment photos only when you have them.</div>
+          <div style="font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin-bottom:8px">OPTIONAL GARMENT PHOTOS</div>
+           <div style="font-size:11px;color:var(--muted);line-height:1.45;margin-bottom:10px">Upload one transparent logo and save. All three garments use it automatically. Add a real product photo only if you want to replace the illustrative preview.</div>
           <div style="display:grid;gap:8px">
-            ${PRODUCT_STYLES.map(g=>`<div style="border:1px solid var(--line);padding:10px"><label style="display:block;font-size:12px;font-weight:800;margin-bottom:8px"><input type="checkbox" ${availableStyles(p).includes(g)?'checked':''} onchange="toggleStyleOffer('${p.id}','${g}',this)"> OFFER ${g==='Tee'?'SHORT-SLEEVE T-SHIRT':g.toUpperCase()}</label><div style="display:grid;grid-template-columns:1fr 90px;gap:7px;align-items:center"><label class="choice" style="text-align:center;padding:10px 4px;cursor:pointer">${p.garmentImages&&p.garmentImages[g]?`<img id="garment-preview-${p.id}-${g.replace(/ /g,'-')}" src="${escapeXml(p.garmentImages[g])}" style="width:100%;height:70px;object-fit:contain;display:block" alt="${g} preview">`:`<img id="garment-preview-${p.id}-${g.replace(/ /g,'-')}" style="width:100%;height:70px;object-fit:contain;display:none" alt="${g} preview">`}UPLOAD ${g==="Tee"?"SHORT-SLEEVE T-SHIRT":g.toUpperCase()}<input type="file" accept="image/*" style="display:none" onchange="quickGarmentUpload('${p.id}','${g}',this)"></label>${g==="Tee"?'<span style="font-size:11px">Uses T-shirt price below</span>':`<label style="font-size:9px;font-weight:900;color:var(--muted)">PRICE $<input id="style-price-${p.id}-${g.replace(/ /g,'-')}" type="number" min="0" step=".5" value="${(p.stylePrices&&p.stylePrices[g])||(g==='Tee'?p.price:g==='Hoodie'?HOODIE_PRICE:g==='Beanie'?BEANIE_PRICE:g==='Long Sleeve'?LONG_SLEEVE_PRICE:CREWNECK_PRICE)}" style="width:100%;padding:7px;border:1px solid var(--line);margin-top:3px"></label>`}</div></div>`).join("")}
+             ${PRODUCT_STYLES.map(g=>`<div class="admin-garment-row"><div><strong>${garmentLabel(g)}</strong><small>${money(stylePrice(p,g))} · fixed base price</small></div><label class="choice" style="cursor:pointer;text-align:center"><img id="garment-preview-${p.id}-${g.replace(/ /g,'-')}" src="${escapeXml(p.garmentImages?.[g]||'')}" style="width:76px;height:52px;object-fit:contain;display:${p.garmentImages?.[g]?"block":"none"};margin:auto" alt=""><span>OPTIONAL PHOTO</span><input type="file" accept="image/*" style="display:none" onchange="quickGarmentUpload('${p.id}','${g}',this)"></label></div>`).join("")}
           </div>
-          <div style="font-size:10px;color:var(--muted);margin-top:8px">Upload one representative photo per garment. This preview does not change color when a customer selects a different color.</div>
+           <div style="font-size:10px;color:var(--muted);margin-top:8px">A transparent PNG gives the cleanest preview. Garment photos are optional and do not alter the logo gallery.</div>
         </div>
         <div class="field"><label>DESIGN NAME</label><input id="name-input-${p.id}" value="${escapeXml(p.name)}"></div>
-        <div class="field"><label>T-SHIRT PRICE</label><input id="price-input-${p.id}" type="number" min="0" step=".5" value="${p.price}"></div>
+         <div class="field"><label>FIXED BASE PRICES</label><p>T-shirt $30 · Hoodie $50 · Flexfit fitted hat $25</p></div>
         <div class="field"><label>SALES — ${soldUnits(p).toLocaleString()} TOTAL UNITS SOLD</label><label for="prior-sold-${p.id}" style="letter-spacing:0;font-size:11px">Actual prior / offline units sold</label><input id="prior-sold-${p.id}" type="number" min="0" step="1" value="${priorSold[p.id]||0}"><small style="display:block;line-height:1.5;margin-top:6px">Completed online purchases are counted separately. Enter only real sales not already counted online. The public badge appears after the first sale.</small></div>
         <div class="field"><label>SHORT DESCRIPTION (OPTIONAL)</label><input id="desc-input-${p.id}" value="${escapeXml(p.description||'')}"></div>
         <div style="font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin:14px 0 8px">AVAILABLE COLORS</div>
@@ -1270,7 +1316,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     const pendingTeePhotos=new Map();
     function quickUpload(id,input){
       const p=PRODUCTS.find(x=>x.id===id);if(!p||!input.files||!input.files[0])return;
-      const job=compressImage(input.files[0]).then(dataUrl=>{
+      const job=compressImage(input.files[0],{transparent:true}).then(dataUrl=>{
         const color=(p.colors&&p.colors[0])||"Black";
         p.logoImage=dataUrl;
         const preview=document.getElementById("quick-main-preview");if(preview)preview.src=dataUrl;
@@ -1290,11 +1336,11 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     async function quickSaveTee(id){
       const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
       const n=document.getElementById("name-input-"+id),pr=document.getElementById("price-input-"+id),d=document.getElementById("desc-input-"+id);
-      if(n)p.name=n.value.trim()||p.name;if(pr)p.price=Math.max(0,parseFloat(pr.value)||0);if(d)p.description=d.value.trim();
+       if(n)p.name=n.value.trim()||p.name;if(d)p.description=d.value.trim();p.price=30;
       const soldInput=document.getElementById("prior-sold-"+id);
       if(soldInput){const qty=Number(soldInput.value);if(!soldInput.value.trim()||!Number.isSafeInteger(qty)||qty<0){const msg=document.getElementById("quick-save-msg");if(msg)msg.textContent="Enter a whole number of actual prior / offline units sold, zero or more.";return;}priorSold[id]=qty;}
       p.stylePrices=p.stylePrices||{};
-      ["Long Sleeve","Hoodie","Crew Neck","Beanie"].forEach(g=>{const el=document.getElementById("style-price-"+p.id+"-"+g.replace(/ /g,"-"));if(el)p.stylePrices[g]=Math.max(0,parseFloat(el.value)||0);});
+       p.stylePrices={...FIXED_STYLE_PRICES};
       const msg=document.getElementById("quick-save-msg");if(msg)msg.textContent="Saving & publishing…";
       try{
         for(const [key,job] of [...pendingGarmentPhotos].filter(([key])=>key.startsWith(id+"::"))){
@@ -1336,7 +1382,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
               <input id="desc-input-${p.id}" value="${escapeXml(p.description||'')}" placeholder="Short description (optional)" style="width:100%;max-width:260px;border:1px solid var(--line);padding:6px 8px;font:600 12px Inter,sans-serif;color:var(--navy);margin-bottom:6px">
               <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
                 <span style="font-weight:900">$</span>
-                <input id="price-input-${p.id}" type="number" min="0" step="0.5" value="${p.price}" style="width:80px;border:1px solid var(--line);padding:6px 8px;font-weight:800">
+                <input id="price-input-${p.id}" type="number" min="0" step="0.5" value="30" readonly style="width:80px;border:1px solid var(--line);padding:6px 8px;font-weight:800">
               </div>
               <label style="display:flex;align-items:center;gap:6px;font:800 11px Inter,sans-serif;letter-spacing:.5px;color:${p.locked?'var(--red)':'var(--muted)'};cursor:pointer;margin-bottom:6px">
                 <input type="checkbox" id="locked-input-${p.id}" ${p.locked?"checked":""} onchange="document.getElementById('code-input-${p.id}').style.display=this.checked?'inline-block':'none'" style="width:16px;height:16px">
@@ -1453,7 +1499,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       </div>`;
     }
     function renderAddonAdmin(){
-      return `<h3>BUNDLE SAVINGS</h3><p class="section-note">Savings on sets built in Build a Set with 3+ pieces of the same design. Discount applies to garment prices only. The larger of bundle savings or promo savings applies.</p><label>Bundle discount % <input id="bundle-percent" type="number" min="0" max="30" step="1" value="${BUNDLE_PERCENT}" style="width:80px;padding:8px"></label><h3>PRINT ADD-ONS</h3><p class="section-note">Add-ons are hidden from customers by default. Enable them here when you are ready. Prices are per location, per garment. Beanies and onesies never have extra print locations.</p>${ADDON_STYLES.map(style=>{const rule=addonRule(style);return `<div style="border:1px solid var(--line);padding:14px;margin-top:12px"><label><input id="addon-enable-${style.replace(/ /g,'-')}" type="checkbox" ${rule.enabled?'checked':''}> SHOW ADD-ONS TO CUSTOMERS: ${style==='Tee'?'SHORT-SLEEVE T-SHIRT':style.toUpperCase()}</label><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">${Object.keys(PRINTS).map((location,i)=>`<label style="font-size:12px">${location} $<input id="addon-price-${style.replace(/ /g,'-')}-${i}" type="number" min="0" step="0.01" value="${rule.prices[location]}" style="display:block;width:100px;padding:8px;border:1px solid var(--line)"></label>`).join('')}</div></div>`}).join('')}<button class="add-bag" onclick="saveAddonAdmin()">SAVE ADD-ON SETTINGS</button><div id="addon-save-msg" role="status" style="margin-top:10px;font-size:12px"></div>`;
+      return `<h3>BUNDLE SAVINGS</h3><p class="section-note">Savings on sets built in Build a Set with 3+ pieces of the same design. Discount applies to garment prices only. The larger of bundle savings or promo savings applies.</p><label>Bundle discount % <input id="bundle-percent" type="number" min="0" max="30" step="1" value="${BUNDLE_PERCENT}" style="width:80px;padding:8px"></label><h3>PRINT ADD-ONS</h3><p class="section-note">Add-ons are hidden from customers by default. Enable them here when you are ready. Prices are per location, per garment. Fitted hats do not have extra print locations.</p>${ADDON_STYLES.map(style=>{const rule=addonRule(style);return `<div style="border:1px solid var(--line);padding:14px;margin-top:12px"><label><input id="addon-enable-${style.replace(/ /g,'-')}" type="checkbox" ${rule.enabled?'checked':''}> SHOW ADD-ONS TO CUSTOMERS: ${style==='Tee'?'SHORT-SLEEVE T-SHIRT':style.toUpperCase()}</label><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">${Object.keys(PRINTS).map((location,i)=>`<label style="font-size:12px">${location} $<input id="addon-price-${style.replace(/ /g,'-')}-${i}" type="number" min="0" step="0.01" value="${rule.prices[location]}" style="display:block;width:100px;padding:8px;border:1px solid var(--line)"></label>`).join('')}</div></div>`}).join('')}<button class="add-bag" onclick="saveAddonAdmin()">SAVE ADD-ON SETTINGS</button><div id="addon-save-msg" role="status" style="margin-top:10px;font-size:12px"></div>`;
     }
     async function saveAddonAdmin(){
       const next={};const msg=document.getElementById("addon-save-msg");
@@ -1682,10 +1728,10 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
               const canvas=document.createElement("canvas");
               canvas.width=cw;canvas.height=ch;
               const ctx=canvas.getContext("2d");
-              ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
+               if(!opts.transparent){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);}
               ctx.drawImage(img,0,0,cw,ch);
               let dataUrl=canvas.toDataURL("image/webp",q);
-              if(!dataUrl.startsWith("data:image/webp"))dataUrl=canvas.toDataURL("image/jpeg",q);
+               if(!dataUrl.startsWith("data:image/webp"))dataUrl=canvas.toDataURL(opts.transparent?"image/png":"image/jpeg",q);
               tries++;
               if(dataUrl.length<=maxCharsTarget||tries>=7){resolve(dataUrl)}
               else{q=Math.max(0.3,q-0.12);dim=Math.max(280,dim-120);attempt()}
@@ -1756,7 +1802,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const files=Array.from(input.files||[]);if(!files.length)return;input.value="";
       for(const file of files){
         try{
-          const dataUrl=await compressImage(file);
+          const dataUrl=await compressImage(file,{transparent:true});
           const id="g"+Date.now()+Math.random().toString(36).slice(2,7);
           gallery.push({id,name:file.name.replace(/\.[a-z0-9]+$/i,""),dataUrl,city:"all",season:"All-Season",addedAt:Date.now()});
           renderManageBody();
@@ -1927,7 +1973,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         bundlePercent:BUNDLE_PERCENT,
         printAddonRules,
         productOrder:PRODUCTS.map(p=>p.id),
-        prices:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.price])),
+        prices:Object.fromEntries(PRODUCTS.map(p=>[p.id,FIXED_STYLE_PRICES.Tee])),
         names:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.name])),
         descriptions:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.description||""])),
         colors:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.colors||COLORS])),
@@ -1940,7 +1986,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         wholesaleTiers:WHOLESALE_TIERS,
         discountCodes,
         hoodieColors:HOODIE_COLORS,
-        stylePrices:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.stylePrices||{}])),
+        stylePrices:Object.fromEntries(PRODUCTS.map(p=>[p.id,FIXED_STYLE_PRICES])),
         enabledStyles:Object.fromEntries(PRODUCTS.map(p=>[p.id,availableStyles(p)])),
         garmentImages:Object.fromEntries(PRODUCTS.map(p=>[p.id,Object.fromEntries(Object.entries(p.garmentImages||{}).filter(([style])=>!PHOTO_MAP[p.id+"::garment::"+style]))]))
       };
@@ -1972,7 +2018,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
           PRODUCTS.forEach(p=>{if(!reordered.includes(p))reordered.push(p)});
           PRODUCTS.length=0;PRODUCTS.push(...reordered);
         }
-        if(settings.prices){PRODUCTS.forEach(p=>{if(typeof settings.prices[p.id]==="number")p.price=settings.prices[p.id]})}
+        PRODUCTS.forEach(p=>{p.price=FIXED_STYLE_PRICES.Tee;});
         if(settings.names){PRODUCTS.forEach(p=>{if(settings.names[p.id])p.name=settings.names[p.id]})}
         if(settings.descriptions){PRODUCTS.forEach(p=>{if(typeof settings.descriptions[p.id]==="string")p.description=settings.descriptions[p.id]})}
         if(settings.colors){PRODUCTS.forEach(p=>{if(Array.isArray(settings.colors[p.id])&&settings.colors[p.id].length)p.colors=settings.colors[p.id]})}
@@ -1985,8 +2031,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         if(Array.isArray(settings.wholesaleTiers)&&settings.wholesaleTiers.length)WHOLESALE_TIERS=settings.wholesaleTiers;
         if(Array.isArray(settings.discountCodes))discountCodes=settings.discountCodes;
         if(Array.isArray(settings.hoodieColors)&&settings.hoodieColors.length)HOODIE_COLORS=settings.hoodieColors;
-        if(settings.stylePrices){PRODUCTS.forEach(p=>{if(settings.stylePrices[p.id])p.stylePrices=settings.stylePrices[p.id]})}
-        if(settings.enabledStyles){PRODUCTS.forEach(p=>{const styles=settings.enabledStyles[p.id];if(Array.isArray(styles)&&styles.some(g=>PRODUCT_STYLES.includes(g)))p.enabledStyles=styles.filter(g=>PRODUCT_STYLES.includes(g));})}
+        PRODUCTS.forEach(p=>{p.stylePrices={...FIXED_STYLE_PRICES};});
+        // Every design offers the three standard formats.
         if(settings.garmentImages){PRODUCTS.forEach(p=>{if(settings.garmentImages[p.id])p.garmentImages=settings.garmentImages[p.id]})}
       }catch(e){console.error("Could not load settings from Google Sheets",e);throw e}
     }
@@ -2021,11 +2067,11 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         c.products.forEach(cp=>{
           const p=byId[cp.id];if(!p)return;
           if(cp.name)p.name=cp.name;
-          if(typeof cp.price==="number")p.price=cp.price;
+          p.price=FIXED_STYLE_PRICES.Tee;
           if(cp.image)p.image=cp.image;
           if(cp.images&&typeof cp.images==="object")p.images=cp.images;
           if(Array.isArray(cp.colors)&&cp.colors.length)p.colors=cp.colors;
-          if(cp.stylePrices)p.stylePrices=cp.stylePrices;
+          p.stylePrices={...FIXED_STYLE_PRICES};
           if(cp.garmentImages)p.garmentImages=cp.garmentImages;
           if(cp.logoImage)p.logoImage=cp.logoImage;
           if(Array.isArray(cp.enabledStyles)&&cp.enabledStyles.length)p.enabledStyles=cp.enabledStyles;
