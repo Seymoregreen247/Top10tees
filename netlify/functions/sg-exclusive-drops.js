@@ -2,6 +2,7 @@ const crypto = require('node:crypto');
 const USERNAME = 'SGExclusiveDropsBot';
 const PATH = '/.netlify/functions/sg-exclusive-drops';
 const CHANNEL = 'https://t.me/SGExclusiveDrops';
+const STOREFRONT = 'https://sgexclusive-drops.netlify.app/';
 
 function config(env = process.env) {
   const token = (env.SG_DROPS_BOT_TOKEN || '').trim();
@@ -36,7 +37,7 @@ async function telegram(cfg, method, data) {
   } catch { throw new Error('Telegram request failed: '+method); }
   return result.result;
 }
-const menu = "Welcome to SG Exclusive Drops! 🖤\nA Seymore Green business, independent since 2005. Shop existing drop artwork on a T-shirt ($30), hoodie ($50), or Flexfit fitted hat ($25). Completely custom T-shirts and hoodies still start at $40 per garment. Want to stand out? Let’s make something one of a kind.\n\nChoose a number or type a question:\n1 • Shop / latest drops\n2 • Exclusive designs, starting prices & custom request form\n3 • Sizes, colors & garment options\n4 • Payment and shipping\n5 • Custom order / order support\n\nPayment is required before production. We ship nationwide in the U.S.\n\nContact: @SGExclusiveDrops on Telegram or totalaccess@gmail.com.";
+const menu = "Welcome to SG Exclusive Drops! 🖤\nA Seymore Green business, independent since 2005. Shop existing drop artwork on a T-shirt ($30), hoodie ($50), or Flexfit fitted hat ($25). Completely custom T-shirts and hoodies still start at $40 per garment. Want to stand out? Let’s make something one of a kind.\n\nChoose a number or type a question:\n1 • Shop / latest drops\n2 • Exclusive designs, starting prices & custom request form\n3 • Sizes, colors & garment options\n4 • Payment and shipping\n5 • Custom order / order support\n\nPayment is required before production. We ship nationwide in the U.S.\n\nContact: @SGExclusiveDrops on Telegram or totalaccess@gmail.com.\n\nShop: https://sgexclusive-drops.netlify.app/";
 const handoff = 'Open the SG Exclusive Drops channel and use its message bubble to contact the team privately. If the message option is unavailable, email totalaccess@gmail.com. Never send card details, passwords or verification codes in chat.';
 const price = "Exclusive custom T-shirts and hoodies start at $40 per garment. $40 is the starting price, not the final price or a maximum. Your artwork, garment, sizes, quantity, decoration and complexity determine your final quote.";
 const brief = "Want something that stands out? Request any size or color, a specific theme (for example, a three-stripe-inspired look), or a completely original one-of-a-kind design. We’ll confirm garment availability and what can be made before quoting.\n\nCopy this form and complete it in one message:\n\nSG EXCLUSIVE CUSTOM REQUEST\n• Garment (T-shirt / hoodie / fitted hat / other):\n• Size(s):\n• Garment color(s):\n• Quantity:\n• Design idea / wording:\n• Theme / style / desired look:\n• Colors for the artwork:\n• Print placement (front, back, sleeve):\n• Design reference or photo (if any):\n• Needed by:\n• Shipping ZIP code:\n\nSend your completed form to the Seymore Green team privately using the channel’s message bubble. We will review your details, confirm pricing and availability, and provide a quote and payment link before production. The FAQ bot does not submit or store your order.";
@@ -57,7 +58,7 @@ function replyFor(value) {
 }
 function keyboard(cfg) {
   return {inline_keyboard:[
-    [{text:'🛒 Shop SG Exclusive Drops',url:cfg.site+'/'}],
+    [{text:'🛒 Shop SG Exclusive Drops',url:STOREFRONT}],
     [{text:'💬 SG Exclusive Drops channel',url:CHANNEL}]
   ]};
 }
@@ -77,11 +78,19 @@ exports.handler = async (event) => {
     try {
       const bot = await telegram(cfg,'getMe',{});
       if (String(bot.username || '').toLowerCase() !== USERNAME.toLowerCase()) return response(409,html('Wrong bot token. Use the token for @SGExclusiveDropsBot only; no webhook was changed.'),'text/html; charset=utf-8');
-      await telegram(cfg,'setWebhook',{url:cfg.site+PATH,secret_token:cfg.secret,allowed_updates:['message']});
+      const webhookUrl = new URL(PATH,STOREFRONT).href;
+      await telegram(cfg,'setWebhook',{url:webhookUrl,secret_token:cfg.secret,allowed_updates:['message']});
       const info = await telegram(cfg,'getWebhookInfo',{});
-      if (info.url !== cfg.site+PATH) throw Error('Webhook verification failed');
+      if (info.url !== webhookUrl) throw Error('Webhook verification failed');
+      const profileFailures = [];
+      for (const [method,data] of [
+        ['setMyName',{name:'SG Exclusive Drops'}],
+        ['setMyDescription',{description:'SG Exclusive Drops by Seymore Green. Shop exclusive apparel and request one-of-a-kind custom designs. Official store: '+STOREFRONT}],
+        ['setMyShortDescription',{short_description:'SG Exclusive Drops by Seymore Green | Shop: '+STOREFRONT}],
+        ['setChatMenuButton',{menu_button:{type:'web_app',text:'Shop SG Exclusive Drops',web_app:{url:STOREFRONT}}}]
+      ]) { try { await telegram(cfg,method,data); } catch { profileFailures.push(method); } }
       try { await telegram(cfg,'setMyCommands',{commands:[{command:'start',description:'Welcome and shopping menu'},{command:'menu',description:'Show shopping and support options'},{command:'help',description:'Get help'}]}); } catch {}
-      return response(200,html('Webhook activated and verified for @SGExclusiveDropsBot! Open the bot in Telegram, tap Start and test the menu.'),'text/html; charset=utf-8');
+      return response(200,html('Webhook activated and verified for @SGExclusiveDropsBot! '+(profileFailures.length ? 'Some Telegram profile settings could not be updated: '+profileFailures.join(', ')+'. ' : 'Bot name, description and Shop menu button updated. ')+'Open the bot in Telegram, tap Start and test the menu.'),'text/html; charset=utf-8');
     } catch { return response(502,html('Telegram activation could not be verified. Check the BotFather token and try again.'),'text/html; charset=utf-8'); }
   }
   if (!equal(headers['x-telegram-bot-api-secret-token'],cfg.secret)) return response(403,'Unauthorized.');
