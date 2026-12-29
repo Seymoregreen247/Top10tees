@@ -159,7 +159,7 @@
     #product-overlay .modal-head{position:static;flex-shrink:0}
     #product-modal-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px}
     .focused-garment-preview{width:100%;max-width:330px;height:270px;aspect-ratio:auto;margin:0 auto 12px}
-    .outfit-mode-switch{display:flex;gap:8px;margin:10px 0}
+    .outfit-mode-switch{display:flex;gap:8px;margin:10px 0}.outfit-mode-switch>.choice{flex:1;min-height:44px}.bundle-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.bundle-options .choice{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70px;gap:4px;white-space:normal;text-align:center}.bundle-options .choice strong{font-size:16px}.bundle-options .choice small{font-size:10px}.logo-style-choices small{font-size:10px}
     .focused-style-choices{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px}.focused-style-choices>.choice{flex:0 0 94px;font-size:11px;padding:7px}
     .outfit-footer{flex-shrink:0;max-height:40%;overflow-y:auto;background:#fff;border-top:1px solid var(--line);padding:9px 16px max(9px,env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(0,0,0,.06)}
     .outfit-total-details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}
@@ -334,7 +334,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
   <main id="collection">
     <div class="section-head">
       <div><div class="section-kicker">THE EXCLUSIVE COLLECTION</div><h2>Pick your design</h2></div>
-      <div class="section-note">Choose your artwork, then make it yours. T-shirt $30 · Hoodie $50 · Flexfit fitted hat $25. Pick your color and size. <a href="policies.html#sizing" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">See size chart →</a><br><span style="font-size:10px;font-weight:800;letter-spacing:.8px">PREVIEW ART IS WATERMARKED.</span></div>
+      <div class="section-note">Choose your artwork, then make it yours. T-shirt $30 · Hoodie $50 · Flexfit fitted hat $25. Shop one or build a bundle. <a href="policies.html#sizing" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">See size chart →</a><br><span style="font-size:10px;font-weight:800;letter-spacing:.8px">PREVIEW ART IS WATERMARKED.</span></div>
     </div>
     <div class="product-grid" id="product-grid"></div>
   </main>
@@ -805,12 +805,34 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       outfitDraft.rows[style].selected=true;
       renderProductModal();
     }
-    function setOutfitMode(bundle){
-      if(bundle&&!(adminSetMode&&manageUnlocked))return;
-      outfitBundleMode=bundle;
-      if(!bundle)Object.values(outfitDraft.rows).forEach(row=>row.selected=row.garment===activeOutfitStyle);
-      else outfitDraft.rows[activeOutfitStyle].selected=true;
+    const BUNDLE_OPTIONS=[
+      {label:"T-shirt + Hat",styles:["Tee","Hat"]},
+      {label:"Hoodie + Hat",styles:["Hoodie","Hat"]},
+      {label:"T-shirt + Hoodie",styles:["Tee","Hoodie"]},
+      {label:"All three",styles:["Tee","Hoodie","Hat"]}
+    ];
+    function selectBundle(index){
+      const option=BUNDLE_OPTIONS[index];if(!option||!current||!outfitDraft)return;
+      outfitBundleMode=true;
+      Object.values(outfitDraft.rows).forEach(row=>{row.selected=option.styles.includes(row.garment);row.qty=1;});
+      if(!option.styles.includes(activeOutfitStyle))activeOutfitStyle=option.styles[0];
       renderProductModal();
+    }
+    function setOutfitMode(bundle){
+      if(bundle){selectBundle(0);return;}
+      outfitBundleMode=false;
+      Object.values(outfitDraft.rows).forEach(row=>row.selected=row.garment===activeOutfitStyle);
+      renderProductModal();
+    }
+    function bundleOptionPrice(option){
+      const base=option.styles.reduce((sum,g)=>sum+stylePrice(current,g),0);
+      return Math.round(base*(option.styles.length>=3?1-BUNDLE_PERCENT/100:1)*100)/100;
+    }
+    function renderBundleOptions(){
+      return `<div class="choice-title">CHOOSE YOUR BUNDLE</div><div class="bundle-options">${BUNDLE_OPTIONS.map((option,i)=>{
+        const active=Object.values(outfitDraft.rows).every(r=>r.selected===option.styles.includes(r.garment));
+        return `<button class="choice ${active?'on':''}" aria-pressed="${active}" onclick="selectBundle(${i})"><span>${option.label}</span><strong>${money(bundleOptionPrice(option))}</strong>${i===3&&BUNDLE_PERCENT>0?`<small>Save ${BUNDLE_PERCENT}% on garments</small>`:''}</button>`;
+      }).join('')}</div><p class="preview-caption">Select each garment below to customize its own color and size. Base prices shown; size and extra print charges may apply.</p>`;
     }
     function zoomActiveOutfit(){
       const row=outfitDraft.rows[activeOutfitStyle];
@@ -818,7 +840,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     }
     function editOutfit(style,key,value){
       const row=outfitDraft&&outfitDraft.rows[style];if(!row)return;
-      if(key==="selected")row.selected=!!value;
+      if(key==="selected"){row.selected=!!value;if(!row.selected&&style===activeOutfitStyle){const next=Object.values(outfitDraft.rows).find(r=>r.selected);if(next)activeOutfitStyle=next.garment;}}
       if(!outfitBundleMode&&key!=="selected")row.selected=true;
       if(key==="qty")row.qty=Math.max(1,Math.min(retailQtyCap(),Math.floor(Number(value)||1)));
       if(key==="color"&&(current.colors||COLORS).includes(value))row.color=value;
@@ -837,12 +859,12 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const style=activeOutfitStyle,row=outfitDraft.rows[style];
       document.getElementById("product-modal-body").innerHTML=`<h3 style="margin:0 0 12px;color:var(--navy)">${escapeXml(current.name)}</h3>${soldBadge(current)}
        <div class="design-focus modal-art" ${current.logoImage?'onclick="zoomOutfitMain()"':""}>${logoTile(current)}${watermark()}${current.logoImage?'<div class="zoom-hint">TAP TO ZOOM</div>':""}</div>
-      ${adminSetMode&&manageUnlocked?`<div class="outfit-mode-switch"><button class="choice ${!outfitBundleMode?'on':''}" onclick="setOutfitMode(false)">ONE GARMENT</button><button class="choice ${outfitBundleMode?'on':''}" onclick="setOutfitMode(true)">BUILD A SET</button></div>`:''}
-       <div class="choice-title">CHOOSE YOUR GARMENT</div><div class="focused-style-choices logo-style-choices">${customerStyles(current).map(g=>`<button class="choice ${g===style?'on':''}" onclick="selectOutfitStyle('${g}')"><span>${garmentLabel(g)}</span><strong>${money(stylePrice(current,g))}</strong></button>`).join('')}</div>
+      <div class="outfit-mode-switch"><button class="choice ${!outfitBundleMode?'on':''}" onclick="setOutfitMode(false)">ONE GARMENT</button><button class="choice ${outfitBundleMode?'on':''}" onclick="setOutfitMode(true)">BUILD A BUNDLE</button></div>${outfitBundleMode?renderBundleOptions():''}
+       <div class="choice-title">${outfitBundleMode?"CUSTOMIZE EACH GARMENT":"CHOOSE YOUR GARMENT"}</div><div class="focused-style-choices logo-style-choices">${customerStyles(current).filter(g=>!outfitBundleMode||outfitDraft.rows[g].selected).map(g=>`<button class="choice ${g===style?'on':''}" onclick="selectOutfitStyle('${g}')"><span>${garmentLabel(g)}</span><strong>${money(stylePrice(current,g))}</strong>${outfitBundleMode?`<small>${outfitDraft.rows[g].color} · ${outfitDraft.rows[g].size}</small>`:''}</button>`).join('')}</div>
        <div class="choice-title">YOUR GARMENT PREVIEW</div>${garmentStage(current,style,row.color)}
-      ${outfitBundleMode?`<p class="section-note" style="margin:10px 0">Choose 2+ pieces to build a set. Choose each size below. 3+ pieces of this design save ${BUNDLE_PERCENT}%.</p><div class="choices">${Object.values(outfitDraft.rows).filter(r=>r.selected).map(r=>`<span class="choice" style="display:flex;gap:6px;align-items:center"><button style="border:0;background:none;color:inherit;font-size:11px" onclick="selectOutfitStyle('${r.garment}')">${r.garment==='Tee'?'T-shirt':r.garment} · ${r.size} · ${r.qty}</button><button aria-label="Remove ${r.garment} from set" style="border:0;background:none;color:var(--red)" onclick="editOutfit('${r.garment}','selected',false)">×</button></span>`).join('')}</div>`:''}
+      ${outfitBundleMode?`<p class="section-note" style="margin:10px 0">Choose at least two pieces in your bundle. Customize each garment separately. 3+ pieces of this design save ${BUNDLE_PERCENT}%.</p><div class="choices">${Object.values(outfitDraft.rows).filter(r=>r.selected).map(r=>`<span class="choice" style="display:flex;gap:6px;align-items:center"><button style="border:0;background:none;color:inherit;font-size:11px" onclick="selectOutfitStyle('${r.garment}')">${r.garment==='Tee'?'T-shirt':r.garment} · ${r.size} · ${r.qty}</button><button aria-label="Remove ${r.garment} from set" style="border:0;background:none;color:var(--red)" onclick="editOutfit('${r.garment}','selected',false)">×</button></span>`).join('')}</div>`:''}
       <button class="outfit-size-cue" onclick="scrollToOutfitOptions()">Choose size &amp; color below ↓</button><div id="outfit-options" class="choice-title">${style==='Tee'?'T-SHIRT':style.toUpperCase()} OPTIONS</div><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="font-size:12px">Color<select style="display:block;padding:9px" onchange="editOutfit('${style}','color',this.value)">${colors.map(c=>`<option ${c===row.color?'selected':''}>${c}</option>`).join('')}</select></label>${`<label style="font-size:12px">Size<select style="display:block;padding:9px" onchange="editOutfit('${style}','size',this.value)">${garmentSizes(style).map(size=>`<option value="${size}" ${size===row.size?'selected':''}>${size}${sizeCharge(style,size)?' +'+money(sizeCharge(style,size)):''}</option>`).join('')}</select></label>`}<label style="font-size:12px">Quantity<input type="number" style="display:block;width:65px;padding:9px" min="1" max="${retailQtyCap()}" value="${row.qty}" onchange="editOutfit('${style}','qty',this.value)"></label></div>${addonRule(style).enabled?`<div style="margin-top:10px">${Object.keys(PRINTS).map(p=>`<label style="display:block;font-size:12px"><input type="checkbox" ${row.prints.includes(p)?'checked':''} onchange="editOutfit('${style}','print','${p}')">${p} +${money(addonRule(style).prices[p])}</label>`).join('')}</div>`:''}
-      <div class="outfit-footer" id="outfit-footer"><details class="outfit-total-details"><summary><span>${outfitBundleMode?'Set total':'Garment price'} <strong>${money(total-discount)}</strong><small>${pieces} selected${cart.length?' · '+cart.reduce((n,i)=>n+i.qty,0)+' in bag':''}</small></span><span class="outfit-details-label">Details ▾</span></summary><div class="outfit-breakdown"><div class="summary-row"><span>Selected garments</span><b>${money(items.reduce((n,item)=>n+item.total,0))}</b></div>${discount>0?`<div class="summary-row"><span>Bundle savings (${BUNDLE_PERCENT}%)</span><b>-${money(discount)}</b></div>`:''}<small>Shipping is shown at checkout. Bundle savings exclude size and extra-print charges.</small>${cart.length?'<button class="choice" style="margin-top:8px" onclick="openCart()">VIEW BAG</button>':''}</div></details><div class="outfit-footer-actions"><button class="add-bag" onclick="addOutfit(false)" ${!items.length||(outfitBundleMode&&pieces<2)?'disabled':''}>${outfitBundleMode?'ADD SET TO BAG':'ADD TO BAG'}</button><button class="checkout" onclick="addOutfit(true)" ${(!items.length&&!cart.length)||(outfitBundleMode&&items.length&&pieces<2)?'disabled':''}>CHECKOUT</button></div><div id="outfit-status" role="status"></div></div>`;
+      <div class="outfit-footer" id="outfit-footer"><details class="outfit-total-details"><summary><span>${outfitBundleMode?'Bundle total':'Garment price'} <strong>${money(total-discount)}</strong><small>${pieces} selected${cart.length?' · '+cart.reduce((n,i)=>n+i.qty,0)+' in bag':''}</small></span><span class="outfit-details-label">Details ▾</span></summary><div class="outfit-breakdown"><div class="summary-row"><span>Selected garments</span><b>${money(items.reduce((n,item)=>n+item.total,0))}</b></div>${discount>0?`<div class="summary-row"><span>Bundle savings (${BUNDLE_PERCENT}%)</span><b>-${money(discount)}</b></div>`:''}<small>Shipping is shown at checkout. Bundle savings exclude size and extra-print charges.</small>${cart.length?'<button class="choice" style="margin-top:8px" onclick="openCart()">VIEW BAG</button>':''}</div></details><div class="outfit-footer-actions"><button class="add-bag" onclick="addOutfit(false)" ${!items.length||(outfitBundleMode&&pieces<2)?'disabled':''}>${outfitBundleMode?'ADD BUNDLE TO BAG':'ADD TO BAG'}</button><button class="checkout" onclick="addOutfit(true)" ${(!items.length&&!cart.length)||(outfitBundleMode&&items.length&&pieces<2)?'disabled':''}>CHECKOUT</button></div><div id="outfit-status" role="status"></div></div>`;
       // Reserve space for the footer; it never covers the scrolling garments.
       const footer=document.getElementById("outfit-footer");
       document.getElementById("product-overlay").querySelector(".modal").appendChild(footer);
