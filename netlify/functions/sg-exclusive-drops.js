@@ -58,7 +58,7 @@ function replyFor(value) {
 }
 function keyboard(cfg) {
   return {inline_keyboard:[
-    [{text:'🛒 Shop SG Exclusive Drops',url:STOREFRONT}],
+    [{text:'🗝️ Enter SG Exclusive Drops',url:STOREFRONT+'?invite=GOLDKEY'}],
     [{text:'💬 SG Exclusive Drops channel',url:CHANNEL}]
   ]};
 }

@@ -10,11 +10,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SG Exclusive Drops">
   <meta property="og:title" content="SG Exclusive Drops — Boston & Detroit Streetwear">
-  <meta property="og:description" content="Exclusive apparel drops built for the culture. Choose your city, design, color, and size — made in Boston.">
+  <meta property="og:description" content="A private collection from Boston and Detroit. By invitation only.">
   <meta property="og:image" content="/sg-exclusive-512.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SG Exclusive Drops — Boston & Detroit Streetwear">
-  <meta name="twitter:description" content="Exclusive apparel drops built for the culture. Choose your city, design, color, and size — made in Boston.">
+  <meta name="twitter:description" content="A private collection from Boston and Detroit. By invitation only.">
   <meta name="twitter:image" content="/sg-exclusive-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -311,13 +311,48 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
 @media(max-width:430px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.art-wrap{padding:28px 10px 12px!important}.product-info{padding:11px!important}.product-name{font-size:15px!important}.product-bottom .price{font-size:14px!important}.product-bottom .choose{font-size:10px!important;padding:7px!important}.rank{padding:5px 6px!important;font-size:10px!important}.share-btn{width:26px!important;height:26px!important}}
 
 </style>
+<style id="private-collection">
+/* Dark display cases for the artwork */
+.art-wrap,.design-focus.modal-art,.zoom-art{background:radial-gradient(circle at 50% 42%,#211b10 0,#0d0c09 62%,#080807 100%)!important}
+.product-card .art-wrap{box-shadow:inset 0 0 0 1px #3a2d14}
+.art-wrap:after{color:rgba(243,210,123,.07)!important}
+.art-watermark span{color:rgba(243,210,123,.13)!important;text-shadow:none!important}
+.garment-stage .art-watermark span{color:rgba(70,61,42,.2)!important}
+.logo-awaiting{color:#f3d27b}.logo-awaiting small{color:#b8ad97}
+/* Front door */
+#front-door{display:none}
+html.door-closed{overflow:hidden}
+html.door-closed body>*:not(#front-door){visibility:hidden!important}
+html.door-closed #front-door{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:auto;padding:28px 22px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2b200d 0,#0e0d0a 48%,#060606 100%);color:#d5c8ae}
+#front-door img{width:clamp(130px,30vw,176px);height:auto;border-radius:50%;box-shadow:0 0 50px #e0ad2933}
+#front-door h2{margin:6px 0 0;font:900 clamp(32px,7vw,50px)/1.05 Barlow Condensed,sans-serif;letter-spacing:1.5px;color:#f6d785}
+#front-door p{margin:0;max-width:380px;font-size:14px;line-height:1.6}
+#front-door form{display:flex;flex-direction:column;gap:10px;width:min(300px,100%);margin-top:4px}
+#front-door input{padding:14px;border:1px solid #8a6a2e;border-radius:4px;background:#0b0a08;color:#f6e3b0;text-align:center;text-transform:uppercase;letter-spacing:5px;font:700 16px Inter,sans-serif;color-scheme:dark}
+#front-door input::placeholder{color:#a39372;letter-spacing:2px;font-weight:600;font-size:13px}
+#front-door button{padding:14px;border:1px solid #e3b752;border-radius:4px;background:var(--club-gold);color:#161009;font:900 13px Inter,sans-serif;letter-spacing:2px}
+#door-msg{min-height:20px;font-size:13px;color:#f3d27b}
+#front-door small{font-size:12px;color:#b8ad97}#front-door small a{color:#f2dca7}
+</style>
+<script>
+/* Keep the door shut until the visitor has been let in on this device. */
+try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.classList.add("door-closed");}catch(e){try{document.documentElement.classList.add("door-closed");}catch(x){}}
+</script>
 </head>
 <body>
+  <section id="front-door" aria-label="Private entrance">
+    <img src="/sg-exclusive-logo.webp" alt="SG Exclusive Drops">
+    <h2>By invitation only.</h2>
+    <p>If you have the code, you belong here.</p>
+    <form onsubmit="tryDoor(event)"><input id="door-code" aria-label="Invitation code" placeholder="INVITATION CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit">ENTER</button></form>
+    <div id="door-msg" role="status" aria-live="polite"></div>
+    <small>Need an invitation? <a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener">Ask on Telegram</a> · <a href="/policies">Policies &amp; contact</a></small>
+  </section>
   <div class="announcement">EXCLUSIVE DROPS • BOSTON + DETROIT</div>
   <div class="city-bar"><div class="city-toggle" id="city-toggle"></div></div>
   <div id="unlock-bar"></div>
   <header class="site-header">
-    <div class="brand"><div class="brand-mark" id="city-brand-mark"><img src="/sg-exclusive-192.png" width="52" height="52" alt="SG"></div><div><div class="brand-name">SG EXCLUSIVE DROPS</div><div id="city-brand-caption" class="brand-sub">3 FOR THE STRIPES · BOSTON</div></div></div>
+    <div class="brand"><div class="brand-mark" id="city-brand-mark"><img src="/sg-exclusive-192.png" width="52" height="52" alt="SG"></div><div><div class="brand-name">SG EXCLUSIVE DROPS</div><div id="city-brand-caption" class="brand-sub">PRIVATE COLLECTION · BOSTON</div></div></div>
     <div style="display:flex;gap:10px;align-items:center">
     <button class="cart-button" type="button" onclick="openCart()">BAG <span class="cart-count" id="cart-count">0</span></button>
     </div>
@@ -348,7 +383,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     </div>
   </section>
 
-  <footer><div><div class="footer-brand">SG EXCLUSIVE DROPS</div><div class="footer-copy">© 2026 SG EXCLUSIVE DROPS, a Seymore Green project.<br>ALL RIGHTS RESERVED.</div><div class="footer-contact"><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer">Telegram: @SGExclusiveDrops</a> · <a href="mailto:totalaccess@gmail.com">totalaccess@gmail.com</a><br><a href="policies.html">Privacy Policy</a> · <a href="policies.html#shipping">Shipping &amp; Returns</a> · <a href="policies.html#contact">Contact Us</a></div></div><div style="display:flex;align-items:center;gap:14px"><div class="stripes"><i></i><i></i><i></i></div><span id="secret-tap" onclick="secretTap()" aria-hidden="true">👟</span></div></footer>
+  <footer><div><div class="footer-brand">SG EXCLUSIVE DROPS</div><div class="footer-copy">© 2026 SG EXCLUSIVE DROPS, a Seymore Green project.<br>ALL RIGHTS RESERVED.</div><div class="footer-contact"><a href="https://t.me/SGExclusiveDrops" target="_blank" rel="noopener noreferrer">Telegram: @SGExclusiveDrops</a> · <a href="mailto:totalaccess@gmail.com">totalaccess@gmail.com</a><br><a href="policies.html">Privacy Policy</a> · <a href="policies.html#shipping">Shipping &amp; Returns</a> · <a href="policies.html#contact">Contact Us</a></div></div><div style="display:flex;align-items:center;gap:14px"><span id="secret-tap" onclick="secretTap()" aria-hidden="true">👟</span></div></footer>
 
   <div class="overlay" id="product-overlay" role="dialog" aria-modal="true">
     <div class="modal"><div class="modal-head"><div class="modal-title">CHOOSE YOUR GARMENT</div><button class="close" onclick="closeOverlay('product-overlay')" aria-label="Close">×</button></div><div class="modal-body" id="product-modal-body"></div></div>
@@ -404,10 +439,10 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     // Fresh collection started Dec 30, 2026. A slot stays hidden until it has artwork.
     // The first collection used ids T1001-T1020 and D1001-D1020; its saved records are kept online, unused.
     const PRODUCTS = [
-      {id:"T2001",name:"BOSTON DROP 01",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2002",name:"BOSTON DROP 02",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2003",name:"BOSTON DROP 03",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2004",name:"BOSTON DROP 04",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2001",name:"The Boston Crest",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black"],city:"boston"},
+      {id:"T2002",name:"Boston After Dark",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black"],city:"boston"},
+      {id:"T2003",name:"True North Boston",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black"],city:"boston"},
+      {id:"T2004",name:"By Invitation Only",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black"],city:"boston"},
       {id:"T2005",name:"BOSTON DROP 05",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
       {id:"T2006",name:"BOSTON DROP 06",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
       {id:"T2007",name:"BOSTON DROP 07",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
@@ -424,10 +459,10 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       {id:"T2018",name:"BOSTON DROP 18",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
       {id:"T2019",name:"BOSTON DROP 19",tag:"Boston Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
       {id:"T2020",name:"BOSTON DROP 20",tag:"Boston Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"D2001",name:"DETROIT DROP 01",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2002",name:"DETROIT DROP 02",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2003",name:"DETROIT DROP 03",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2004",name:"DETROIT DROP 04",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2001",name:"The Detroit Crest",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black"],city:"detroit"},
+      {id:"D2002",name:"Three One Three",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black"],city:"detroit"},
+      {id:"D2003",name:"What Up Doe",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black"],city:"detroit"},
+      {id:"D2004",name:"True North Detroit",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black"],city:"detroit"},
       {id:"D2005",name:"DETROIT DROP 05",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
       {id:"D2006",name:"DETROIT DROP 06",tag:"Detroit Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
       {id:"D2007",name:"DETROIT DROP 07",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
@@ -446,7 +481,16 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       {id:"D2020",name:"DETROIT DROP 20",tag:"Detroit Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"}
     ];
     // Artwork shipped with the site, by product id. A logo saved in the manager panel replaces it.
-    const SITE_ARTWORK={};
+    const SITE_ARTWORK={
+      T2001:"/artwork/boston-crest.webp",
+      T2002:"/artwork/boston-after-dark.webp",
+      T2003:"/artwork/boston-true-north.webp",
+      T2004:"/artwork/by-invitation.webp",
+      D2001:"/artwork/detroit-crest.webp",
+      D2002:"/artwork/detroit-deco.webp",
+      D2003:"/artwork/what-up-doe.webp",
+      D2004:"/artwork/detroit-true-north.webp"
+    };
     // Slots given a new design. The saved name changes only while it is still the old one, and the
     // old design's shirt photos stay hidden until new artwork is saved in the manager panel.
     const SITE_REPLACED={};
@@ -454,8 +498,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       PRODUCTS.forEach(p=>{const swap=SITE_REPLACED[p.id];if(swap&&String(p.name).trim().toLowerCase()===swap.from.toLowerCase()){p.name=swap.to;p.description="";}});
     }
     const CITY_META={
-      boston:{label:"Boston",badge:"BOSTON EDITION",sub:"Boston artwork. Your choice of T-shirt, crewneck, hoodie or fitted hat.",story:"Boston style. Neighborhood pride. Classic kicks."},
-      detroit:{label:"Detroit",badge:"DETROIT EDITION",sub:"Detroit artwork. Your choice of T-shirt, crewneck, hoodie or fitted hat.",story:"Motor City heritage. Basketball culture. Streetwear pride."}
+      boston:{label:"Boston",badge:"BOSTON EDITION",sub:"The Boston collection. Your choice of T-shirt, crewneck, hoodie or fitted hat.",story:"Boston style. Neighborhood pride. Classic kicks."},
+      detroit:{label:"Detroit",badge:"DETROIT EDITION",sub:"The Detroit collection. Your choice of T-shirt, crewneck, hoodie or fitted hat.",story:"Motor City heritage. Basketball culture. Streetwear pride."}
     };
 
     /* ================================================================
@@ -718,7 +762,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const sub=document.getElementById("hero-sub");if(sub)sub.textContent=meta.sub;
       document.body.dataset.shopCity=currentCity;
       const mark=document.getElementById("city-brand-mark");if(mark)mark.setAttribute?.("title",CITY_META[currentCity].label+" edition");
-      const caption=document.getElementById("city-brand-caption");if(caption)caption.textContent=currentCity==="boston"?"3 FOR THE STRIPES · BOSTON":"WHAT UP DOE · DETROIT";
+      const caption=document.getElementById("city-brand-caption");if(caption)caption.textContent=currentCity==="boston"?"PRIVATE COLLECTION · BOSTON":"PRIVATE COLLECTION · DETROIT";
 
     }
     function setCity(city){
@@ -2098,7 +2142,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id!=="manage-overlay")closeOverlay(o.id)}));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
-    const CACHE_KEY="sg_drops_artwork_v5";
+    const CACHE_KEY="sg_drops_artwork_v6";
     const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
@@ -2180,6 +2224,26 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       })();
       return storefrontRefreshPromise;
     }
+    /* ---- Front door ----
+       To change the invitation code, replace DOOR_HASH with the SHA-256 of the new code in capitals,
+       and change "open-1" (here and in the page head) so everyone needs the new code. */
+    const DOOR_HASH="2779ac4579a3fd23aa4c5ad3d4cfc17f776d780f26f01b94323ce0a90263d7a7";
+    async function doorOpens(code){
+      const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(code||"").toUpperCase().replace(/\s/g,""))));
+      if([...bytes].map(b=>b.toString(16).padStart(2,"0")).join("")!==DOOR_HASH)return false;
+      try{localStorage.setItem("sg_door","open-1");}catch(e){}
+      document.documentElement.classList.remove("door-closed");
+      return true;
+    }
+    async function tryDoor(ev){
+      ev.preventDefault();
+      if(!await doorOpens(document.getElementById("door-code").value))document.getElementById("door-msg").textContent="That code isn’t on the list.";
+    }
+    (function(){
+      const url=new URL(window.location.href),invite=url.searchParams.get("invite");if(!invite)return;
+      url.searchParams.delete("invite");history.replaceState(null,"",url);
+      doorOpens(invite);
+    })();
     // Paint a recent local snapshot immediately, then replace it with verified live data.
     refreshStorefront();
   </script>
