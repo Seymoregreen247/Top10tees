@@ -484,13 +484,27 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     function unlockedProducts(){
       try{return JSON.parse(localStorage.getItem("t10t_unlocked_products")||"{}");}catch(e){return {};}
     }
-    function isProductLocked(p){return !!p.locked && !unlockedProducts()[p.id];}
-    function submitUnlockCode(inputId,msgId){
+    let timedInvites={}, inviteSettingsReady=false;
+    const INVITE_PRESETS=[["SG48","48-hour access",2],["SGWEEKEND","Weekend release",0],["SG5DAY","Five-day access",5],["SG7DAY","Seven-day access",7],["SGVIP","Super special (7 days)",7]];
+    function inviteRecords(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}
+    function inviteActive(r,now=Date.now()){return !!(r&&r.active&&now>=r.startsAt&&now<r.expiresAt);}
+    function managedDesign(p){return Object.values(timedInvites).some(r=>r.productId===p.id);}
+    function validTimedGrant(p){const grant=unlockedProducts()[p.id];return !!(inviteSettingsReady&&grant&&typeof grant==="object"&&timedInvites[grant.id]?.productId===p.id&&inviteActive(timedInvites[grant.id]));}
+    function isProductLocked(p){if(managedDesign(p))return !validTimedGrant(p);let permanent=false;try{permanent=localStorage.getItem("sg_door")==="open-1";}catch(e){}if(!permanent&&PRODUCTS.some(x=>validTimedGrant(x)))return true;return !!p.locked&&!unlockedProducts()[p.id];}
+    async function inviteHash(code){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(code.trim().toUpperCase()))),b=>b.toString(16).padStart(2,"0")).join("");}
+    function generateInvite(prefix){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";return prefix+"-"+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>chars[b%32]).join("").match(/.{4}/g).join("-");}
+    async function refreshInvites(){const settings=await fetchLatestStoreData("settings");if(!settings||typeof settings!=="object"||Array.isArray(settings))throw Error("Access records unavailable");timedInvites=inviteRecords(settings.timedInvites);inviteSettingsReady=true;return settings;}
+    async function redeemInvite(code){try{await refreshInvites();const hash=await inviteHash(code);const match=Object.entries(timedInvites).find(([id,r])=>inviteActive(r)&&r.hash===hash);if(!match)return null;const [id,r]=match,p=PRODUCTS.find(x=>x.id===r.productId);if(!p)return null;const u=unlockedProducts();u[p.id]={id};localStorage.setItem("t10t_unlocked_products",JSON.stringify(u));return p;}catch(e){return null;}}
+    function bostonMidnight(y,m,d){const base=Date.UTC(y,m-1,d);let t=base;const formatter=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"});for(let i=0;i<3;i++){const p=Object.fromEntries(formatter.formatToParts(new Date(t)).map(x=>[x.type,x.value]));t+=base-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);}return t;}
+    function inviteWindow(prefix,now=Date.now()){const preset=INVITE_PRESETS.find(x=>x[0]===prefix);if(!preset)throw Error("Unknown preset");if(prefix!=="SGWEEKEND")return {startsAt:now,expiresAt:now+preset[2]*86400000};const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));const y=+p.year,m=+p.month,d=+p.day,w=new Date(Date.UTC(y,m-1,d)).getUTCDay(),days=w===0||w>=5?0:5-w,toMonday=w===0?1:w>=5?8-w:days+3;return {startsAt:days?bostonMidnight(y,m,d+days):now,expiresAt:bostonMidnight(y,m,d+toMonday)};}
+    function invitePaymentAllowed(){return cart.every(i=>{const p=PRODUCTS.find(p=>p.id===i.productId);return p&&!isProductLocked(p);});}
+    async function submitUnlockCode(inputId,msgId){
       const input=document.getElementById(inputId);
       const msg=document.getElementById(msgId);
       const code=(input&&input.value||"").trim().toUpperCase();
       if(!code){if(msg)msg.textContent="Enter a code first.";return;}
-      const match=PRODUCTS.find(p=>p.locked&&p.code&&p.code.toUpperCase()===code);
+      const timed=await redeemInvite(code);if(timed){currentCity=timed.city;input.value="";renderProducts();chooseProduct(PRODUCTS.indexOf(timed));return;}
+      const match=PRODUCTS.find(p=>!managedDesign(p)&&p.locked&&p.code&&p.code.toUpperCase()===code);
       if(match){
         const u=unlockedProducts();u[match.id]=true;
         try{localStorage.setItem("t10t_unlocked_products",JSON.stringify(u));}catch(e){}
@@ -1083,7 +1097,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       if(msg)msg.textContent=`"${match.code}" applied — ${match.type==="percent"?match.value+"% off":money(match.value)+" off"}.`;
       renderCart();refreshCheckoutTotals();
     }
-    function startCheckout(){if(!cart.length)return;cleanCartAddons();updateCartCount();closeOverlay("cart-overlay");renderCheckout();openOverlay("checkout-overlay");loadPayPal();
+    function startCheckout(){if(!cart.length)return;if(!invitePaymentAllowed()){alert("An invitation expired or was revoked. Remove the unavailable design from your bag.");return;}cleanCartAddons();updateCartCount();closeOverlay("cart-overlay");renderCheckout();openOverlay("checkout-overlay");loadPayPal();
       // Recount sales now, so the limit is checked against the latest orders before payment.
       loadPhotos().then(()=>{const problem=editionProblem();if(problem)alert(problem);}).catch(()=>{});}
     function returnToOutfit(){closeOverlay("checkout-overlay");if(current){renderProductModal();openOverlay("product-overlay");}else backToDesign();}
@@ -1114,7 +1128,8 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       paypal.Buttons({
         style:{layout:"vertical",color:"blue",shape:"rect",label:"paypal",height:45},
         onClick(data,actions){if(!validBuyer()){alert("Please complete your contact and shipping information before paying.");return actions.reject()}const problem=editionProblem();if(problem){alert(problem);return actions.reject()}return actions.resolve()},
-        createOrder(data,actions){
+        async createOrder(data,actions){
+          if(cart.some(i=>{const p=PRODUCTS.find(p=>p.id===i.productId);return p&&managedDesign(p);}))await refreshInvites();if(!invitePaymentAllowed())throw Error("Invitation expired or revoked");
           const items=cart.map(i=>({name:i.name,sku:i.productId,unit_amount:{currency_code:CURRENCY,value:(i.total/i.qty).toFixed(2)},quantity:String(i.qty),description:`${i.garment}, ${i.color}, Size ${i.size}`}));
           return actions.order.create({purchase_units:[{description:"SG Exclusive Drops",amount:{currency_code:CURRENCY,value:grandTotal().toFixed(2),breakdown:{item_total:{currency_code:CURRENCY,value:subtotal().toFixed(2)},shipping:{currency_code:CURRENCY,value:shippingFee().toFixed(2)},discount:{currency_code:CURRENCY,value:discountAmount().toFixed(2)}}},items}]});
         },
@@ -1310,6 +1325,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
           <button class="choice ${manageView==='designs'?'on':''}" onclick="switchManageView('designs')" style="padding:13px 10px">ARTWORK</button>
           <button class="choice ${manageView==='inventory'?'on':''}" onclick="switchManageView('inventory')" style="padding:13px 10px">📦 STOCK</button>
           <button class="choice ${manageView==='lineup'?'on':''}" onclick="switchManageView('lineup')" style="grid-column:1/-1;padding:13px 10px">LUXURY GARMENT CHEAT SHEET</button>
+          <button class="choice ${manageView==='invites'?'on':''}" onclick="switchManageView('invites')" style="grid-column:1/-1;padding:13px 10px">EXCLUSIVE INVITATIONS</button>
         </div>
         <details style="margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px">
           <summary style="cursor:pointer;font-size:11px;font-weight:900;letter-spacing:1px;color:var(--muted)">MORE TOOLS</summary>
@@ -1324,8 +1340,24 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
           </div>
         </details>
       </div>`;
-      body.innerHTML=tabs+(manageView==="designs"?renderQuickTeesTab():manageView==="inventory"?renderInventoryTab():manageView==="gallery"?renderGalleryTab():manageView==="shipping"?renderShippingTab():manageView==="wholesale"?renderWholesaleTab():manageView==="hoodies"?renderHoodiesTab():manageView==="sets"?renderAdminSetTab():manageView==="addons"?renderAddonAdmin():manageView==="lineup"?renderLuxuryLineup():renderDiscountsTab());
+      body.innerHTML=tabs+(manageView==="designs"?renderQuickTeesTab():manageView==="inventory"?renderInventoryTab():manageView==="gallery"?renderGalleryTab():manageView==="shipping"?renderShippingTab():manageView==="wholesale"?renderWholesaleTab():manageView==="hoodies"?renderHoodiesTab():manageView==="sets"?renderAdminSetTab():manageView==="addons"?renderAddonAdmin():manageView==="lineup"?renderLuxuryLineup():manageView==="invites"?renderInvitations():renderDiscountsTab());
     }
+    let issuedInvite=null;
+    function invitationDate(t){return new Date(t).toLocaleString("en-US",{timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"});}
+    function renderInvitations(){
+      if(!manageUnlocked)return "";
+      return `<h3>EXCLUSIVE INVITATIONS</h3><p class="section-note">Activate a unique code for one design. Standard prices apply. Weekend codes are Friday–Sunday ET; other durations begin upon activation. Copy the code when it appears; the stored record contains only a hash.</p>
+      <div class="field"><label>DESIGN</label><select id="invite-design" style="width:100%;padding:10px">${PRODUCTS.map(p=>`<option value="${escapeXml(p.id)}">${escapeXml(p.name)} · ${escapeXml(CITY_META[p.city].label)}</option>`).join("")}</select></div>
+      <div class="field"><label>RELEASE</label><select id="invite-release" style="width:100%;padding:10px"><option>Boston Born</option><option>PRIVI</option><option>See What Others Don't</option><option>SG Originals</option><option>Special Exclusive</option></select></div>
+      <div class="field"><label>ACCESS TYPE</label><select id="invite-preset" style="width:100%;padding:10px">${INVITE_PRESETS.map(([k,n])=>`<option value="${k}">${k} · ${n}</option>`).join("")}</select></div>
+      <p class="section-note">Activating an invitation switches that design from permanent codes to timed access.</p><button id="invite-activate" class="add-bag" onclick="activateInvitation()">GENERATE &amp; ACTIVATE</button><div id="invite-status" class="section-note" role="status"></div>
+      ${issuedInvite?`<div style="border:1px solid var(--line);padding:12px;margin-top:12px"><b>COPY YOUR NEW INVITATION</b><p style="overflow-wrap:anywhere">${escapeXml(issuedInvite.code)}</p><button class="choice" onclick="copyInvite(false)">COPY CODE</button> <button class="choice" onclick="copyInvite(true)">COPY INVITATION LINK</button><p class="section-note">Starts ${invitationDate(issuedInvite.startsAt)} · Ends ${invitationDate(issuedInvite.expiresAt)} ET</p></div>`:""}
+      <h3>Issued invitations</h3>${Object.entries(timedInvites).sort((a,b)=>b[1].createdAt-a[1].createdAt).map(([id,r])=>{const status=!r.active?"Revoked":Date.now()<r.startsAt?"Scheduled":inviteActive(r)?"Active":"Expired";const p=PRODUCTS.find(x=>x.id===r.productId);return `<div style="border:1px solid var(--line);padding:12px;margin-top:8px"><b>${escapeXml(r.prefix)} · ${escapeXml(r.release)}</b><p>${escapeXml(p?.name||r.productId)} · ${status}</p><small>Ends ${invitationDate(r.expiresAt)} ET</small>${r.active&&status!=="Expired"?`<button class="choice" onclick="revokeInvitation('${escapeXml(id)}')" style="margin-left:8px">REVOKE</button>`:""}</div>`;}).join("")||"<p>No invitations issued.</p>"}`;
+    }
+    async function copyInvite(link){if(!manageUnlocked||!issuedInvite)return;const u=new URL(location.origin+"/");u.searchParams.set("invite",issuedInvite.code);try{await navigator.clipboard.writeText(link?u.href:issuedInvite.code);document.getElementById("invite-status").textContent="Copied.";}catch(e){document.getElementById("invite-status").textContent="Copy the code manually."}}
+    async function persistInvite(id,record){const fresh=await refreshInvites();const records={...inviteRecords(fresh.timedInvites),[id]:record};const locked={...(fresh.locked||{}),[record.productId]:true};await fetch(GOOGLE_SHEETS_WEBHOOK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"settings",settings:{...fresh,timedInvites:records,locked}})});const ok=await verifyOnline("settings",data=>JSON.stringify(data.timedInvites?.[id])===JSON.stringify(record)&&data.locked?.[record.productId]===true);if(!ok)throw Error("Save not verified");timedInvites=records;const p=PRODUCTS.find(p=>p.id===record.productId);if(p)p.locked=true;if(settingsBaseline){settingsBaseline.timedInvites=records;settingsBaseline.locked=locked;}renderProducts();writeCache();}
+    async function activateInvitation(){if(!manageUnlocked)return;const p=PRODUCTS.find(p=>p.id===document.getElementById("invite-design")?.value),prefix=document.getElementById("invite-preset")?.value,release=document.getElementById("invite-release")?.value;if(!p||!INVITE_PRESETS.some(x=>x[0]===prefix)||!confirm("Activate a timed invitation for "+p.name+"? Its existing permanent design code will stop working."))return;const btn=document.getElementById("invite-activate"),msg=document.getElementById("invite-status");btn.disabled=true;msg.textContent="Saving…";try{const code=generateInvite(prefix),hash=await inviteHash(code),id=crypto.randomUUID(),window=inviteWindow(prefix);await persistInvite(id,{productId:p.id,prefix,release,hash,active:true,createdAt:Date.now(),...window});issuedInvite={code,...window};renderManageBody();}catch(e){msg.textContent="Save could not be verified. Refresh before retrying.";btn.disabled=false;}}
+    async function revokeInvitation(id){if(!manageUnlocked||!timedInvites[id]||!confirm("Revoke this invitation?"))return;try{await persistInvite(id,{...timedInvites[id],active:false});issuedInvite=null;renderManageBody();}catch(e){alert("Revocation could not be verified. Refresh and check before retrying.");}}
     function renderLuxuryLineup(){
       if(!manageUnlocked)return "";
       const specs=[
@@ -2090,6 +2122,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         inventory:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.inventory||{}])),
         locked:Object.fromEntries(PRODUCTS.map(p=>[p.id,!!p.locked])),
         unlockCodes:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.code||""])),
+        timedInvites:settingsBaseline?.timedInvites||{},
         gallery:gallery.map(g=>({id:g.id,name:g.name,city:g.city||"all",season:g.season||"All-Season",addedAt:g.addedAt||0})),
         shippingPrice:SHIPPING_PRICE,
         freeShippingThreshold:FREE_SHIPPING_THRESHOLD,
@@ -2118,6 +2151,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         const settings=await fetchLatestStoreData("settings");
         if(!settings||typeof settings!=="object"||Array.isArray(settings))return;
         settingsBaseline=JSON.parse(JSON.stringify(settings));
+        timedInvites=inviteRecords(settings.timedInvites);inviteSettingsReady=true;
         priorSold=settings.priorSold&&typeof settings.priorSold==="object"&&!Array.isArray(settings.priorSold)?settings.priorSold:{};
         if(!Object.keys(settings).length)return;
         // A percentage saved for the first collection does not carry over.
@@ -2151,7 +2185,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id!=="manage-overlay")closeOverlay(o.id)}));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
-    const CACHE_KEY="sg_drops_artwork_v9";
+    const CACHE_KEY="sg_drops_artwork_v10";
     const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
@@ -2159,7 +2193,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
           t:Date.now(),
           bundlePercent:BUNDLE_PERCENT,
         printAddonRules,
-          products:PRODUCTS.map(p=>({id:p.id,name:p.name,price:p.price,image:p.image,images:p.images,colors:p.colors,stylePrices:p.stylePrices,garmentImages:p.garmentImages,logoImage:p.logoImage,legacyLogoImage:p.legacyLogoImage,enabledStyles:p.enabledStyles})),
+          timedInvites,products:PRODUCTS.map(p=>({id:p.id,locked:p.locked,name:p.name,price:p.price,image:p.image,images:p.images,colors:p.colors,stylePrices:p.stylePrices,garmentImages:p.garmentImages,logoImage:p.logoImage,legacyLogoImage:p.legacyLogoImage,enabledStyles:p.enabledStyles})),
           shippingPrice:SHIPPING_PRICE,
           freeShippingThreshold:FREE_SHIPPING_THRESHOLD,
           discountCodes:discountCodes,
@@ -2174,11 +2208,12 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         if(!c||!Array.isArray(c.products)||!c.products.length||!c.t||Date.now()-c.t>CACHE_MAX_AGE_MS)return false;
         if(typeof c.bundlePercent==="number"&&c.bundlePercent>=0&&c.bundlePercent<=30)BUNDLE_PERCENT=c.bundlePercent;
         printAddonRules=c.printAddonRules&&typeof c.printAddonRules==="object"&&!Array.isArray(c.printAddonRules)?c.printAddonRules:{};
+        timedInvites=inviteRecords(c.timedInvites);inviteSettingsReady=false;
         const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
         const ordered=[];
         c.products.forEach(cp=>{
           const p=byId[cp.id];if(!p)return;
-          if(cp.name)p.name=cp.name;
+          if(cp.name)p.name=cp.name;if(typeof cp.locked==="boolean")p.locked=cp.locked;
           p.price=FIXED_STYLE_PRICES.Tee;
           if(cp.image)p.image=cp.image;
           if(cp.images&&typeof cp.images==="object")p.images=cp.images;
@@ -2222,7 +2257,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
           await countdown;
           collectionIntroActive=false;
           storefrontReady=true;
-          restoreBag();renderProducts();updateCartCount();writeCache();
+          if(PRODUCTS.some(p=>validTimedGrant(p)))document.documentElement.classList.remove("door-closed");restoreBag();renderProducts();updateCartCount();writeCache();
           openSharedProductFromUrl();
           syncPendingSales();
         }catch(e){
@@ -2246,15 +2281,16 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     }
     async function tryDoor(ev){
       ev.preventDefault();
-      if(!await doorOpens(document.getElementById("door-code").value))document.getElementById("door-msg").textContent="That code isn’t on the list.";
+      const code=document.getElementById("door-code").value;if(await doorOpens(code))return;const p=await redeemInvite(code);if(p){document.documentElement.classList.remove("door-closed");currentCity=p.city;renderProducts();if(storefrontReady)chooseProduct(PRODUCTS.indexOf(p));return;}document.getElementById("door-msg").textContent="That code is invalid, not yet active, or expired.";
     }
     (function(){
       const url=new URL(window.location.href),invite=url.searchParams.get("invite");if(!invite)return;
       url.searchParams.delete("invite");history.replaceState(null,"",url);
-      doorOpens(invite);
+      (async()=>{if(await doorOpens(invite))return;const p=await redeemInvite(invite);if(p){document.documentElement.classList.remove("door-closed");currentCity=p.city;renderProducts();if(storefrontReady)chooseProduct(PRODUCTS.indexOf(p));}})();
     })();
     // Paint a recent local snapshot immediately, then replace it with verified live data.
     refreshStorefront();
+    setInterval(()=>{if(!storefrontReady)return;const before=JSON.stringify(timedInvites);refreshInvites().then(()=>{let permanent=false;try{permanent=localStorage.getItem("sg_door")==="open-1";}catch(e){}if(!permanent&&!manageUnlocked&&!PRODUCTS.some(p=>validTimedGrant(p)))document.documentElement.classList.add("door-closed");if(before!==JSON.stringify(timedInvites)||PRODUCTS.some(p=>managedDesign(p))){renderProducts();if(current&&isProductLocked(current))closeOverlay("product-overlay");}}).catch(()=>{});},60000);
   </script>
 </body>
 </html>
