@@ -401,82 +401,55 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
        image value with its final finished artwork as a data:image/... URL.
        These records do not use localStorage.
        ================================================================ */
+    // Fresh collection started Dec 30, 2026. A slot stays hidden until it has artwork.
+    // The first collection used ids T1001-T1020 and D1001-D1020; its saved records are kept online, unused.
     const PRODUCTS = [
-      {id:"T1001",name:"BOSTON DROP 01",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1002",name:"BOSTON DROP 02",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1003",name:"BOSTON DROP 03",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1004",name:"BOSTON DROP 04",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1005",name:"BOSTON DROP 05",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1006",name:"BOSTON DROP 06",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1007",name:"BOSTON DROP 07",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1008",name:"BOSTON DROP 08",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1009",name:"BOSTON DROP 09",tag:"Boston Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T1010",name:"BOSTON DROP 10",tag:"Boston Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"D1001",name:"DETROIT DROP 01",tag:"Detroit Exclusive",price:30,accent:"#0076b6",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1002",name:"DETROIT DROP 02",tag:"Detroit Exclusive",price:30,accent:"#b0b7bc",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1003",name:"DETROIT DROP 03",tag:"Detroit Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1004",name:"DETROIT DROP 04",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1005",name:"DETROIT DROP 05",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1006",name:"DETROIT DROP 06",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1007",name:"DETROIT DROP 07",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1008",name:"DETROIT DROP 08",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1009",name:"DETROIT DROP 09",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1010",name:"DETROIT DROP 10",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      // Numbers 11 to 20: a slot stays hidden in the store until it has artwork.
-      {id:"T1011",name:"BOSTON DROP 11",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1012",name:"Too Many Sneakers",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1013",name:"I'm A Sneakerhead",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1014",name:"Twenty-Three GOAT",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1015",name:"Bury Bear",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1016",name:"617 Boston",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1018",name:"Banner 18",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1017",name:"Mission Park",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1019",name:"Mission Park Color",tag:"Boston Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1020",name:"BOSTON DROP 20",tag:"Boston Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"D1011",name:"DETROIT DROP 11",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1012",name:"DETROIT DROP 12",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1013",name:"DETROIT DROP 13",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1014",name:"DETROIT DROP 14",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1015",name:"DETROIT DROP 15",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1016",name:"DETROIT DROP 16",tag:"Detroit Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1017",name:"DETROIT DROP 17",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1018",name:"DETROIT DROP 18",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1019",name:"DETROIT DROP 19",tag:"Detroit Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","Navy"],city:"detroit"},
-      {id:"D1020",name:"DETROIT DROP 20",tag:"Detroit Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","Navy"],city:"detroit"}
+      {id:"T2001",name:"BOSTON DROP 01",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2002",name:"BOSTON DROP 02",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2003",name:"BOSTON DROP 03",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2004",name:"BOSTON DROP 04",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2005",name:"BOSTON DROP 05",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2006",name:"BOSTON DROP 06",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2007",name:"BOSTON DROP 07",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2008",name:"BOSTON DROP 08",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2009",name:"BOSTON DROP 09",tag:"Boston Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2010",name:"BOSTON DROP 10",tag:"Boston Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2011",name:"BOSTON DROP 11",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2012",name:"BOSTON DROP 12",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2013",name:"BOSTON DROP 13",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2014",name:"BOSTON DROP 14",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2015",name:"BOSTON DROP 15",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2016",name:"BOSTON DROP 16",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2017",name:"BOSTON DROP 17",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2018",name:"BOSTON DROP 18",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2019",name:"BOSTON DROP 19",tag:"Boston Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"T2020",name:"BOSTON DROP 20",tag:"Boston Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
+      {id:"D2001",name:"DETROIT DROP 01",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2002",name:"DETROIT DROP 02",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2003",name:"DETROIT DROP 03",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2004",name:"DETROIT DROP 04",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2005",name:"DETROIT DROP 05",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2006",name:"DETROIT DROP 06",tag:"Detroit Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2007",name:"DETROIT DROP 07",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2008",name:"DETROIT DROP 08",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2009",name:"DETROIT DROP 09",tag:"Detroit Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2010",name:"DETROIT DROP 10",tag:"Detroit Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2011",name:"DETROIT DROP 11",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2012",name:"DETROIT DROP 12",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2013",name:"DETROIT DROP 13",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2014",name:"DETROIT DROP 14",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2015",name:"DETROIT DROP 15",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2016",name:"DETROIT DROP 16",tag:"Detroit Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2017",name:"DETROIT DROP 17",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2018",name:"DETROIT DROP 18",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2019",name:"DETROIT DROP 19",tag:"Detroit Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      {id:"D2020",name:"DETROIT DROP 20",tag:"Detroit Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"}
     ];
     // Artwork shipped with the site, by product id. A logo saved in the manager panel replaces it.
-    const SITE_ARTWORK={
-      T1001:"/artwork/3-for-the-stripes.webp",
-      T1002:"/artwork/617-t-map.webp", // 617 With The T-MAP
-      T1003:"/artwork/nubian-still-dudley-square.webp",
-      T1006:"/artwork/boston-born.webp",
-      T1012:"/artwork/too-many-sneakers.webp",
-      T1015:"/artwork/bury-bear.webp",
-      T1016:"/artwork/617-boston.webp",
-      T1017:"/artwork/mission-park.webp",
-      T1018:"/artwork/banner-18.webp",
-      T1019:"/artwork/mission-park-color.webp",
-      T1013:"/artwork/sneakerhead.webp",
-      T1014:"/artwork/twenty-three-goat.webp",
-      D1001:"/artwork/what-up-doe-hand.webp",
-      D1005:"/artwork/too-many-sneakers.webp",
-      D1006:"/artwork/sneakerhead.webp"
-    };
+    const SITE_ARTWORK={};
     // Slots given a new design. The saved name changes only while it is still the old one, and the
     // old design's shirt photos stay hidden until new artwork is saved in the manager panel.
-    const SITE_REPLACED={
-      T1001:{from:"Yogi and boo boo",to:"3 For The Stripes"},
-      T1003:{from:"Threes Company",to:"My Notion Is Nubian But It's Still Dudley"},
-      T1006:{from:"Stripes only Bus",to:"Boston Born"},
-      T1015:{from:"BOSTON DROP 15",to:"Bury Bear"},
-      T1016:{from:"BOSTON DROP 16",to:"617 Boston"},
-      T1017:{from:"BOSTON DROP 17",to:"Mission Park"},
-      T1018:{from:"BOSTON DROP 18",to:"Banner 18"},
-      T1019:{from:"BOSTON DROP 19",to:"Mission Park Color"},
-      D1001:{from:"What Up Doe",to:"What Up Doe"},
-      D1005:{from:"TOP TEN DETROIT 05",to:"Too Many Sneakers"},
-      D1006:{from:"TOP TEN DETROIT 06",to:"I'm A Sneakerhead"}
-    };
+    const SITE_REPLACED={};
     function applySiteReplacements(){
       PRODUCTS.forEach(p=>{const swap=SITE_REPLACED[p.id];if(swap&&String(p.name).trim().toLowerCase()===swap.from.toLowerCase()){p.name=swap.to;p.description="";}});
     }
@@ -721,7 +694,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         const locked=isProductLocked(p);
         const cardOnClick=locked?`focusUnlockInput()`:`chooseProduct(${i})`;
         return `<article class="product-card ${locked?'is-locked':''}" role="button" tabindex="0" aria-label="${locked?'Locked design':'Choose '+escapeXml(p.name)}" onclick="${cardOnClick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cardOnClick}}"><div class="rank">NO. ${String(displayI+1).padStart(2,"0")}</div>${locked?'':`<button class="share-btn" onclick="shareProduct(${i},event)" aria-label="Share ${escapeXml(p.name)}" title="Share">${shareIcon()}</button>`}<div class="art-wrap" oncontextmenu="return false">${locked?'<div class="logo-awaiting" aria-hidden="true"></div>':logoTile(p)}${locked?'':watermark()}${locked?'<div class=\"lock-overlay\"><div class=\"lock-icon\">&#128274;</div><div class=\"lock-label\">LOCKED DESIGN</div><div class=\"lock-sub\">Enter your code to unlock</div></div>':''}</div><div class="product-info"><div class="product-name">${locked?'???':escapeXml(p.name)}</div>${locked?'':soldBadge(p)}<div class="product-tag">${locked?'Exclusive Access Only':(p.logoImage?'WATERMARKED ARTWORK':'ARTWORK COMING SOON')}</div><div class="product-bottom"><div class="price">${locked?'&nbsp;':`$25–$50`}</div><button class="choose" onclick="event.stopPropagation();${cardOnClick}">${locked?'Unlock':'Choose garment'}</button></div></div></article>`;
-      }).join("");
+      }).join("")||'<div class="collection-countdown"><div class="countdown-kicker">SG EXCLUSIVE DROPS</div><h3>The next drop is coming.</h3></div>';
       renderCityToggle();renderCityChrome();renderUnlockBar();
     }
     function focusUnlockInput(){
@@ -2047,7 +2020,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
           result[key]=mergeSettingsChanges(fresh&&fresh[key]||{},value,previous);
         }else result[key]=value;
       });
-      Object.keys(baseline||{}).forEach(key=>{if(!Object.hasOwn(local,key))delete result[key];});
+      // Records from the first collection are never deleted, only left unused.
+      Object.keys(baseline||{}).forEach(key=>{if(!Object.hasOwn(local,key)&&!/^[TD]10\d\d$/.test(key))delete result[key];});
       return result;
     }
     async function saveSettings(){
@@ -2124,7 +2098,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id!=="manage-overlay")closeOverlay(o.id)}));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
-    const CACHE_KEY="sg_drops_artwork_v4";
+    const CACHE_KEY="sg_drops_artwork_v5";
     const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
