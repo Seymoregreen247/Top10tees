@@ -2124,7 +2124,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id!=="manage-overlay")closeOverlay(o.id)}));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
-    const CACHE_KEY="sg_drops_artwork_v3";
+    const CACHE_KEY="sg_drops_artwork_v4";
     const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
