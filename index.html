@@ -525,8 +525,10 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       return values.includes(Infinity)?Infinity:values.reduce((sum,v)=>sum+v,0);
     }
     const GARMENTS={Tee:0,Crewneck:0,Hoodie:0,Hat:0};
-    const COLORS=["Black","White","Red","Gray","Blue"];
-    const COLOR_HEX={Black:"#101418",White:"#ffffff",Red:"#d71936",Gray:"#b6b6b6",Blue:"#2563eb"};
+    const COLORS=["Black","White","Red","Gray","Blue","Navy","Charcoal","Bone","Alpine Green","Olive","Maroon","Brown","Khaki"];
+    const COLOR_HEX={Black:"#101418",White:"#ffffff",Red:"#d71936",Gray:"#b6b6b6",Blue:"#2563eb",Navy:"#1f2a44",Charcoal:"#36393f",Bone:"#e8dfce","Alpine Green":"#304c40",Olive:"#5b5a34",Maroon:"#6b1220",Brown:"#573d2c",Khaki:"#b9a68a"};
+    const GARMENT_PALETTES={Tee:["Black","White","Gray","Navy","Charcoal","Blue","Red","Olive","Maroon","Brown","Khaki","Alpine Green"],Crewneck:["Black","White","Gray","Navy","Charcoal","Blue","Bone","Alpine Green","Olive","Maroon"],Hoodie:["Black","White","Gray","Navy","Charcoal","Blue","Bone","Alpine Green","Olive","Maroon"],Hat:["Black","Gray","Navy","Charcoal"]};
+    function garmentColors(product,style){const enabled=product&&product.colors&&product.colors.length?product.colors:COLORS;return (GARMENT_PALETTES[style]||[]).filter(c=>enabled.includes(c));}
     const PRINTS={"Left Sleeve":5,"Right Sleeve":5,"Back Print":10};
     const ADDON_STYLES=["Tee","Hoodie"];
     let printAddonRules={};
@@ -555,17 +557,16 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     const PRODUCT_STYLES=["Tee","Crewneck","Hoodie","Hat"];
     const FIXED_STYLE_PRICES={Tee:60,Crewneck:85,Hoodie:110,Hat:45};
     const HAT_SIZES=["S/M","L/XL"];
-    /* Sizes each chosen blank really comes in. Tee: Comfort Colors 1717. Hoodie: Independent IND5000P.
-       Crewneck: Independent IND5000C. Hat: Flexfit cotton blend. */
+    /* Curated size range for the luxury lineup. */
     const GARMENT_SIZES={Tee:["S","M","L","XL","2XL","3XL","4XL"],Crewneck:["S","M","L","XL","2XL","3XL"],Hoodie:["S","M","L","XL","2XL","3XL"],Hat:HAT_SIZES};
-    const GARMENT_FABRIC={Tee:"Heavyweight 6.1 oz ring-spun cotton, garment-dyed to a soft, lightly washed black.",Hoodie:"Premium 13.5 oz heavyweight fleece with a double-lined hood and metal-tipped drawcord.",Hat:"Original Flexfit cap with a structured, stretch-fit crown."};
+    const GARMENT_FABRIC={Tee:"Premium 7.5 oz heavyweight fabric. Relaxed streetwear fit, substantial feel and a reinforced neckline.",Crewneck:"Premium 13.5 oz cross-grain fleece. Substantial warmth, durable construction and a structured fit.",Hoodie:"Premium 13.5 oz cross-grain fleece with a double-lined hood. Heavyweight warmth and durable construction.",Hat:"Premium structured, high-profile fitted cap with a flat bill, wool-blend feel and closed stretch-fit back."};
     function garmentSizes(style){return GARMENT_SIZES[style]||Object.keys(SIZE_UPCHARGE);}
     function sizeCharge(style,size){return style==="Hat"?0:(SIZE_UPCHARGE[size]||0);}
     function garmentLabel(style){return style==="Tee"?"T-shirt":style==="Hat"?"Flexfit fitted hat":style;}
     function designArtwork(product){return product.logoImage||"";}
     function logoTile(product){return designArtwork(product)?`<img src="${escapeXml(designArtwork(product))}" alt="${escapeXml(product.name)} artwork" draggable="false">`:`<div class="logo-awaiting"><strong>${escapeXml(product.name)}</strong><small>Artwork preview coming soon</small></div>`;}
     let adminSetMode=false;
-    function customerStyles(product){return availableStyles(product);}
+    function customerStyles(product){return availableStyles(product).filter(g=>garmentColors(product,g).length>0);}
     const ALL_HOODIE_COLORS=["Black","White","Gray","Navy","Red","Maroon","Olive","Charcoal"];
     const HOODIE_COLOR_HEX={Black:"#101418",White:"#ffffff",Gray:"#b6b6b6",Navy:"#1f2a44",Red:"#d71936",Maroon:"#6b1220",Olive:"#5b5a34",Charcoal:"#36393f"};
     let HOODIE_COLORS=["Black","Gray","Navy"];
@@ -753,7 +754,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       const target=PRODUCTS[index];
       if(target&&isProductLocked(target)){focusUnlockInput();return;}
       if(!target)return;
-      current=target;outfitDraft=null;const firstColor=(current.colors&&current.colors.length?current.colors:COLORS)[0];
+      current=target;outfitDraft=null;const firstColor=garmentColors(current,customerStyles(current)[0])[0]||"Black";
       let size="L";
       if(getStock(current,firstColor,size)<=0){
         const avail=Object.keys(SIZE_UPCHARGE).find(sz=>getStock(current,firstColor,sz)>0);
@@ -809,7 +810,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       selection.garment=style;
       if(style==="Hat"){selection.size=HAT_SIZES[0];selection.prints=[];}else if(!garmentSizes(style).includes(selection.size))selection.size="L";
       selection.prints=[];
-      const allowed=current.colors&&current.colors.length?current.colors:COLORS;
+      const allowed=garmentColors(current,style);
       if(!allowed.includes(selection.color))selection.color=allowed[0];
       renderProductModal();
     }
@@ -837,7 +838,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     }
     function initOutfit(){
       outfitBundleMode=false;activeOutfitStyle=customerStyles(current)[0]||"Tee";
-      outfitDraft={productId:current.id,rows:Object.fromEntries(customerStyles(current).map((g,i)=>[g,{selected:i===0,garment:g,color:(current.colors||COLORS)[0],size:g==="Hat"?HAT_SIZES[0]:"L",qty:1,prints:[]}]))};
+      outfitDraft={productId:current.id,rows:Object.fromEntries(customerStyles(current).map((g,i)=>[g,{selected:i===0,garment:g,color:garmentColors(current,g)[0],size:g==="Hat"?HAT_SIZES[0]:"L",qty:1,prints:[]}]))};
     }
     function outfitItems(){
       if(!current||!outfitDraft)return [];
@@ -864,14 +865,14 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       {label:"Crewneck + Hat",styles:["Crewneck","Hat"]}
     ];
     function selectBundle(index){
-      const option=BUNDLE_OPTIONS[index];if(!option||!current||!outfitDraft)return;
+      const option=BUNDLE_OPTIONS[index];if(!option||!current||!outfitDraft||!option.styles.every(g=>outfitDraft.rows[g]))return;
       outfitBundleMode=true;
       Object.values(outfitDraft.rows).forEach(row=>{row.selected=option.styles.includes(row.garment);row.qty=1;});
       if(!option.styles.includes(activeOutfitStyle))activeOutfitStyle=option.styles[0];
       renderProductModal();
     }
     function setOutfitMode(bundle){
-      if(bundle){selectBundle(0);return;}
+      if(bundle){const i=BUNDLE_OPTIONS.findIndex(o=>o.styles.every(g=>outfitDraft.rows[g]));if(i>=0)selectBundle(i);return;}
       outfitBundleMode=false;
       Object.values(outfitDraft.rows).forEach(row=>row.selected=row.garment===activeOutfitStyle);
       renderProductModal();
@@ -882,7 +883,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     }
     function renderBundleOptions(){
       return `<div class="choice-title">CHOOSE YOUR BUNDLE</div><div class="bundle-options">${BUNDLE_OPTIONS.map((option,i)=>{
-        const active=Object.values(outfitDraft.rows).every(r=>r.selected===option.styles.includes(r.garment));
+        if(!option.styles.every(g=>outfitDraft.rows[g]))return ""; const active=Object.values(outfitDraft.rows).every(r=>r.selected===option.styles.includes(r.garment));
         return `<button class="choice ${active?'on':''}" aria-pressed="${active}" onclick="selectBundle(${i})"><span>${option.label}</span><strong>${money(bundleOptionPrice(option))}</strong>${i===3&&BUNDLE_PERCENT>0?`<small>Save ${BUNDLE_PERCENT}% on garments</small>`:''}</button>`;
       }).join('')}</div><p class="preview-caption">Select each garment below to customize its own color and size. Base prices shown; size and extra print charges may apply.</p>`;
     }
@@ -895,7 +896,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       if(key==="selected"){row.selected=!!value;if(!row.selected&&style===activeOutfitStyle){const next=Object.values(outfitDraft.rows).find(r=>r.selected);if(next)activeOutfitStyle=next.garment;}}
       if(!outfitBundleMode&&key!=="selected")row.selected=true;
       if(key==="qty")row.qty=Math.max(1,Math.min(retailQtyCap(),Math.floor(Number(value)||1)));
-      if(key==="color"&&(current.colors||COLORS).includes(value))row.color=value;
+      if(key==="color"&&garmentColors(current,style).includes(value))row.color=value;
       if(key==="size"&&garmentSizes(style).includes(value))row.size=value;
       if(key==="print"&&addonRule(style).enabled){const i=row.prints.indexOf(value);if(i>=0)row.prints.splice(i,1);else row.prints.push(value);}
       renderProductModal();
@@ -903,7 +904,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     function renderProductModal(){
       const previousFooter=document.querySelector("#product-overlay .modal > .outfit-footer");if(previousFooter)previousFooter.remove();
       if(!outfitDraft||outfitDraft.productId!==current.id)initOutfit();
-      const colors=current.colors&&current.colors.length?current.colors:COLORS;
+      const colors=garmentColors(current,activeOutfitStyle);
       const items=outfitItems();
       const total=items.reduce((n,item)=>n+item.total,0),discount=outfitBundleMode?bundleSavings(items):0;
       const pieces=items.reduce((n,item)=>n+item.qty,0);
@@ -932,7 +933,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       const bundleId=outfitBundleMode?"bundle-"+Date.now()+"-"+Math.random().toString(36).slice(2):null;
       const requested={};
       for(const item of items){
-        if(!Number.isFinite(item.qty)||item.qty<1)return;
+        if(!Number.isFinite(item.qty)||item.qty<1||!garmentColors(current,item.garment).includes(item.color))return;
         // Apparel inventory currently uses one shared color/size pool per design.
         const key=item.color+"::"+item.size;
         requested[key]=(requested[key]||0)+item.qty;
@@ -998,7 +999,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       if(!current||isProductLocked(current))return;
       selection.prints=validPrints(selection.garment,selection.prints);
       const inBag=cart.filter(i=>i.productId===current.id&&i.color===selection.color&&i.size===selection.size).reduce((n,i)=>n+i.qty,0);
-      const stock=getStock(current,selection.color,selection.size)-inBag;
+      if(!garmentColors(current,selection.garment).includes(selection.color))return; const stock=getStock(current,selection.color,selection.size)-inBag;
       if(stock<=0){alert(`${selection.color} — Size ${selection.size} is sold out.`);return}
       if(selection.qty>stock){alert(`Only ${stock} left in ${selection.color} / Size ${selection.size}. Lowering quantity to match.`);selection.qty=stock;renderProductModal();return}
       if(bagUnits(current.id)+selection.qty>editionLeft(current)){alert(`Only ${editionLeft(current)} of ${EDITION_SIZE} left in this design.`);return}
@@ -1014,7 +1015,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         const restored=[];
         saved.forEach(item=>{
           const p=PRODUCTS.find(x=>x.id===item.productId);if(!p||isProductLocked(p)||!availableStyles(p).includes(item.garment))return;
-          if(!(p.colors||COLORS).includes(item.color)||!garmentSizes(item.garment).includes(item.size))return;
+          if(!garmentColors(p,item.garment).includes(item.color)||!garmentSizes(item.garment).includes(item.size))return;
           const already=restored.filter(i=>i.productId===p.id&&i.color===item.color&&i.size===item.size).reduce((n,i)=>n+i.qty,0);
           const qty=Math.min(retailQtyCap(),Math.floor(Number(item.qty)),getStock(p,item.color,item.size)-already,editionLeft(p)-bagUnits(p.id,restored));if(!Number.isFinite(qty)||qty<1)return;
           const prints=validPrints(item.garment,item.prints);
@@ -1308,6 +1309,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <button class="choice ${manageView==='designs'?'on':''}" onclick="switchManageView('designs')" style="padding:13px 10px">ARTWORK</button>
           <button class="choice ${manageView==='inventory'?'on':''}" onclick="switchManageView('inventory')" style="padding:13px 10px">📦 STOCK</button>
+          <button class="choice ${manageView==='lineup'?'on':''}" onclick="switchManageView('lineup')" style="grid-column:1/-1;padding:13px 10px">LUXURY GARMENT CHEAT SHEET</button>
         </div>
         <details style="margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px">
           <summary style="cursor:pointer;font-size:11px;font-weight:900;letter-spacing:1px;color:var(--muted)">MORE TOOLS</summary>
@@ -1322,7 +1324,17 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
           </div>
         </details>
       </div>`;
-      body.innerHTML=tabs+(manageView==="designs"?renderQuickTeesTab():manageView==="inventory"?renderInventoryTab():manageView==="gallery"?renderGalleryTab():manageView==="shipping"?renderShippingTab():manageView==="wholesale"?renderWholesaleTab():manageView==="hoodies"?renderHoodiesTab():manageView==="sets"?renderAdminSetTab():manageView==="addons"?renderAddonAdmin():renderDiscountsTab());
+      body.innerHTML=tabs+(manageView==="designs"?renderQuickTeesTab():manageView==="inventory"?renderInventoryTab():manageView==="gallery"?renderGalleryTab():manageView==="shipping"?renderShippingTab():manageView==="wholesale"?renderWholesaleTab():manageView==="hoodies"?renderHoodiesTab():manageView==="sets"?renderAdminSetTab():manageView==="addons"?renderAddonAdmin():manageView==="lineup"?renderLuxuryLineup():renderDiscountsTab());
+    }
+    function renderLuxuryLineup(){
+      if(!manageUnlocked)return "";
+      const specs=[
+        ["Tee","Shaka Wear · SHMHSS","Max Heavyweight Tee","7.5 oz · S–4XL (curated)","Grey = Heather Grey; Blue = Royal; Maroon = Burgundy; Alpine Green = Hunter Green.","https://www.ssactivewear.com/p/shaka_wear/shmhss"],
+        ["Crewneck","Independent Trading Co. · IND5000C","Legend Premium Cross-Grain Crewneck","13.5 oz · S–3XL (curated)","Grey = Grey Heather; Navy = Classic Navy; Charcoal = Charcoal Heather; Blue = Royal.","https://www.ssactivewear.com/ps/independent_trading_co-cotton-sweatshirts?filters=13_14oz"],
+        ["Hoodie","Independent Trading Co. · IND5000P","Legend Premium Cross-Grain Hoodie","13.5 oz · S–3XL (curated)","Grey = Grey Heather; Navy = Classic Navy; Charcoal = Charcoal Heather; Blue = Royal.","https://www.ssactivewear.com/ps/independent_trading_co-cotton-sweatshirts?filters=13_14oz"],
+        ["Hat","Flexfit · 6210FF (6210)","210 Premium Flat Bill Fitted Cap","High profile 3¾ in · S/M or L/XL","Grey = Heather Grey; Navy = Dark Navy; Charcoal = Dark Grey. Brown and Red may require full cases; check first.","https://www.ssactivewear.com/p/flexfit/6210ff"]
+      ];
+      return '<h3>LUXURY GARMENT CHEAT SHEET</h3><p class="section-note">Confirm live supplier stock and exact shade before ordering. Existing enabled colors are preserved; add colors for each design under Artwork.</p><div style="display:grid;gap:12px">'+specs.map(([g,model,desc,fit,shades,url])=>`<div style="border:1px solid var(--line);border-radius:10px;padding:15px"><div style="display:flex;justify-content:space-between;gap:10px"><strong>${garmentLabel(g)}</strong><b>${money(FIXED_STYLE_PRICES[g])}</b></div><p style="margin:8px 0 4px;font-weight:800">${model}</p><small>${desc} · ${fit}</small><p class="fabric-note">${GARMENT_FABRIC[g]}</p><div class="choices">${GARMENT_PALETTES[g].map(c=>`<span class="choice color-choice"><span class="swatch-dot" style="background:${COLOR_HEX[c]};border:1px solid #ccc"></span>${c}</span>`).join("")}</div><p class="section-note">Supplier shade notes: ${shades}</p><a class="choice" style="display:inline-block;text-decoration:none" href="${url}" target="_blank" rel="noopener noreferrer">S&amp;S PRODUCT</a></div>`).join("")+'</div>';
     }
     function renderAdminSetTab(){
       return `<h3>BUILD A SET</h3><p class="section-note">Admin only. Choose a design to combine its enabled garments. Customers see only the garments you enable for each design.</p><div class="choices">${PRODUCTS.filter(p=>p.city===currentCity).map(p=>`<button class="choice" onclick="openAdminSet('${p.id}')">${escapeXml(p.name)}</button>`).join("")}</div>`;
@@ -1376,8 +1388,8 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
          <div class="field"><label>FIXED BASE PRICES</label><p>T-shirt $60 · Crewneck $85 · Hoodie $110 · Flexfit fitted hat $45</p></div>
         <div class="field"><label>SALES — ${soldUnits(p).toLocaleString()} TOTAL UNITS SOLD</label><label for="prior-sold-${p.id}" style="letter-spacing:0;font-size:11px">Actual prior / offline units sold</label><input id="prior-sold-${p.id}" type="number" min="0" step="1" value="${priorSold[p.id]||0}"><small style="display:block;line-height:1.5;margin-top:6px">Completed online purchases are counted separately. Enter only real sales not already counted online. The public badge appears after the first sale.</small></div>
         <div class="field"><label>SHORT DESCRIPTION (OPTIONAL)</label><input id="desc-input-${p.id}" value="${escapeXml(p.description||'')}"></div>
-        <div style="font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin:14px 0 8px">AVAILABLE COLORS</div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap">${COLORS.map(c=>`<label class="choice" style="display:flex;align-items:center;gap:5px"><input type="checkbox" ${(p.colors||COLORS).includes(c)?'checked':''} onchange="quickToggleColor('${p.id}','${c}',this)">${c}</label>`).join("")}</div>
+        <div style="font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin:14px 0 8px">AVAILABLE COLORS</div><p class="section-note">Enable colors that suit this artwork. Each garment shows only its supported shades. Check supplier inventory first.</p>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">${COLORS.map(c=>`<label class="choice" style="display:flex;align-items:center;gap:5px"><input type="checkbox" ${(p.colors||COLORS).includes(c)?'checked':''} onchange="quickToggleColor('${p.id}','${c}',this)"><span class="swatch-dot" style="background:${COLOR_HEX[c]};border:1px solid #ccc"></span>${c}</label>`).join("")}</div>
         <button class="add-bag" onclick="quickSaveTee('${p.id}')" style="margin-top:18px">SAVE DESIGN</button>
         <div id="quick-save-msg" style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px"></div>`;
     }
