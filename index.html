@@ -438,49 +438,17 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
        image value with its final finished artwork as a data:image/... URL.
        These records do not use localStorage.
        ================================================================ */
-    // Fresh collection started Dec 30, 2026. A slot stays hidden until it has artwork.
+    // Four designs per city, always. Uploading in the manager panel replaces the art in a slot.
     // The first collection used ids T1001-T1020 and D1001-D1020; its saved records are kept online, unused.
     const PRODUCTS = [
       {id:"T2001",name:"The Boston Crest",tag:"Boston Exclusive",price:60,accent:"#d71936",image:"",colors:["Black"],city:"boston"},
       {id:"T2002",name:"Boston After Dark",tag:"Boston Exclusive",price:60,accent:"#0f4c9a",image:"",colors:["Black"],city:"boston"},
       {id:"T2003",name:"True North Boston",tag:"Boston Exclusive",price:60,accent:"#16804a",image:"",colors:["Black"],city:"boston"},
       {id:"T2004",name:"By Invitation Only",tag:"Boston Exclusive",price:60,accent:"#6c2a83",image:"",colors:["Black"],city:"boston"},
-      {id:"T2005",name:"BOSTON DROP 05",tag:"Boston Exclusive",price:60,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2006",name:"BOSTON DROP 06",tag:"Boston Exclusive",price:60,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2007",name:"BOSTON DROP 07",tag:"Boston Exclusive",price:60,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2008",name:"BOSTON DROP 08",tag:"Boston Exclusive",price:60,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2009",name:"BOSTON DROP 09",tag:"Boston Exclusive",price:60,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2010",name:"BOSTON DROP 10",tag:"Boston Exclusive",price:60,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2011",name:"BOSTON DROP 11",tag:"Boston Exclusive",price:60,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2012",name:"BOSTON DROP 12",tag:"Boston Exclusive",price:60,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2013",name:"BOSTON DROP 13",tag:"Boston Exclusive",price:60,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2014",name:"BOSTON DROP 14",tag:"Boston Exclusive",price:60,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2015",name:"BOSTON DROP 15",tag:"Boston Exclusive",price:60,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2016",name:"BOSTON DROP 16",tag:"Boston Exclusive",price:60,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2017",name:"BOSTON DROP 17",tag:"Boston Exclusive",price:60,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2018",name:"BOSTON DROP 18",tag:"Boston Exclusive",price:60,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2019",name:"BOSTON DROP 19",tag:"Boston Exclusive",price:60,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
-      {id:"T2020",name:"BOSTON DROP 20",tag:"Boston Exclusive",price:60,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"boston"},
       {id:"D2001",name:"The Detroit Crest",tag:"Detroit Exclusive",price:60,accent:"#d71936",image:"",colors:["Black"],city:"detroit"},
       {id:"D2002",name:"Three One Three",tag:"Detroit Exclusive",price:60,accent:"#0f4c9a",image:"",colors:["Black"],city:"detroit"},
       {id:"D2003",name:"What Up Doe",tag:"Detroit Exclusive",price:60,accent:"#16804a",image:"",colors:["Black"],city:"detroit"},
-      {id:"D2004",name:"True North Detroit",tag:"Detroit Exclusive",price:60,accent:"#6c2a83",image:"",colors:["Black"],city:"detroit"},
-      {id:"D2005",name:"DETROIT DROP 05",tag:"Detroit Exclusive",price:60,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2006",name:"DETROIT DROP 06",tag:"Detroit Exclusive",price:60,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2007",name:"DETROIT DROP 07",tag:"Detroit Exclusive",price:60,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2008",name:"DETROIT DROP 08",tag:"Detroit Exclusive",price:60,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2009",name:"DETROIT DROP 09",tag:"Detroit Exclusive",price:60,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2010",name:"DETROIT DROP 10",tag:"Detroit Exclusive",price:60,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2011",name:"DETROIT DROP 11",tag:"Detroit Exclusive",price:60,accent:"#d71936",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2012",name:"DETROIT DROP 12",tag:"Detroit Exclusive",price:60,accent:"#0f4c9a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2013",name:"DETROIT DROP 13",tag:"Detroit Exclusive",price:60,accent:"#16804a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2014",name:"DETROIT DROP 14",tag:"Detroit Exclusive",price:60,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2015",name:"DETROIT DROP 15",tag:"Detroit Exclusive",price:60,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2016",name:"DETROIT DROP 16",tag:"Detroit Exclusive",price:60,accent:"#10131a",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2017",name:"DETROIT DROP 17",tag:"Detroit Exclusive",price:60,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2018",name:"DETROIT DROP 18",tag:"Detroit Exclusive",price:60,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2019",name:"DETROIT DROP 19",tag:"Detroit Exclusive",price:60,accent:"#8a6820",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D2020",name:"DETROIT DROP 20",tag:"Detroit Exclusive",price:60,accent:"#071d49",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"}
+      {id:"D2004",name:"True North Detroit",tag:"Detroit Exclusive",price:60,accent:"#6c2a83",image:"",colors:["Black"],city:"detroit"}
     ];
     // Artwork shipped with the site, by product id. A logo saved in the manager panel replaces it.
     const SITE_ARTWORK={
@@ -1373,11 +1341,11 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       </div>
       ${renderProductOrderControls(city)}
       <details style="border:1px solid var(--line);padding:12px;margin-bottom:16px"><summary style="cursor:pointer;font-weight:800">DESIGN SALES — ${CITY_META[city].label.toUpperCase()}</summary><p class="section-note">Units sold across all garments for each design. Completed PayPal purchases update automatically. Add actual prior or offline sales in each design editor; do not include orders already counted online.</p>${[...list].sort((a,b)=>soldUnits(b)-soldUnits(a)).map(p=>`<button class="choice" style="display:flex;width:100%;justify-content:space-between;gap:12px;margin-top:7px;text-align:left" onclick="openQuickTee('${p.id}')"><span>${escapeXml(p.name)}</span><b>${soldUnits(p).toLocaleString()} sold</b></button>`).join("")}</details>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px">
-        ${list.map((p,i)=>`<button class="choice" onclick="openQuickTee('${p.id}')" style="padding:11px 4px">#${i+1}</button>`).join("")}
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:18px">
+        ${list.map((p,i)=>`<button class="choice" onclick="openQuickTee('${p.id}')" style="padding:11px 6px">#${i+1} · ${escapeXml(p.name)}</button>`).join("")}
       </div>
       <div id="quick-tee-editor" style="border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafafa">
-        <div style="text-align:center;color:var(--muted);padding:22px 8px"><b>Pick #1–20 above.</b><br><span style="font-size:12px">Then upload or replace that logo/design.</span></div>
+        <div style="text-align:center;color:var(--muted);padding:22px 8px"><b>Pick a design above.</b><br><span style="font-size:12px">Then upload or replace that logo/design.</span></div>
       </div>`;
     }
     function openQuickTee(id){
@@ -2166,7 +2134,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
     document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id!=="manage-overlay")closeOverlay(o.id)}));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
-    const CACHE_KEY="sg_drops_artwork_v8";
+    const CACHE_KEY="sg_drops_artwork_v9";
     const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
