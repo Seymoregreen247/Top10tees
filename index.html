@@ -422,6 +422,10 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       {id:"D1009",name:"DETROIT DROP 09",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
       {id:"D1010",name:"DETROIT DROP 10",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"}
     ];
+    // Artwork shipped with the site, by product id. A logo saved in the manager panel replaces it.
+    const SITE_ARTWORK={
+      T1002:"/artwork/617-t-map.webp" // 617 With The T-MAP
+    };
     const CITY_META={
       boston:{label:"Boston",badge:"BOSTON EDITION",sub:"Boston artwork. Your choice of T-shirt, hoodie or fitted hat.",story:"Boston style. Neighborhood pride. Classic kicks."},
       detroit:{label:"Detroit",badge:"DETROIT EDITION",sub:"Detroit artwork. Your choice of T-shirt, hoodie or fitted hat.",story:"Motor City heritage. Basketball culture. Streetwear pride."}
@@ -1789,8 +1793,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     function applyPhotos(){
       if(!PHOTO_MAP||typeof PHOTO_MAP!=="object")return;
       PRODUCTS.forEach(p=>{
-        // Online photo records are authoritative; absent/deleted slots stay empty.
-        p.logoImage=PHOTO_MAP[p.id+"::artwork"]||"";
+        // Online photo records win; a slot without one uses SITE_ARTWORK or stays empty.
+        p.logoImage=PHOTO_MAP[p.id+"::artwork"]||SITE_ARTWORK[p.id]||"";
         p.legacyLogoImage=PHOTO_MAP[p.id+"::logo"]||"";
         p.garmentImages={...((settingsBaseline.garmentImages||{})[p.id]||{})};
         PRODUCT_STYLES.forEach(style=>{const key=p.id+"::garment::"+style;if(Object.hasOwn(PHOTO_MAP,key)){if(PHOTO_MAP[key])p.garmentImages[style]=PHOTO_MAP[key];else delete p.garmentImages[style];}});
