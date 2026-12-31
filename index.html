@@ -428,7 +428,9 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       T1002:"/artwork/617-t-map.webp", // 617 With The T-MAP
       T1003:"/artwork/nubian-still-dudley-square.webp",
       T1006:"/artwork/boston-born.webp",
-      D1001:"/artwork/what-up-doe-hand.webp"
+      D1001:"/artwork/what-up-doe-hand.webp",
+      D1005:"/artwork/too-many-sneakers.webp",
+      D1006:"/artwork/sneakerhead.webp"
     };
     // Slots given a new design. The saved name changes only while it is still the old one, and the
     // old design's shirt photos stay hidden until new artwork is saved in the manager panel.
@@ -436,7 +438,9 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       T1001:{from:"Yogi and boo boo",to:"3 For The Stripes"},
       T1003:{from:"Threes Company",to:"My Notion Is Nubian But It's Still Dudley"},
       T1006:{from:"Stripes only Bus",to:"Boston Born"},
-      D1001:{from:"What Up Doe",to:"What Up Doe"}
+      D1001:{from:"What Up Doe",to:"What Up Doe"},
+      D1005:{from:"DETROIT DROP 05",to:"Too Many Sneakers"},
+      D1006:{from:"DETROIT DROP 06",to:"I'm A Sneakerhead"}
     };
     function applySiteReplacements(){
       PRODUCTS.forEach(p=>{const swap=SITE_REPLACED[p.id];if(swap&&String(p.name).trim().toLowerCase()===swap.from.toLowerCase()){p.name=swap.to;p.description="";}});
