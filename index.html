@@ -290,7 +290,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
 .product-bottom .choose{white-space:normal!important}
 .design-focus{width:min(100%,310px);margin:0 auto 16px;display:grid;place-items:center;padding:22px;box-sizing:border-box}
 .design-focus img{object-fit:contain;width:100%;height:100%}
-.logo-style-choices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+.logo-style-choices{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;overflow:visible}
 .logo-style-choices>.choice{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;text-align:center;white-space:normal}
 .logo-style-choices strong{font-size:15px}
 .uploaded-garment{max-width:300px;margin:auto}
@@ -298,6 +298,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
 .garment-body{position:absolute;inset:8px 18px;background:var(--garment-color);filter:drop-shadow(0 4px 5px #0004);clip-path:polygon(28% 7%,39% 1%,43% 6%,50% 8%,57% 6%,61% 1%,72% 7%,98% 30%,83% 47%,73% 35%,73% 97%,27% 97%,27% 35%,17% 47%,2% 30%)}
 .garment-stage.hoodie .garment-body{clip-path:polygon(30% 18%,36% 13%,37% 4%,44% 0,56% 0,63% 4%,64% 13%,70% 18%,84% 23%,97% 83%,81% 88%,72% 47%,72% 97%,28% 97%,28% 47%,19% 88%,3% 83%,16% 23%)}
 .garment-stage.hoodie:before{content:"";position:absolute;z-index:1;top:21px;left:44%;width:12%;height:28px;border:1px solid #8887;border-radius:45%}
+.garment-stage.crewneck .garment-body{clip-path:polygon(30% 10%,40% 4%,44% 8%,50% 10%,56% 8%,60% 4%,70% 10%,84% 18%,97% 83%,81% 88%,72% 45%,72% 97%,28% 97%,28% 45%,19% 88%,3% 83%,16% 18%)}
 .garment-stage.hat .garment-body{inset:54px 34px 50px;clip-path:none;border-radius:52% 52% 17% 17%;background:var(--garment-color);box-shadow:inset -13px -9px 20px #0003;border:1px solid #8885}
 .garment-stage.hat .garment-body:after{content:"";position:absolute;bottom:-18px;left:2%;width:96%;height:37px;background:var(--garment-color);border:1px solid #8888;border-radius:50%;box-shadow:0 3px 8px #0002}
 .garment-stage .applied-logo{z-index:2;position:absolute;top:32%;left:34%;width:32%;height:33%;object-fit:contain}
@@ -334,7 +335,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
   <main id="collection">
     <div class="section-head">
       <div><div class="section-kicker">THE EXCLUSIVE COLLECTION</div><h2>Pick your design</h2></div>
-      <div class="section-note">Choose your artwork, then make it yours. T-shirt $30 · Hoodie $50 · Flexfit fitted hat $25. Shop one or build a bundle. <a href="policies.html#sizing" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">See size chart →</a><br><span style="font-size:10px;font-weight:800;letter-spacing:.8px">PREVIEW ART IS WATERMARKED.</span></div>
+      <div class="section-note">Choose your artwork, then make it yours. T-shirt $30 · Crewneck $40 · Hoodie $50 · Flexfit fitted hat $25. Shop one or build a bundle. <a href="policies.html#sizing" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">See size chart →</a><br><span style="font-size:10px;font-weight:800;letter-spacing:.8px">PREVIEW ART IS WATERMARKED.</span></div>
     </div>
     <div class="product-grid" id="product-grid"></div>
   </main>
@@ -426,7 +427,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       {id:"T1012",name:"Too Many Sneakers",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","Navy"],city:"boston"},
       {id:"T1013",name:"I'm A Sneakerhead",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","Navy"],city:"boston"},
       {id:"T1014",name:"Twenty-Three GOAT",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","Navy"],city:"boston"},
-      {id:"T1015",name:"BOSTON DROP 15",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1015",name:"Bury Bear",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","Navy"],city:"boston"},
       {id:"T1016",name:"BOSTON DROP 16",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","Navy"],city:"boston"},
       {id:"T1017",name:"BOSTON DROP 17",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","Navy"],city:"boston"},
       {id:"T1018",name:"BOSTON DROP 18",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","Navy"],city:"boston"},
@@ -451,6 +452,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       T1006:"/artwork/boston-born.webp",
       T1011:"/artwork/boston-b-block.webp",
       T1012:"/artwork/too-many-sneakers.webp",
+      T1015:"/artwork/bury-bear.webp",
       T1013:"/artwork/sneakerhead.webp",
       T1014:"/artwork/twenty-three-goat.webp",
       D1001:"/artwork/what-up-doe-hand.webp",
@@ -471,8 +473,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       PRODUCTS.forEach(p=>{const swap=SITE_REPLACED[p.id];if(swap&&String(p.name).trim().toLowerCase()===swap.from.toLowerCase()){p.name=swap.to;p.description="";}});
     }
     const CITY_META={
-      boston:{label:"Boston",badge:"BOSTON EDITION",sub:"Boston artwork. Your choice of T-shirt, hoodie or fitted hat.",story:"Boston style. Neighborhood pride. Classic kicks."},
-      detroit:{label:"Detroit",badge:"DETROIT EDITION",sub:"Detroit artwork. Your choice of T-shirt, hoodie or fitted hat.",story:"Motor City heritage. Basketball culture. Streetwear pride."}
+      boston:{label:"Boston",badge:"BOSTON EDITION",sub:"Boston artwork. Your choice of T-shirt, crewneck, hoodie or fitted hat.",story:"Boston style. Neighborhood pride. Classic kicks."},
+      detroit:{label:"Detroit",badge:"DETROIT EDITION",sub:"Detroit artwork. Your choice of T-shirt, crewneck, hoodie or fitted hat.",story:"Motor City heritage. Basketball culture. Streetwear pride."}
     };
 
     /* ================================================================
@@ -526,7 +528,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const values=Object.keys(SIZE_UPCHARGE).map(size=>getStock(product,color,size));
       return values.includes(Infinity)?Infinity:values.reduce((sum,v)=>sum+v,0);
     }
-    const GARMENTS={Tee:0,Hoodie:0,Hat:0};
+    const GARMENTS={Tee:0,Crewneck:0,Hoodie:0,Hat:0};
     const COLORS=["Black","White","Red","Gray","Blue"];
     const COLOR_HEX={Black:"#101418",White:"#ffffff",Red:"#d71936",Gray:"#b6b6b6",Blue:"#2563eb"};
     const PRINTS={"Left Sleeve":5,"Right Sleeve":5,"Back Print":10};
@@ -554,8 +556,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     /* ---- Garment pricing: design first, garment second ---- */
     const HOODIE_PRICE=50;
     const HAT_PRICE=25;
-    const PRODUCT_STYLES=["Tee","Hoodie","Hat"];
-    const FIXED_STYLE_PRICES={Tee:30,Hoodie:50,Hat:25};
+    const PRODUCT_STYLES=["Tee","Crewneck","Hoodie","Hat"];
+    const FIXED_STYLE_PRICES={Tee:30,Crewneck:40,Hoodie:50,Hat:25};
     const HAT_SIZES=["S/M","L/XL"];
     function garmentSizes(style){return style==="Hat"?HAT_SIZES:Object.keys(SIZE_UPCHARGE);}
     function sizeCharge(style,size){return style==="Hat"?0:(SIZE_UPCHARGE[size]||0);}
@@ -829,7 +831,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       const legacy=style==="Tee"&&(enabledProductImage(product,color)||product.legacyLogoImage);
       if(specific||legacy)return `<div class="uploaded-garment modal-art" onclick="zoomActiveOutfit()"><img src="${escapeXml(specific||legacy)}" alt="${escapeXml(garmentLabel(style))} representative photo">${watermark()}<div class="zoom-hint">TAP TO ZOOM</div></div><p class="preview-caption">Representative photo · selected color may differ.</p>`;
       if(!product.logoImage)return `<div class="preview-empty">A preview for this garment will be available after the standalone artwork is uploaded.</div>`;
-      const kind=style==="Hat"?"hat":style==="Hoodie"?"hoodie":"tee";
+      const kind=style==="Hat"?"hat":style==="Hoodie"?"hoodie":style==="Crewneck"?"crewneck":"tee";
       const hex=COLOR_HEX[color]||HOODIE_COLOR_HEX[color]||"#101418";
       return `<div class="garment-stage ${kind}" style="--garment-color:${hex}"><div class="garment-body"></div><img class="applied-logo" src="${escapeXml(product.logoImage)}" alt="${escapeXml(product.name)} on ${escapeXml(garmentLabel(style))}">${watermark()}</div><p class="preview-caption">Illustrative preview · ${escapeXml(color)} ${escapeXml(garmentLabel(style))} · actual placement and fit may vary.</p>`;
     }
@@ -857,7 +859,9 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       {label:"T-shirt + Hat",styles:["Tee","Hat"]},
       {label:"Hoodie + Hat",styles:["Hoodie","Hat"]},
       {label:"T-shirt + Hoodie",styles:["Tee","Hoodie"]},
-      {label:"All three",styles:["Tee","Hoodie","Hat"]}
+      {label:"T-shirt + Hoodie + Hat",styles:["Tee","Hoodie","Hat"]},
+      {label:"T-shirt + Crewneck",styles:["Tee","Crewneck"]},
+      {label:"Crewneck + Hat",styles:["Crewneck","Hat"]}
     ];
     function selectBundle(index){
       const option=BUNDLE_OPTIONS[index];if(!option||!current||!outfitDraft)return;
@@ -1348,7 +1352,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
            <div style="font-size:10px;color:var(--muted);margin-top:8px">A transparent PNG gives the cleanest preview. Garment photos are optional and do not alter the logo gallery.</div>
         </div>
         <div class="field"><label>DESIGN NAME</label><input id="name-input-${p.id}" value="${escapeXml(p.name)}"></div>
-         <div class="field"><label>FIXED BASE PRICES</label><p>T-shirt $30 · Hoodie $50 · Flexfit fitted hat $25</p></div>
+         <div class="field"><label>FIXED BASE PRICES</label><p>T-shirt $30 · Crewneck $40 · Hoodie $50 · Flexfit fitted hat $25</p></div>
         <div class="field"><label>SALES — ${soldUnits(p).toLocaleString()} TOTAL UNITS SOLD</label><label for="prior-sold-${p.id}" style="letter-spacing:0;font-size:11px">Actual prior / offline units sold</label><input id="prior-sold-${p.id}" type="number" min="0" step="1" value="${priorSold[p.id]||0}"><small style="display:block;line-height:1.5;margin-top:6px">Completed online purchases are counted separately. Enter only real sales not already counted online. The public badge appears after the first sale.</small></div>
         <div class="field"><label>SHORT DESCRIPTION (OPTIONAL)</label><input id="desc-input-${p.id}" value="${escapeXml(p.description||'')}"></div>
         <div style="font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin:14px 0 8px">AVAILABLE COLORS</div>
