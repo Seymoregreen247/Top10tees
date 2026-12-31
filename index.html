@@ -420,7 +420,28 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       {id:"D1007",name:"DETROIT DROP 07",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
       {id:"D1008",name:"DETROIT DROP 08",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
       {id:"D1009",name:"DETROIT DROP 09",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
-      {id:"D1010",name:"DETROIT DROP 10",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"}
+      {id:"D1010",name:"DETROIT DROP 10",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","White","Blue","Gray"],city:"detroit"},
+      // Numbers 11 to 20: a slot stays hidden in the store until it has artwork.
+      {id:"T1011",name:"Boston B Block Letter",tag:"Boston Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1012",name:"Too Many Sneakers",tag:"Boston Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1013",name:"I'm A Sneakerhead",tag:"Boston Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1014",name:"Twenty-Three GOAT",tag:"Boston Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1015",name:"BOSTON DROP 15",tag:"Boston Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1016",name:"BOSTON DROP 16",tag:"Boston Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1017",name:"BOSTON DROP 17",tag:"Boston Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1018",name:"BOSTON DROP 18",tag:"Boston Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1019",name:"BOSTON DROP 19",tag:"Boston Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"T1020",name:"BOSTON DROP 20",tag:"Boston Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","Navy"],city:"boston"},
+      {id:"D1011",name:"DETROIT DROP 11",tag:"Detroit Exclusive",price:30,accent:"#d71936",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1012",name:"DETROIT DROP 12",tag:"Detroit Exclusive",price:30,accent:"#0f4c9a",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1013",name:"DETROIT DROP 13",tag:"Detroit Exclusive",price:30,accent:"#16804a",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1014",name:"DETROIT DROP 14",tag:"Detroit Exclusive",price:30,accent:"#6c2a83",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1015",name:"DETROIT DROP 15",tag:"Detroit Exclusive",price:30,accent:"#ef8b1e",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1016",name:"DETROIT DROP 16",tag:"Detroit Exclusive",price:30,accent:"#10131a",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1017",name:"DETROIT DROP 17",tag:"Detroit Exclusive",price:30,accent:"#a6132b",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1018",name:"DETROIT DROP 18",tag:"Detroit Exclusive",price:30,accent:"#0d7180",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1019",name:"DETROIT DROP 19",tag:"Detroit Exclusive",price:30,accent:"#8a6820",image:"",colors:["Black","Navy"],city:"detroit"},
+      {id:"D1020",name:"DETROIT DROP 20",tag:"Detroit Exclusive",price:30,accent:"#071d49",image:"",colors:["Black","Navy"],city:"detroit"}
     ];
     // Artwork shipped with the site, by product id. A logo saved in the manager panel replaces it.
     const SITE_ARTWORK={
@@ -428,6 +449,10 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       T1002:"/artwork/617-t-map.webp", // 617 With The T-MAP
       T1003:"/artwork/nubian-still-dudley-square.webp",
       T1006:"/artwork/boston-born.webp",
+      T1011:"/artwork/boston-b-block.webp",
+      T1012:"/artwork/too-many-sneakers.webp",
+      T1013:"/artwork/sneakerhead.webp",
+      T1014:"/artwork/twenty-three-goat.webp",
       D1001:"/artwork/what-up-doe-hand.webp",
       D1005:"/artwork/too-many-sneakers.webp",
       D1006:"/artwork/sneakerhead.webp"
@@ -439,8 +464,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
       T1003:{from:"Threes Company",to:"My Notion Is Nubian But It's Still Dudley"},
       T1006:{from:"Stripes only Bus",to:"Boston Born"},
       D1001:{from:"What Up Doe",to:"What Up Doe"},
-      D1005:{from:"DETROIT DROP 05",to:"Too Many Sneakers"},
-      D1006:{from:"DETROIT DROP 06",to:"I'm A Sneakerhead"}
+      D1005:{from:"TOP TEN DETROIT 05",to:"Too Many Sneakers"},
+      D1006:{from:"TOP TEN DETROIT 06",to:"I'm A Sneakerhead"}
     };
     function applySiteReplacements(){
       PRODUCTS.forEach(p=>{const swap=SITE_REPLACED[p.id];if(swap&&String(p.name).trim().toLowerCase()===swap.from.toLowerCase()){p.name=swap.to;p.description="";}});
