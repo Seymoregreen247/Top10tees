@@ -424,8 +424,19 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     ];
     // Artwork shipped with the site, by product id. A logo saved in the manager panel replaces it.
     const SITE_ARTWORK={
-      T1002:"/artwork/617-t-map.webp" // 617 With The T-MAP
+      T1001:"/artwork/still-dudley.webp",
+      T1002:"/artwork/617-t-map.webp", // 617 With The T-MAP
+      T1003:"/artwork/nubian-still-dudley.webp"
     };
+    // Slots given a new design. The saved name changes only while it is still the old one, and the
+    // old design's shirt photos stay hidden until new artwork is saved in the manager panel.
+    const SITE_REPLACED={
+      T1001:{from:"Yogi and boo boo",to:"Still Dudley"},
+      T1003:{from:"Threes Company",to:"My Notion Is Nubian But It's Still Dudley"}
+    };
+    function applySiteReplacements(){
+      PRODUCTS.forEach(p=>{const swap=SITE_REPLACED[p.id];if(swap&&String(p.name).trim().toLowerCase()===swap.from.toLowerCase()){p.name=swap.to;p.description="";}});
+    }
     const CITY_META={
       boston:{label:"Boston",badge:"BOSTON EDITION",sub:"Boston artwork. Your choice of T-shirt, hoodie or fitted hat.",story:"Boston style. Neighborhood pride. Classic kicks."},
       detroit:{label:"Detroit",badge:"DETROIT EDITION",sub:"Detroit artwork. Your choice of T-shirt, hoodie or fitted hat.",story:"Motor City heritage. Basketball culture. Streetwear pride."}
@@ -1802,6 +1813,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         (p.colors&&p.colors.length?p.colors:COLORS).forEach(c=>{const src=PHOTO_MAP[p.id+"::"+c];if(src)p.images[c]=src;});
         const first=(p.colors&&p.colors.length?p.colors:COLORS).find(c=>p.images[c]);
         p.image=first?p.images[first]:(PHOTO_MAP[p.id]||"");
+        if(SITE_REPLACED[p.id]&&!PHOTO_MAP[p.id+"::artwork"]){p.legacyLogoImage="";p.garmentImages={};p.images={};p.image="";}
       });
       gallery.forEach(g=>{g.dataUrl=PHOTO_MAP[g.id]||"";});
     }
@@ -2048,6 +2060,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
         PRODUCTS.forEach(p=>{p.price=FIXED_STYLE_PRICES.Tee;});
         if(settings.names){PRODUCTS.forEach(p=>{if(settings.names[p.id])p.name=settings.names[p.id]})}
         if(settings.descriptions){PRODUCTS.forEach(p=>{if(typeof settings.descriptions[p.id]==="string")p.description=settings.descriptions[p.id]})}
+        applySiteReplacements();
         if(settings.colors){PRODUCTS.forEach(p=>{if(Array.isArray(settings.colors[p.id])&&settings.colors[p.id].length)p.colors=settings.colors[p.id]})}
         if(settings.inventory){PRODUCTS.forEach(p=>{if(settings.inventory[p.id]&&typeof settings.inventory[p.id]==="object")p.inventory=settings.inventory[p.id]})}
         if(settings.locked){PRODUCTS.forEach(p=>{if(typeof settings.locked[p.id]==="boolean")p.locked=settings.locked[p.id]})}
@@ -2066,7 +2079,7 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
     document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id!=="manage-overlay")closeOverlay(o.id)}));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>{if(o.id!=="manage-overlay")closeOverlay(o.id)})});
     document.addEventListener("contextmenu",e=>{if(e.target.closest(".art-wrap,.modal-art"))e.preventDefault()});
-    const CACHE_KEY="sg_drops_artwork_v2";
+    const CACHE_KEY="sg_drops_artwork_v3";
     const CACHE_MAX_AGE_MS=6*60*60*1000;
     function writeCache(){
       try{
