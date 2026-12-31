@@ -319,6 +319,8 @@ footer{background:#070707!important;border-top:1px solid #735622!important;color
 .art-watermark span{color:rgba(243,210,123,.13)!important;text-shadow:none!important}
 .garment-stage .art-watermark span{color:rgba(70,61,42,.2)!important}
 .logo-awaiting{color:#f3d27b}.logo-awaiting small{color:#b8ad97}
+.sold-badge{background:#0c0b09!important;color:#f2cf70!important;border:1px solid #bc913f}
+.edition-note{margin:-6px 0 12px;font-size:13px;font-weight:700;color:#6b4a10}
 /* Front door */
 #front-door{display:none}
 html.door-closed{overflow:hidden}
@@ -737,7 +739,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         const i=PRODUCTS.indexOf(p);
         const locked=isProductLocked(p);
         const cardOnClick=locked?`focusUnlockInput()`:`chooseProduct(${i})`;
-        return `<article class="product-card ${locked?'is-locked':''}" role="button" tabindex="0" aria-label="${locked?'Locked design':'Choose '+escapeXml(p.name)}" onclick="${cardOnClick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cardOnClick}}"><div class="rank">NO. ${String(displayI+1).padStart(2,"0")}</div>${locked?'':`<button class="share-btn" onclick="shareProduct(${i},event)" aria-label="Share ${escapeXml(p.name)}" title="Share">${shareIcon()}</button>`}<div class="art-wrap" oncontextmenu="return false">${locked?'<div class="logo-awaiting" aria-hidden="true"></div>':logoTile(p)}${locked?'':watermark()}${locked?'<div class=\"lock-overlay\"><div class=\"lock-icon\">&#128274;</div><div class=\"lock-label\">LOCKED DESIGN</div><div class=\"lock-sub\">Enter your code to unlock</div></div>':''}</div><div class="product-info"><div class="product-name">${locked?'???':escapeXml(p.name)}</div>${locked?'':soldBadge(p)}<div class="product-tag">${locked?'Exclusive Access Only':(p.logoImage?'WATERMARKED ARTWORK':'ARTWORK COMING SOON')}</div><div class="product-bottom"><div class="price">${locked?'&nbsp;':`$25–$50`}</div><button class="choose" onclick="event.stopPropagation();${cardOnClick}">${locked?'Unlock':'Choose garment'}</button></div></div></article>`;
+        return `<article class="product-card ${locked?'is-locked':''}" role="button" tabindex="0" aria-label="${locked?'Locked design':'Choose '+escapeXml(p.name)}" onclick="${cardOnClick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cardOnClick}}"><div class="rank">NO. ${String(displayI+1).padStart(2,"0")}</div>${locked?'':`<button class="share-btn" onclick="shareProduct(${i},event)" aria-label="Share ${escapeXml(p.name)}" title="Share">${shareIcon()}</button>`}<div class="art-wrap" oncontextmenu="return false">${locked?'<div class="logo-awaiting" aria-hidden="true"></div>':logoTile(p)}${locked?'':watermark()}${locked?'<div class=\"lock-overlay\"><div class=\"lock-icon\">&#128274;</div><div class=\"lock-label\">LOCKED DESIGN</div><div class=\"lock-sub\">Enter your code to unlock</div></div>':''}</div><div class="product-info"><div class="product-name">${locked?'???':escapeXml(p.name)}</div>${locked?'':soldBadge(p)}<div class="product-tag">${locked?'Exclusive Access Only':(p.logoImage?'LIMITED TO '+EDITION_SIZE:'ARTWORK COMING SOON')}</div><div class="product-bottom"><div class="price">${locked?'&nbsp;':`$25–$50`}</div><button class="choose" onclick="event.stopPropagation();${cardOnClick}">${locked?'Unlock':editionLeft(p)?'Choose garment':'Sold out'}</button></div></div></article>`;
       }).join("")||'<div class="collection-countdown"><div class="countdown-kicker">SG EXCLUSIVE DROPS</div><h3>The next drop is coming.</h3></div>';
       renderCityToggle();renderCityChrome();renderUnlockBar();
     }
@@ -934,14 +936,14 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       const pieces=items.reduce((n,item)=>n+item.qty,0);
       const mainImage=productArt(current,PRODUCTS.indexOf(current));
       const style=activeOutfitStyle,row=outfitDraft.rows[style];
-      document.getElementById("product-modal-body").innerHTML=`<h3 style="margin:0 0 12px;color:var(--navy)">${escapeXml(current.name)}</h3>${soldBadge(current)}
+      document.getElementById("product-modal-body").innerHTML=`<h3 style="margin:0 0 12px;color:var(--navy)">${escapeXml(current.name)}</h3><p class="edition-note">Limited to ${EDITION_SIZE}. Only ${EDITION_SIZE} pieces will ever be made.</p>${soldBadge(current)}
        <div class="design-focus modal-art" ${current.logoImage?'onclick="zoomOutfitMain()"':""}>${logoTile(current)}${watermark()}${current.logoImage?'<div class="zoom-hint">TAP TO ZOOM</div>':""}</div>
       <div class="outfit-mode-switch"><button class="choice ${!outfitBundleMode?'on':''}" onclick="setOutfitMode(false)">ONE GARMENT</button><button class="choice ${outfitBundleMode?'on':''}" onclick="setOutfitMode(true)">BUILD A BUNDLE</button></div>${outfitBundleMode?renderBundleOptions():''}
        <div class="choice-title">${outfitBundleMode?"CUSTOMIZE EACH GARMENT":"CHOOSE YOUR GARMENT"}</div><div class="focused-style-choices logo-style-choices">${customerStyles(current).filter(g=>!outfitBundleMode||outfitDraft.rows[g].selected).map(g=>`<button class="choice ${g===style?'on':''}" onclick="selectOutfitStyle('${g}')"><span>${garmentLabel(g)}</span><strong>${money(stylePrice(current,g))}</strong>${outfitBundleMode?`<small>${outfitDraft.rows[g].color} · ${outfitDraft.rows[g].size}</small>`:''}</button>`).join('')}</div>
        <div class="choice-title">YOUR GARMENT PREVIEW</div>${garmentStage(current,style,row.color)}
       ${outfitBundleMode?`<p class="section-note" style="margin:10px 0">Choose at least two pieces in your bundle. Customize each garment separately. 3+ pieces of this design save ${BUNDLE_PERCENT}%.</p><div class="choices">${Object.values(outfitDraft.rows).filter(r=>r.selected).map(r=>`<span class="choice" style="display:flex;gap:6px;align-items:center"><button style="border:0;background:none;color:inherit;font-size:11px" onclick="selectOutfitStyle('${r.garment}')">${r.garment==='Tee'?'T-shirt':r.garment} · ${r.size} · ${r.qty}</button><button aria-label="Remove ${r.garment} from set" style="border:0;background:none;color:var(--red)" onclick="editOutfit('${r.garment}','selected',false)">×</button></span>`).join('')}</div>`:''}
       <button class="outfit-size-cue" onclick="scrollToOutfitOptions()">Choose size &amp; color below ↓</button><div id="outfit-options" class="choice-title">${style==='Tee'?'T-SHIRT':style.toUpperCase()} OPTIONS</div><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="font-size:12px">Color<select style="display:block;padding:9px" onchange="editOutfit('${style}','color',this.value)">${colors.map(c=>`<option ${c===row.color?'selected':''}>${c}</option>`).join('')}</select></label>${`<label style="font-size:12px">Size<select style="display:block;padding:9px" onchange="editOutfit('${style}','size',this.value)">${garmentSizes(style).map(size=>`<option value="${size}" ${size===row.size?'selected':''}>${size}${sizeCharge(style,size)?' +'+money(sizeCharge(style,size)):''}</option>`).join('')}</select></label>`}<label style="font-size:12px">Quantity<input type="number" style="display:block;width:65px;padding:9px" min="1" max="${retailQtyCap()}" value="${row.qty}" onchange="editOutfit('${style}','qty',this.value)"></label></div>${addonRule(style).enabled?`<div style="margin-top:10px">${Object.keys(PRINTS).map(p=>`<label style="display:block;font-size:12px"><input type="checkbox" ${row.prints.includes(p)?'checked':''} onchange="editOutfit('${style}','print','${p}')">${p} +${money(addonRule(style).prices[p])}</label>`).join('')}</div>`:''}
-      <div class="outfit-footer" id="outfit-footer"><details class="outfit-total-details"><summary><span>${outfitBundleMode?'Bundle total':'Garment price'} <strong>${money(total-discount)}</strong><small>${pieces} selected${cart.length?' · '+cart.reduce((n,i)=>n+i.qty,0)+' in bag':''}</small></span><span class="outfit-details-label">Details ▾</span></summary><div class="outfit-breakdown"><div class="summary-row"><span>Selected garments</span><b>${money(items.reduce((n,item)=>n+item.total,0))}</b></div>${discount>0?`<div class="summary-row"><span>Bundle savings (${BUNDLE_PERCENT}%)</span><b>-${money(discount)}</b></div>`:''}<small>Shipping is shown at checkout. Bundle savings exclude size and extra-print charges.</small>${cart.length?'<button class="choice" style="margin-top:8px" onclick="openCart()">VIEW BAG</button>':''}</div></details><div class="outfit-footer-actions"><button class="add-bag" onclick="addOutfit(false)" ${!items.length||(outfitBundleMode&&pieces<2)?'disabled':''}>${outfitBundleMode?'ADD BUNDLE TO BAG':'ADD TO BAG'}</button><button class="checkout" onclick="addOutfit(true)" ${(!items.length&&!cart.length)||(outfitBundleMode&&items.length&&pieces<2)?'disabled':''}>CHECKOUT</button></div><div id="outfit-status" role="status"></div></div>`;
+      <div class="outfit-footer" id="outfit-footer"><details class="outfit-total-details"><summary><span>${outfitBundleMode?'Bundle total':'Garment price'} <strong>${money(total-discount)}</strong><small>${pieces} selected${cart.length?' · '+cart.reduce((n,i)=>n+i.qty,0)+' in bag':''}</small></span><span class="outfit-details-label">Details ▾</span></summary><div class="outfit-breakdown"><div class="summary-row"><span>Selected garments</span><b>${money(items.reduce((n,item)=>n+item.total,0))}</b></div>${discount>0?`<div class="summary-row"><span>Bundle savings (${BUNDLE_PERCENT}%)</span><b>-${money(discount)}</b></div>`:''}<small>Shipping is shown at checkout. Bundle savings exclude size and extra-print charges.</small>${cart.length?'<button class="choice" style="margin-top:8px" onclick="openCart()">VIEW BAG</button>':''}</div></details><div class="outfit-footer-actions"><button class="add-bag" onclick="addOutfit(false)" ${!items.length||!editionLeft(current)||(outfitBundleMode&&pieces<2)?'disabled':''}>${!editionLeft(current)?'SOLD OUT':outfitBundleMode?'ADD BUNDLE TO BAG':'ADD TO BAG'}</button><button class="checkout" onclick="addOutfit(true)" ${(!items.length&&!cart.length)||(outfitBundleMode&&items.length&&pieces<2)?'disabled':''}>CHECKOUT</button></div><div id="outfit-status" role="status"></div></div>`;
       // Reserve space for the footer; it never covers the scrolling garments.
       const footer=document.getElementById("outfit-footer");
       document.getElementById("product-overlay").querySelector(".modal").appendChild(footer);
@@ -950,6 +952,10 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       const items=outfitItems();
       if(!current||isProductLocked(current))return;
       if(outfitBundleMode&&items.length&&items.reduce((n,item)=>n+item.qty,0)<2){document.getElementById("outfit-status").textContent="Choose at least 2 pieces for a set. 3+ pieces save "+BUNDLE_PERCENT+"%.";return;}
+      if(items.length&&bagUnits(current.id)+bagUnits(current.id,items)>editionLeft(current)){
+        const left=editionLeft(current),inBag=bagUnits(current.id);
+        document.getElementById("outfit-status").textContent=left?`Only ${left} of ${EDITION_SIZE} left${inBag?` and you have ${inBag} in your bag`:""}.`:`Sold out. All ${EDITION_SIZE} are gone.`;return;
+      }
       const bundleId=outfitBundleMode?"bundle-"+Date.now()+"-"+Math.random().toString(36).slice(2):null;
       const requested={};
       for(const item of items){
@@ -1022,6 +1028,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       const stock=getStock(current,selection.color,selection.size)-inBag;
       if(stock<=0){alert(`${selection.color} — Size ${selection.size} is sold out.`);return}
       if(selection.qty>stock){alert(`Only ${stock} left in ${selection.color} / Size ${selection.size}. Lowering quantity to match.`);selection.qty=stock;renderProductModal();return}
+      if(bagUnits(current.id)+selection.qty>editionLeft(current)){alert(`Only ${editionLeft(current)} of ${EDITION_SIZE} left in this design.`);return}
       cart.push({productId:current.id,name:current.name,image:currentDisplayImage(current,PRODUCTS.indexOf(current)),...selection,prints:[...selection.prints],total:productTotal()});updateCartCount();
       if(setQueue.length){setQueue.shift();if(setQueue.length){selection.qty=1;selection.prints=[];setStyle(setQueue[0]);return;}}
       closeOverlay("product-overlay");openCart()
@@ -1036,7 +1043,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
           const p=PRODUCTS.find(x=>x.id===item.productId);if(!p||isProductLocked(p)||!availableStyles(p).includes(item.garment))return;
           if(!(p.colors||COLORS).includes(item.color)||!garmentSizes(item.garment).includes(item.size))return;
           const already=restored.filter(i=>i.productId===p.id&&i.color===item.color&&i.size===item.size).reduce((n,i)=>n+i.qty,0);
-          const qty=Math.min(retailQtyCap(),Math.floor(Number(item.qty)),getStock(p,item.color,item.size)-already);if(!Number.isFinite(qty)||qty<1)return;
+          const qty=Math.min(retailQtyCap(),Math.floor(Number(item.qty)),getStock(p,item.color,item.size)-already,editionLeft(p)-bagUnits(p.id,restored));if(!Number.isFinite(qty)||qty<1)return;
           const prints=validPrints(item.garment,item.prints);
            const sizeUp=sizeCharge(item.garment,item.size);
           const total=(stylePrice(p,item.garment)+sizeUp+addonTotal(item.garment,prints))*qty;
@@ -1102,7 +1109,9 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       if(msg)msg.textContent=`"${match.code}" applied — ${match.type==="percent"?match.value+"% off":money(match.value)+" off"}.`;
       renderCart();refreshCheckoutTotals();
     }
-    function startCheckout(){if(!cart.length)return;cleanCartAddons();updateCartCount();closeOverlay("cart-overlay");renderCheckout();openOverlay("checkout-overlay");loadPayPal()}
+    function startCheckout(){if(!cart.length)return;cleanCartAddons();updateCartCount();closeOverlay("cart-overlay");renderCheckout();openOverlay("checkout-overlay");loadPayPal();
+      // Recount sales now, so the limit is checked against the latest orders before payment.
+      loadPhotos().then(()=>{const problem=editionProblem();if(problem)alert(problem);}).catch(()=>{});}
     function returnToOutfit(){closeOverlay("checkout-overlay");if(current){renderProductModal();openOverlay("product-overlay");}else backToDesign();}
     function renderCheckout(){
       document.getElementById("checkout-body").innerHTML=`<button class="choice" style="margin-bottom:14px" onclick="returnToOutfit()">← BACK TO MY OUTFIT</button><div class="checkout-layout"><div><div class="field"><label>FULL NAME</label><input id="buyer-name" autocomplete="name"></div><div class="field"><label>EMAIL</label><input id="buyer-email" type="email" autocomplete="email"></div><div class="field"><label>PHONE</label><input id="buyer-phone" autocomplete="tel"></div><div class="field" id="address-field"><label>SHIPPING ADDRESS</label><textarea id="buyer-address" rows="3" placeholder="Street, city, state and ZIP"></textarea></div></div><div><div class="paypal-panel"><div class="paypal-logo">PayPal</div><div class="paypal-message">Complete your order below.</div><div class="paypal-loading-area"><div id="paypal-button-container"></div><div class="paypal-placeholder" id="paypal-placeholder">Loading secure payment options…</div></div></div><div class="cart-summary"><div class="summary-row"><span>Merchandise</span><b>${money(subtotal())}</b></div><div class="summary-row" id="checkout-discount-row" style="${discountAmount()>0?"":"display:none"}"><span>${discountLabel(cart)}</span><b id="checkout-discount" style="color:var(--red)">-${money(discountAmount())}</b></div><div class="summary-row"><span>Shipping</span><b id="checkout-shipping">${shippingFee()===0?"FREE":money(shippingFee())}</b></div><div class="summary-row total"><span>TOTAL</span><span id="checkout-total">${money(grandTotal())}</span></div></div><div style="display:flex;gap:8px;margin:12px 0 4px"><input id="checkout-discount-input" placeholder="DISCOUNT CODE" style="flex:1;border:1px solid var(--line);padding:8px;text-transform:uppercase" value="${appliedDiscount?appliedDiscount.code:''}"><button class="choice" onclick="applyDiscountCode('checkout-discount-input','checkout-discount-msg')">${appliedDiscount?"REMOVE":"APPLY"}</button></div><div id="checkout-discount-msg" style="font-size:11px;color:var(--muted)"></div></div></div>`;
@@ -1130,7 +1139,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
       const container=document.getElementById("paypal-button-container");if(!container||container.children.length)return;
       paypal.Buttons({
         style:{layout:"vertical",color:"blue",shape:"rect",label:"paypal",height:45},
-        onClick(data,actions){if(!validBuyer()){alert("Please complete your contact and shipping information before paying.");return actions.reject()}return actions.resolve()},
+        onClick(data,actions){if(!validBuyer()){alert("Please complete your contact and shipping information before paying.");return actions.reject()}const problem=editionProblem();if(problem){alert(problem);return actions.reject()}return actions.resolve()},
         createOrder(data,actions){
           const items=cart.map(i=>({name:i.name,sku:i.productId,unit_amount:{currency_code:CURRENCY,value:(i.total/i.qty).toFixed(2)},quantity:String(i.qty),description:`${i.garment}, ${i.color}, Size ${i.size}`}));
           return actions.order.create({purchase_units:[{description:"SG Exclusive Drops",amount:{currency_code:CURRENCY,value:grandTotal().toFixed(2),breakdown:{item_total:{currency_code:CURRENCY,value:subtotal().toFixed(2)},shipping:{currency_code:CURRENCY,value:shippingFee().toFixed(2)},discount:{currency_code:CURRENCY,value:discountAmount().toFixed(2)}}},items}]});
@@ -1150,11 +1159,25 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         if(!key.startsWith("sale::"))return;
         try{const sale=JSON.parse(value);const qty=sale.units&&sale.units[product.id];if(sale.orderId===key.slice(6)&&Number.isSafeInteger(qty)&&qty>0)count+=qty;}catch(e){}
       });
+      Object.entries(pendingPaidSales).forEach(([id,sale])=>{const qty=sale&&sale.units&&sale.units[product.id];if(!PHOTO_MAP["sale::"+id]&&Number.isSafeInteger(qty)&&qty>0)count+=qty;});
       return count;
+    }
+    /* Every design is one edition of 50 pieces in total, across all garments and sizes. */
+    const EDITION_SIZE=50;
+    function editionLeft(product){return Math.max(0,EDITION_SIZE-soldUnits(product));}
+    function bagUnits(productId,items=cart){return items.reduce((n,i)=>n+(i.productId===productId?i.qty:0),0);}
+    function editionProblem(items=cart){
+      for(const id of new Set(items.map(i=>i.productId))){
+        const p=PRODUCTS.find(x=>x.id===id);if(!p)continue;
+        const left=editionLeft(p);
+        if(bagUnits(id,items)>left)return left?`Only ${left} of the ${EDITION_SIZE} ${p.name} pieces ${left===1?"is":"are"} left. Please lower the quantity in your bag.`:`${p.name} is sold out. All ${EDITION_SIZE} are gone. Please remove it from your bag.`;
+      }
+      return "";
     }
     function soldBadge(product){
       const count=soldUnits(product);
-      return count>0?`<div class="sold-badge">${count.toLocaleString()} sold</div>`:"";
+      if(count>=EDITION_SIZE)return `<div class="sold-badge">SOLD OUT · ALL ${EDITION_SIZE} CLAIMED</div>`;
+      return count>0?`<div class="sold-badge">${count} of ${EDITION_SIZE} claimed</div>`:"";
     }
     function persistPendingSales(){try{localStorage.setItem(PENDING_SALES_KEY,JSON.stringify(pendingPaidSales));}catch(e){}}
     function recordCompletedSale(orderId,items){
@@ -1354,7 +1377,7 @@ try{if(localStorage.getItem("sg_door")!=="open-1")document.documentElement.class
         ${list.map((p,i)=>`<button class="choice" onclick="openQuickTee('${p.id}')" style="padding:11px 4px">#${i+1}</button>`).join("")}
       </div>
       <div id="quick-tee-editor" style="border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafafa">
-        <div style="text-align:center;color:var(--muted);padding:22px 8px"><b>Pick #1–10 above.</b><br><span style="font-size:12px">Then upload or replace that logo/design.</span></div>
+        <div style="text-align:center;color:var(--muted);padding:22px 8px"><b>Pick #1–20 above.</b><br><span style="font-size:12px">Then upload or replace that logo/design.</span></div>
       </div>`;
     }
     function openQuickTee(id){
